@@ -88,3 +88,10 @@ H3 **passes**: camp recovery 0.518 -> 0.511 and rho_B(GT#2) 0.177 -> 0.059 stric
 - Camp recovery rises with density: B 0.547 / 0.525 / 0.550; weeks above null 19 / 21 / 39 (B_bin 43/53 at 20%). Mean giant degree 2.8 / 3.3 / 5.0.
 - Diagnostic (exploratory): at 20% P_B correlates +0.34 with the r/politics share (-0.15 at 5%); partial rho_B given the share is -0.05 (GT#1) / -0.17 (GT#2). The negative turn at 20% is largely venue composition, the same confound as A.
 - Running: full-venue encoding (odd weeks first) -> chained `density_ladder.py --density 1.0 --weeks odd --workers 10` -> `ladder_stats.py` (log `logs_llm/ladder_full_odd.log`, `logs_llm/ladder_stats_full_odd.log`).
+### P2 full-density queue (2026-11-14 02:30, Opus)
+- Encoder, odd weeks: 8 of 26 done at 02:20 (~190 pairs/s, ~0.3 h/week) -> ETA ~07:30. Then the "rest" pass (2015-12-28 first, then the even weeks; ~8-10 h, slower while the ladder runs).
+- Chained (old watcher): `density_ladder.py --density 1.0 --weeks odd --workers 10` (est. ~0.4 h/week, ~11 h -> ~18:00-20:00) -> `ladder_stats.py` (all weeks; no H1 at 100% there, because d1 has only 26-27 weeks).
+- Fix (commit fffaf3c): at full density the ladder now skips a week whose encoder coverage is < 99%. Without it, 2015-12-28 (in the odd set but encoded only in the rest pass) would have been scored on a few tier-encoded edges and frozen as done.
+- `ladder_stats.py --weeks odd` (new): the pre-registered A8.5 fallback, all densities on the 27 odd weeks -> `results/llm/final/ladder/odd_weeks/` (H1a/b/c live there). Also new: partial rho given `share_politics` per density x pipeline x truth (exploratory).
+- `scripts/final/ladder_figure.py` (new): A8.7 figure + composition-controlled variant.
+- Queued: `logs_llm/after_full_odd.sh` (fill 2015-W53, odd-week stats, all-week stats, figures; log `logs_llm/after_full_odd.log`), then `logs_llm/after_full_even.sh` (full density on all remaining weeks, then 53-week stats + figure; `logs_llm/after_full_even.log`). After a reboot, relaunch the encoder chain, the old watcher's last two commands, and both scripts with `sh <script> > <log> 2>&1 &`.
