@@ -5,7 +5,10 @@ weeks it was run for (partial densities are reported with n_weeks and excluded f
 - H1a (family D-trend, 2 tests): Spearman(density rank, rho_B) = +1, or rho_B(100%) - rho_B(5%) > 0 with CI excluding 0. Per truth.
 - H1b (2 truths, Holm): at 100%, rho_B > 0 and Holm-adjusted circular-shift p < 0.05.  H1c: D-E3 rule (B vs A on GT#2) at 100%.
 - P2.5 anchor: encoder 5% vs LLM 5% weekly series (A, B, C1), Spearman and Pearson.
-usage: python scripts/final/ladder_stats.py [--in runs/final_ladder] [--out results/llm/final/ladder]"""
+- Composition diagnostic (EXPLORATORY, CP1 confound): partial rho given share_politics (results/gt1_drivers/drivers_weekly.csv) per density x pipeline x truth,
+  and rho(value, share_politics).
+- --weeks odd: the pre-registered fallback (SPEC_ANALYSES A8.5 / D-E6 §D): every density restricted to the 27 odd ISO weeks; written to <out>/odd_weeks/.
+usage: python scripts/final/ladder_stats.py [--in runs/final_ladder] [--out results/llm/final/ladder] [--weeks all|odd]"""
 import argparse
 import json
 import sys
@@ -31,12 +34,19 @@ ap.add_argument("--in", dest="inp", default="runs/final_ladder")
 ap.add_argument("--out", default="results/llm/final/ladder")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--no-camps", action="store_true")
+ap.add_argument("--weeks", default="all", choices=["all", "odd"])
 a = ap.parse_args()
-out = Path(a.out)
+out = Path(a.out) / ("odd_weeks" if a.weeks == "odd" else "")
 out.mkdir(parents=True, exist_ok=True)
 GT = pd.read_csv("results/ground_truth/ground_truth_weekly.csv").set_index("week_start")
 GT.index = GT.index.astype(str)
 weeks = sorted(GT.index)
+if a.weeks == "odd":  # same rule as density_ladder.resolve_weeks: 26 odd ISO weeks of 2016 + 2015-W53
+    weeks = [w for w in weeks if pd.Timestamp(w).isocalendar()[1] % 2 == 1]
+GT = GT.loc[weeks]
+SP = pd.read_csv("results/gt1_drivers/drivers_weekly.csv").set_index("week_start").share_politics
+SP.index = SP.index.astype(str)
+SP = SP.reindex(weeks)
 
 rows = []
 for d in sorted(Path(a.inp).glob("d*")):
@@ -46,6 +56,7 @@ for d in sorted(Path(a.inp).glob("d*")):
             rows.append(pd.concat([pd.read_csv(f) for f in fs]))
 W = pd.concat(rows)
 W["week"] = W.week.astype(str)
+W = W[W.week.isin(weeks)]
 W["value"] = np.where(W.pipeline == "A", W.get("P_A"), W.get("P_B"))
 W.to_csv(out / "weekly_all.csv", index=False)
 
@@ -57,7 +68,7 @@ for (dens, pipe), g in W.groupby(["density", "pipeline"]):
         c |= {"mean_degree_giant": float(g.mean_degree_giant.mean()), "mean_nodes_giant": float(g.n_nodes_giant.mean()), "mean_P_B": float(g.P_B.mean())}
         if not a.no_camps:
             cf = sorted((Path(a.inp) / f"d{dens:g}" / pipe).glob("*.camps.parquet"))
-            camps = pd.concat([pd.read_parquet(f) for f in cf]).assign(sign_source=pipe)
+            camps = pd.concat([pd.read_parquet(f) for f in cf if f.name.split(".")[0] in weeks]).assign(sign_source=pipe)
             ev = cr.evaluate(camps, cr.load_labels())
             c |= {"camp_BA_mean": float(ev.balanced_acc.mean()), "camp_weeks_above_null95": int((ev.balanced_acc > ev.null_p95).sum())}
     cov.append(c)
@@ -66,6 +77,11 @@ for (dens, pipe), g in W.groupby(["density", "pipeline"]):
         pt, lo, hi, _ = M.block_boot(lambda x, y: M.rho(pd.Series(x), pd.Series(y)), [s[m].to_numpy(), GT[t][m].to_numpy()], boot=a.boot)
         lev.append({"density": dens, "pipeline": pipe, "truth": t, "n_weeks": int(m.sum()), "rho": M.rho(s, GT[t]), "perm_p": M.circ_p(s, GT[t]),
                     "ci_lo": lo, "ci_hi": hi, "label": LABEL})
+        m3 = m & SP.notna()
+        pp, plo, phi, _ = M.block_boot(lambda x, y, z: M.partial(pd.Series(x), pd.Series(y), pd.Series(z)),
+                                       [s[m3].to_numpy(), GT[t][m3].to_numpy(), SP[m3].to_numpy()], boot=a.boot)
+        lev[-1] |= {"partial_rho_given_share_politics": M.partial(s[m3], GT[t][m3], SP[m3]), "partial_ci_lo": plo, "partial_ci_hi": phi,
+                    "rho_value_share_politics": M.rho(s[m3], SP[m3])}
 lev, cov = pd.DataFrame(lev), pd.DataFrame(cov)
 lev.to_csv(out / "levels.csv", index=False)
 cov.to_csv(out / "coverage_degree_camps.csv", index=False)
