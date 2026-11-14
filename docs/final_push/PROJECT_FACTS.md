@@ -35,3 +35,5 @@ The agent reads this file first. Anything left as `TODO` gets detected by the ag
 - Extra years: **2017 first, then 2015**, only after the 2016 density ladder is done.
 - External datasets: SRQ only if tweet text can be obtained (1-hour check); PolitiSky24 is a stretch goal; Conflict-Bias-Eval is cut unless everything else is done.
 - The robustness LLM (`gemma3:12b`) runs only if the faster server works.
+
+- Deadline (stated by user, 2026-11-14): Monday 2026-11-16. Agent cutoff for the even-week full-density run: Sunday 2026-11-15 14:00; otherwise report the 27 odd-week fallback.
