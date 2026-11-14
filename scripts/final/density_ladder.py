@@ -46,8 +46,9 @@ def load_edges(density, weeks, enc, mc):
         e = e[e.week.isin(weeks)].merge(load_users(density), on="comment_id")
     e["pair_hash"] = [pair_hash(p, b, mc) for p, b in zip(e.parent, e.body)]
     n0 = len(e)
+    n_week = e.groupby("week").size()
     e = e.drop(columns=["parent"]).merge(enc, on="pair_hash", how="inner")
-    return e, n0
+    return e, n0, n_week
 
 
 def graph_unit(g, bc, R, Rr, ex):
@@ -91,7 +92,7 @@ def main():
     ctx = eo.ctx_for(BACKBONE)
     enc = Store(a.store).table(ctx).drop(columns=["model", "quant", "prompt_version", "temperature", "seed"], errors="ignore")
     t0 = time.time()
-    E, n0 = load_edges(a.density, todo, enc, mc)
+    E, n0, n_week = load_edges(a.density, todo, enc, mc)
     del enc
     print(f"density {a.density:g}: {len(E)} of {n0} edges have encoder rows ({len(todo)} weeks to do), {time.time() - t0:.0f}s", flush=True)
     rules = pa.load_rules()
@@ -102,6 +103,10 @@ def main():
             print("STOP file found", flush=True)
             break
         g = E[E.week == wk]
+        cov = len(g) / max(int(n_week.get(wk, 0)), 1)
+        if full and cov < 0.99:  # full venue must be fully encoded; a partial week would be frozen as done
+            print(f"d1 {wk}: skipped, encoder coverage {cov:.3f} < 0.99 (encode it, then rerun)", flush=True)
+            continue
         for p in pipes:
             f = out / p / f"{wk}.csv"
             if f.exists():
