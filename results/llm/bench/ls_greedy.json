@@ -1,0 +1,18 @@
+{
+ "tag": "ls_greedy",
+ "url": "http://127.0.0.1:8081",
+ "throughput": [
+  {
+   "concurrency": 16,
+   "edges": 300,
+   "edges_per_s": 5.15,
+   "wall_s": 58.3,
+   "invalid": 0,
+   "mean_out_tokens": 23.6,
+   "server_prompt_tokens": 148.0,
+   "server_cached_tokens": 369.0,
+   "server_prompt_ms": 464.0,
+   "server_decode_ms": 2506.0
+  }
+ ]
+}

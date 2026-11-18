@@ -163,3 +163,18 @@ Check 5 was measured while the 12-worker CPU job queue was running and starving 
 Reading: Ollama now batches both models, but sub-linearly (1.3-1.6x at 8 slots, far from 8x), and single-slot qwen3.5 is faster than the 1.30 edges/s of D-T2 (cause not isolated: Ollama version or benchmark conditions). At about 2.9 edges/s the 20%-tier 12-week fallback (about 620k edges) would still take about 60 h. Next: benchmark a true continuous-batching server (llama.cpp `llama-server`, or vLLM under WSL2). Not a model or prompt change; no ground truth used.
 
 D-T3 addendum (2026-11-18), where the time goes for one qwen3.5:9b edge on the 3090 (Ollama 0.40.16, keep-alive session as in production, 24 edges): prompt 512 tokens (411 are the fixed instruction, mean reply text 482 chars), prefill about 150 ms with the instruction prefix cached (about 320 ms when each request opens a fresh connection and misses the cache), decode about 218 ms for 23.5 output tokens (about 108 tok/s), total about 380 ms. The JSON constraint and the token probabilities cost only about 14% of decode (257 vs 216 ms), so CPU-side constrained decoding is not the bottleneck. Decode is memory-bound and should batch almost for free; prefill is compute-bound and does not. With perfect decode batching the 3090 ceiling is about 1 / 0.15 s = 6-7 edges/s unless prefill per edge is also reduced; Ollama reaches 2.85 at 8 slots, so its batching is also incomplete.
+
+### D-T4 (2026-11-18): llama.cpp `llama-server` benchmark on the 3090 (qwen3.5:9b-q4_K_M, the same GGUF blob Ollama uses; release b12503, CUDA 12.4, sha256-verified; `scripts/llm/bench_llamaserver.py`)
+Launch: `llama-server.exe -m <gguf> -ngl 99 -np N -c N*2048 -fa on --port 8081`; request = same system prompt v2, JSON-schema grammar, temperature 0, top-10 logprobs, thinking off. Binaries live in `C:\Users\admin\llama_cpp\b12503\bin` (outside the repo).
+| Setup (150-400 pilot / random 5%-tier edges) | edges/s |
+|---|---|
+| Ollama 0.40.16, 8 slots (D-T3) | 2.85 |
+| llama-server, 1 client | 2.92 |
+| llama-server, 8 clients (np 8) | **5.02** |
+| llama-server, 16 clients (np 16, -ub 1024) | 5.22 |
+| llama-server, 8 clients, no logprobs, no grammar | 6.04 |
+| two llama-server processes on the same GPU, 8 clients each | **6.3 combined** (3.17 each) |
+| llama-server, gemma3:12b (dense; diagnostic only, no grammar) | 1.64 (1 client) / 2.64 (16 clients) |
+Parity with the Ollama run on the 150 pilot edges: 0 invalid, field agreement 97.3% (agreement) / 98.0% (emotional_charge) / 97.3% (hostility) / 99.3% (personal_attack), mean |delta p_agree| 0.009 (max 0.123). The instruction prefix is cached (389 of about 515 prompt tokens reused; 126 new tokens in 86 ms).
+Not the bottleneck (no gain): the JSON grammar (4.84 vs 5.02 edges/s), a greedy-only sampler chain, top_logprobs 3 instead of 10, more slots, larger batch sizes. Logprobs cost about 25% (6.04 vs 4.84). Batched decoding only reaches about 150-200 aggregate tok/s (single stream about 100); GPU utilization averages about 60% at about 250 W, and a second process adds only 21%, so about 6 edges/s is the practical llama.cpp ceiling for this model and prompt on this GPU. The limit is not specific to the hybrid architecture (gemma3 is slower).
+At about 6 edges/s: the 20%-tier 12-week fallback (about 620k edges) is about 29 h; the whole 20% tier (about 2.7M) about 127 h. Next levers: shorter output (23.6 tokens now, a compact format could be about 9), fewer uncached prompt tokens, vLLM under WSL2, a faster (40-series) GPU, a second GPU.

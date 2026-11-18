@@ -1,0 +1,30 @@
+{
+ "tag": "ls_nogrammar_nolp",
+ "url": "http://127.0.0.1:8081",
+ "throughput": [
+  {
+   "concurrency": 1,
+   "edges": 300,
+   "edges_per_s": 3.34,
+   "wall_s": 89.8,
+   "invalid": 3,
+   "mean_out_tokens": 23.6,
+   "server_prompt_tokens": 127.0,
+   "server_cached_tokens": 390.0,
+   "server_prompt_ms": 88.0,
+   "server_decode_ms": 204.0
+  },
+  {
+   "concurrency": 8,
+   "edges": 300,
+   "edges_per_s": 6.04,
+   "wall_s": 49.7,
+   "invalid": 3,
+   "mean_out_tokens": 23.6,
+   "server_prompt_tokens": 127.0,
+   "server_cached_tokens": 389.0,
+   "server_prompt_ms": 266.0,
+   "server_decode_ms": 960.0
+  }
+ ]
+}

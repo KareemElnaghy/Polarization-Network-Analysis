@@ -1,0 +1,18 @@
+{
+ "tag": "ls_greedy_toplp3_nogrammar",
+ "url": "http://127.0.0.1:8081",
+ "throughput": [
+  {
+   "concurrency": 16,
+   "edges": 300,
+   "edges_per_s": 4.99,
+   "wall_s": 60.1,
+   "invalid": 3,
+   "mean_out_tokens": 23.5,
+   "server_prompt_tokens": 128.0,
+   "server_cached_tokens": 388.0,
+   "server_prompt_ms": 581.0,
+   "server_decode_ms": 2455.0
+  }
+ ]
+}
