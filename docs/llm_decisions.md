@@ -152,3 +152,12 @@ Check 5 was measured while the 12-worker CPU job queue was running and starving 
 **Deviation.** The pre-registered fallback (LLM on the 20% tier for 12 weeks, about 3.5 days) does not fit the project timeline, which needs Phase 2 results immediately for the remaining RQs. Phase 2 therefore uses the E3 encoder anyway. Every encoder-based result is labelled *"deviation: encoder failed G-ENC check 1 (edge-level agreement 0.80 < 0.85)"*. Reasoning recorded now, before any encoder-based GT comparison: the failed check is edge-level imitation of the LLM's argmax, where most errors are agree↔disagree confusions near the neutral boundary; the pipeline-level fidelity check (4) passes at 0.995, and the encoder agrees with human labels more often than the LLM does (check 3). The P2.5 anchor check (encoder vs LLM A/B/C at 5% on the same edges) is mandatory and reported next to every ladder result. The fallback design (LLM, 20% tier, ISO weeks 2, 6, …, 46) remains available as a robustness run if time allows.
 
 **Freeze.** As of this entry the E3 checkpoint above, the store context, and all pipeline rules (D-E6) are frozen for Phase 2 and Phase 3. No further encoder training or selection.
+
+### D-T3 (2026-11-18): Ollama parallelism re-test on the 3090 (Ollama 0.40.16; `scripts/llm/par_test.sh`; 150 pilot-slice edges, fresh stores under `data/llm/bench/`)
+| Model | OLLAMA_NUM_PARALLEL | edges/s | tokens/s | note |
+|---|---|---|---|---|
+| qwen3.5:9b-q4_K_M | 1 | 2.13 | 50 | no "does not support parallel requests" warning (it was logged under 0.40.13, D-T2) |
+| qwen3.5:9b-q4_K_M | 8 | 2.85 | 67 | +34% over 1 slot |
+| gemma3:12b | 1 / 4 / 8 | 1.29 / 1.91 / 2.07 | 36 / 54 / 58 | +61% at 8 slots |
+
+Reading: Ollama now batches both models, but sub-linearly (1.3-1.6x at 8 slots, far from 8x), and single-slot qwen3.5 is faster than the 1.30 edges/s of D-T2 (cause not isolated: Ollama version or benchmark conditions). At about 2.9 edges/s the 20%-tier 12-week fallback (about 620k edges) would still take about 60 h. Next: benchmark a true continuous-batching server (llama.cpp `llama-server`, or vLLM under WSL2). Not a model or prompt change; no ground truth used.
