@@ -1,6 +1,6 @@
 """Cohen's kappa between the two human raters and each model's agreement with the consensus (rows where both raters agree).
 Expects data/llm/pilot/labels_kareem.csv and labels_yasmina.csv (columns pilot_id,label). Model outputs come from the
-benchmark stores in data/llm/bench/. usage: python scripts/llm/pilot_eval.py"""
+benchmark stores in data/llm/bench/. usage: python scripts/llm/pilot_eval.py [GLOB] (default data/llm/bench/*_p1.sqlite)"""
 import glob
 import json
 import sqlite3
@@ -24,7 +24,7 @@ else:
 print("reference rows:", len(cons), cons.value_counts().to_dict())
 from src.algorithms.llm.data import load_shared
 pair = load_shared(0.05).set_index("comment_id")
-for f in sorted(glob.glob("data/llm/bench/*_p1.sqlite")):
+for f in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else "data/llm/bench/*_p1.sqlite")):
     db = sqlite3.connect(f)
     m = pd.read_sql("SELECT pair_hash, fields, p_agree,p_neutral,p_disagree FROM extractions", db)
     m["pred"] = m.fields.map(lambda s: json.loads(s)["agreement"])
