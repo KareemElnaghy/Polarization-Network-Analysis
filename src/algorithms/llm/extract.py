@@ -1,4 +1,5 @@
 """Shared extraction pass: dedup -> skip cached -> call backend (threaded, retried) -> write store incrementally."""
+import queue
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -6,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pandas as pd
 
-from .backends import InvalidOutput
+from .backends import BackendDown, InvalidOutput
 from .schema import pair_hash, was_truncated
 
 
@@ -31,33 +32,79 @@ def run(edges: pd.DataFrame, backend, store, cfg: dict, stop=lambda: False, prog
     uniq = edges.drop_duplicates("h") if order_col is None else edges.sort_values(order_col, kind="stable").drop_duplicates("h")
     todo = interleave(uniq, cfg["seed"]) if order_col is None else uniq
     todo = todo[~todo.h.isin(store.have(ctx))]
-    c = {"edges": len(edges), "unique": int(edges.h.nunique()), "to_run": len(todo), "done": 0, "failed": 0,
-         "truncation_rate": trunc}
+    c = {"edges": len(edges), "unique": int(edges.h.nunique()), "to_run": len(todo), "done": 0, "failed": 0, "no_probs": 0,
+         "backend_down": 0, "truncation_rate": trunc}
     lock = threading.Lock()
+    abort = threading.Event()  # set when the backend is down for good; in-flight work finishes, nothing new is submitted
     if progress:
         progress(c)  # lets a progress bar show the total before the first result
+    n_workers = int(cfg.get("concurrency") or cfg["parallel"])
+    commit_every = int(cfg.get("commit_every", 1))
+    results: queue.Queue = queue.Queue()
+    _END = object()
+
+    def writer():
+        """The only thread that touches SQLite: batched inserts, one commit per batch (and on idle / shutdown)."""
+        buf = []
+        while True:
+            try:
+                item = results.get(timeout=2.0)
+            except queue.Empty:
+                item = None
+            if item is not None and item is not _END:
+                buf.append(item)
+            if buf and (item is None or item is _END or len(buf) >= commit_every):
+                store.put_many([(h, ctx, res, att) for h, res, att in buf])
+                with lock:
+                    c["done"] += len(buf)
+                    c["no_probs"] += sum(r.probs is None for _, r, _ in buf) if cfg.get("prob_method") == "logprobs" else 0
+                buf = []
+                if progress:
+                    progress(c)
+            if item is _END:
+                return
 
     def one(row):
-        if stop():
+        if stop() or abort.is_set():
             return
-        for attempt in range(cfg["max_retries"] + 1):
-            try:
-                res = backend.extract(row.parent, row.body)
-                break
-            except InvalidOutput:
-                continue
-        else:
+        try:
+            for attempt in range(cfg["max_retries"] + 1):
+                try:
+                    res = backend.extract(row.parent, row.body)
+                    break
+                except InvalidOutput:
+                    continue
+            else:
+                with lock:
+                    c["failed"] += 1
+                return
+        except BackendDown:
+            with lock:
+                c["backend_down"] += 1
+            abort.set()
+            return
+        except Exception as e:  # one bad pair (e.g. HTTP 400) must not kill a long run; it is not cached, so a rerun retries it
             with lock:
                 c["failed"] += 1
+                c["errors"] = c.get("errors", 0) + 1
+                c["last_error"] = repr(e)[:300]
             return
-        with lock:  # sqlite connection is shared; serialise writes
-            store.put(row.h, ctx, res, attempt)
-            c["done"] += 1
-            if progress:
-                progress(c)
+        results.put((row.h, res, attempt))
 
-    with ThreadPoolExecutor(cfg["parallel"]) as ex:
-        list(ex.map(one, todo.itertuples()))
+    wt = threading.Thread(target=writer, name="sqlite-writer", daemon=True)
+    wt.start()
+    slots = threading.BoundedSemaphore(2 * n_workers)  # bounded submission: never more than 2x workers queued
+    try:
+        with ThreadPoolExecutor(n_workers) as ex:
+            for row in todo.itertuples():
+                if stop() or abort.is_set():
+                    break
+                slots.acquire()
+                ex.submit(one, row).add_done_callback(lambda _f: slots.release())
+    finally:  # leaving the executor waits for in-flight requests; then the writer drains the queue and commits
+        results.put(_END)
+        wt.join()
+    c["aborted"] = abort.is_set()
     return c
 
 
