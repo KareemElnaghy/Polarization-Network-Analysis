@@ -34,3 +34,9 @@ runs/
 !results/llm/**
 logs_llm/
 exports/
+
+# Archived bulk outputs (kept locally, not tracked)
+archive/results_ignored/
+archive/logs_llm/
+archive/runs/
+archive/exports/
