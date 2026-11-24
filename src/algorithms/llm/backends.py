@@ -6,7 +6,8 @@ from dataclasses import dataclass
 
 import requests
 
-from .schema import AGREEMENT, SCHEMA, system_prompt, user_message
+from .schema import (AGREEMENT, COMPACT_GBNF, COMPACT_REGEX, COMPACT_VERSIONS, LABELLED_GBNF, LABELLED_REGEX, LABELLED_VERSIONS, SCHEMA, parse_compact,
+                     parse_labelled, system_prompt, user_message)
 
 
 class InvalidOutput(Exception):
@@ -104,6 +105,91 @@ class OllamaBackend:
                     pass
             probs = normalise(counts)
         return Result(fields, probs, time.time() - t0, j.get("eval_count", 0))
+
+
+def probs_after_prefix(content: list[dict], prefix: str = "agreement=") -> dict | None:
+    """Labelled answers: the agreement probabilities sit on the token right after 'agreement='."""
+    text = ""
+    for tok in content:
+        if text.replace(" ", "").endswith(prefix):
+            raw: dict = {}
+            for alt in [{"token": tok["token"], "logprob": tok["logprob"]}] + list(tok.get("top_logprobs", [])):
+                lab = label_of_token(alt["token"])
+                if lab:
+                    raw[lab] = max(raw.get(lab, 0.0), 2.718281828 ** alt["logprob"])
+            return normalise(raw)
+        text += tok["token"]
+    return None
+
+
+def probs_from_first_token(content: list[dict]) -> dict | None:
+    """Compact answers (prompt v3) start with the agreement word, so the first generated token carries the agreement probabilities."""
+    if not content:
+        return None
+    tok, raw = content[0], {}
+    for alt in [{"token": tok["token"], "logprob": tok["logprob"]}] + list(tok.get("top_logprobs", [])):
+        lab = label_of_token(alt["token"])
+        if lab:
+            raw[lab] = max(raw.get(lab, 0.0), 2.718281828 ** alt["logprob"])
+    return normalise(raw)
+
+
+class OpenAIBackend:
+    """OpenAI-compatible chat server: llama.cpp `llama-server` or vLLM. cfg keys: base_url, model, prompt_version, temperature, seed, max_chars,
+    prob_method, top_logprobs, num_predict, constrain (none | gbnf | vllm_regex | json_schema), max_tokens (optional), quant_label, server_label.
+    Prompt versions in COMPACT_VERSIONS answer with four words (parsed back into the same four fields as the JSON answer)."""
+
+    def __init__(self, cfg: dict):
+        self.cfg, self.url = cfg, cfg["base_url"].rstrip("/")
+        self.session = requests.Session()
+
+    def info(self) -> dict:
+        c = self.cfg
+        return {"quantization": c.get("quant_label", "?"), "ollama_version": c.get("server_label", c.get("backend", "openai")), "family": c.get("family", "?")}
+
+    def _request(self, parent: str, body: str) -> dict:
+        c = self.cfg
+        compact = c["prompt_version"] in COMPACT_VERSIONS
+        labelled = c["prompt_version"] in LABELLED_VERSIONS
+        want_lp = c["prob_method"] == "logprobs"
+        req = {"messages": [{"role": "system", "content": system_prompt(c["prompt_version"])},
+                            {"role": "user", "content": user_message(parent, body, c["max_chars"])}],
+               "temperature": c["temperature"], "seed": c["seed"], "max_tokens": c.get("max_tokens", 40 if labelled else 16 if compact else c["num_predict"]),
+               "chat_template_kwargs": {"enable_thinking": False}}
+        if want_lp:
+            req.update(logprobs=True, top_logprobs=c["top_logprobs"])
+        mode = c.get("constrain", "none")
+        if (compact or labelled) and mode == "gbnf":
+            req["grammar"] = LABELLED_GBNF if labelled else COMPACT_GBNF
+        elif (compact or labelled) and mode == "vllm_regex":
+            req["structured_outputs"] = {"regex": LABELLED_REGEX if labelled else COMPACT_REGEX}
+        elif not (compact or labelled) and mode in ("json_schema", "gbnf"):
+            req["response_format"] = {"type": "json_schema", "json_schema": {"name": "extraction", "strict": True, "schema": SCHEMA}}
+        return req
+
+    def extract(self, parent: str, body: str) -> Result:
+        c, t0 = self.cfg, time.time()
+        r = self.session.post(f"{self.url}/v1/chat/completions", json=self._request(parent, body), timeout=600)
+        r.raise_for_status()
+        j = r.json()
+        ch = j["choices"][0]
+        compact = c["prompt_version"] in COMPACT_VERSIONS
+        labelled = c["prompt_version"] in LABELLED_VERSIONS
+        text = ch["message"].get("content") or ""
+        try:
+            fields = parse_labelled(text) if labelled else parse_compact(text) if compact else validate(json.loads(text))
+        except (ValueError, InvalidOutput) as e:  # json.JSONDecodeError is a ValueError
+            raise InvalidOutput(str(e))
+        lp = (ch.get("logprobs") or {}).get("content") or []
+        probs = None
+        if c["prob_method"] == "logprobs" and lp:
+            probs = probs_after_prefix(lp) if labelled else probs_from_first_token(lp) if compact else probs_from_logprobs(lp)
+        return Result(fields, probs, time.time() - t0, j.get("usage", {}).get("completion_tokens", 0))
+
+
+def make_backend(cfg: dict):
+    """cfg["backend"]: ollama (default) | llama-server | vllm | openai."""
+    return OpenAIBackend(cfg) if cfg.get("backend") in ("llama-server", "vllm", "openai") else OllamaBackend(cfg)
 
 
 class MockBackend:

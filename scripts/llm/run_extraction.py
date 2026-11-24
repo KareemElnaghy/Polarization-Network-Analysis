@@ -16,7 +16,7 @@ import threading
 
 sys.path.insert(0, ".")
 from src.algorithms.llm import extract, provenance
-from src.algorithms.llm.backends import OllamaBackend
+from src.algorithms.llm.backends import OllamaBackend, make_backend
 from src.algorithms.llm.data import load_shared
 from src.algorithms.llm.schema import pair_hash
 from src.algorithms.llm.store import Store
@@ -64,7 +64,7 @@ run = provenance.new_run(a.name, cfg, ["data/processed/edges_sampled/sampled_thr
                          sample_rate=a.rate, budget_per_week=a.budget, weeks=[per_week.index.min(), per_week.index.max()])
 sel[["comment_id", "link_id", "week", "h", "frac"]].to_parquet(run / "selected_edges.parquet")
 store = Store(cfg["store"])
-backend = OllamaBackend(cfg)
+backend = make_backend(cfg)
 t0 = time.time()
 log = run / "status.json"
 

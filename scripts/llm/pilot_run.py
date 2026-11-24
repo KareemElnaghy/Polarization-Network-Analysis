@@ -13,7 +13,7 @@ from sklearn.metrics import cohen_kappa_score
 
 sys.path.insert(0, ".")
 from src.algorithms.llm import extract
-from src.algorithms.llm.backends import OllamaBackend
+from src.algorithms.llm.backends import OllamaBackend, make_backend
 from src.algorithms.llm.data import load_shared
 from src.algorithms.llm.schema import pair_hash
 from src.algorithms.llm.store import Store
@@ -34,7 +34,7 @@ key = key[key.split == a.split]
 lab = pd.read_csv(P / "labels_kareem.csv").set_index("pilot_id").label
 pair = load_shared(0.05).set_index("comment_id")
 edges = pair.loc[key.comment_id].reset_index().assign(week="w")
-b = OllamaBackend(cfg)
+b = make_backend(cfg)
 store = Store(f"data/llm/bench/pilot_{a.model.replace(':', '_')}_{a.prompt}.sqlite")
 t0 = time.time()
 c = extract.run(edges, b, store, cfg)
