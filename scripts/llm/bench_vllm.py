@@ -25,6 +25,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--n", type=int, default=2000)
 ap.add_argument("--concurrency", default="32,64,128")
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--name", default="bench_vllm")
 a = ap.parse_args()
 
 cfg = load_config(backend="vllm")
@@ -39,9 +40,19 @@ e = e[e.h.isin(old.index)].drop_duplicates("h")
 sample = e.sample(a.n, random_state=a.seed).reset_index(drop=True)
 print(f"{len(e)} candidate pairs with Ollama rows; sampled {len(sample)}", flush=True)
 
-run = provenance.new_run("bench_vllm", cfg, ["configs/llm/llm.yaml"], sample_rate=0.05, n_pairs=a.n,
+run = provenance.new_run(a.name, cfg, ["configs/llm/llm.yaml"], sample_rate=0.05, n_pairs=a.n,
                          engine=provenance.engine_manifest(cfg, make_backend(cfg).info()))
 sample[["comment_id", "week", "h"]].to_parquet(run / "pairs.parquet")
+
+
+def prefix_counts() -> tuple:
+    import requests
+    try:
+        txt = requests.get(cfg["base_url"] + "/metrics", timeout=10).text
+    except Exception:
+        return (0.0, 0.0)
+    get = lambda k: sum(float(l.split()[-1]) for l in txt.splitlines() if l.startswith(f"vllm:{k}{{"))
+    return (get("prefix_cache_hits_total"), get("prefix_cache_queries_total"))
 
 
 def gpu_mem() -> int:
@@ -64,8 +75,9 @@ for conc in map(int, a.concurrency.split(",")):
             peak.append(gpu_mem())
     th = threading.Thread(target=poll, daemon=True)
     th.start()
-    t0 = time.time()
+    t0, pc0 = time.time(), prefix_counts()
     cnt = extract.run(sample, b, s, c)
+    pc1 = prefix_counts()
     wall = time.time() - t0
     done_flag.set()
     th.join()
@@ -74,7 +86,7 @@ for conc in map(int, a.concurrency.split(",")):
     r = {"concurrency": conc, "pairs": len(sample), "done": cnt["done"], "failed": cnt["failed"], "no_probs": cnt["no_probs"],
          "wall_s": round(wall, 1), "edges_per_s": round(cnt["done"] / wall, 2), "latency_p50_s": round(float(t.latency.quantile(0.5)), 2),
          "latency_p95_s": round(float(t.latency.quantile(0.95)), 2), "first_try_valid": float((t.retries == 0).mean()),
-         "logprob_coverage": float(t.p_agree.notna().mean()), "gpu_mem_peak_mib": max(peak), "gpu_mem_median_mib": int(np.median(peak))}
+         "logprob_coverage": float(t.p_agree.notna().mean()), "prefix_cache_hit_rate": round((pc1[0] - pc0[0]) / max(pc1[1] - pc0[1], 1), 3), "gpu_mem_peak_mib": max(peak), "gpu_mem_median_mib": int(np.median(peak))}
     rows.append(r)
     print(json.dumps(r), flush=True)
 
@@ -85,7 +97,7 @@ bench.to_csv(run / "throughput.csv", index=False)
 attrs = ["agreement", "emotional_charge", "hostility", "personal_attack"]
 agree_rows = []
 for conc, t in tables.items():
-    j = t.set_index("pair_hash").join(old[attrs + ["p_agree"]], rsuffix="_old", how="inner")
+    j = t.set_index("pair_hash").join(old[attrs + ["p_agree"]], how="inner", rsuffix="_old")
     r = {"concurrency": conc, "n": len(j)} | {f"match_{k}": float((j[k] == j[k + "_old"]).mean()) for k in attrs}
     ok = j.p_agree.notna() & j.p_agree_old.notna()
     r["spearman_p_agree"] = float(spearmanr(j.p_agree[ok], j.p_agree_old[ok]).statistic)

@@ -25,3 +25,8 @@ vllm:
   concurrency: 64                   # in-flight requests; vLLM batches them (benchmarked at 32/64/128, D-M9)
   down_after_s: 300                 # transport errors retried with backoff this long, then the run exits for the watcher to relaunch
   commit_every: 200                 # single SQLite writer: rows per commit
+  # server settings (informational, copied into every run manifest; set in scripts/llm/wsl/serve_vllm.sh):
+  server_mamba_ssm_cache_dtype: bfloat16   # model config says float32; bf16 -> 320-token blocks so the 401-token system prompt is prefix-cached
+  server_max_num_batched_tokens: 8192
+  server_kv_cache_memory_gib: 3.5
+  server_max_num_seqs: 128
