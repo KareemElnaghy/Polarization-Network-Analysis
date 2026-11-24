@@ -60,4 +60,15 @@ wsl -d Ubuntu-24.04 -e sh -c 'cd ~/pna && touch $(ls -d runs/llm/*_tier5pct_vllm
 Logs: `~/pna/logs_llm/watch_tier5pct_vllm.log` (watcher), `tier5pct_vllm.out/.err` (run). Run folders: `~/pna/runs/llm/<ts>_tier5pct_vllm/` (manifest, status.json). Registry: `~/pna/results/llm/INDEX.md`.
 Afterwards copy `~/pna/data/llm/extractions.sqlite` back to the Windows checkout (`data/llm/`) before running the pipelines there; the vLLM rows are selected with model=`qwen3.5-9b@vllm`, quant=`bf16`.
 
+**Chain (D-M10), armed 2026-11-24 16:36:** `scripts/llm/chain_after_5pct.py` (launcher `scripts/llm/wsl/launch_chain.sh`, log `logs_llm/chain_5pct.log`) waits for the 5% watcher to exit, then runs Pipeline A and Pipeline B (`--sources continuous_llm --workers 12`, normal priority) on the 5% vLLM run, and launches the 20% tier (`--rate 0.2 --name tier20pct_vllm --stop-at 2026-11-26T08:00+02:00`, 2,733,767 unique pairs) under the watcher at nice +10 (vLLM server reniced +10 too). Does nothing if the 5% run was stopped by a STOP file or signal.
+
+```powershell
+# pause the 20% run cleanly (add --free-gpu to also stop the vLLM server and free ~20 GB VRAM)
+wsl -d Ubuntu-24.04 -e sh /home/ubuntu/pna/scripts/llm/wsl/pause_20pct.sh --free-gpu
+# resume it later (cached pairs skipped; starts the server if needed)
+Start-Process -WindowStyle Hidden wsl.exe -ArgumentList '-d','Ubuntu-24.04','-e','sh','/home/ubuntu/pna/scripts/llm/wsl/resume_20pct.sh'
+# 20% progress
+wsl -d Ubuntu-24.04 -e sh -c 'cd ~/pna && ~/pna-env/bin/python scripts/llm/progress.py tier20pct_vllm'
+```
+
 **Run launched 2026-11-24 16:11 (Africa/Cairo):** `runs/llm/20261124T161100_tier5pct_vllm`, 617,041 unique pairs (617,568 edges, 11,160 threads), thread-prefix order, `--stop-at 2026-11-25T08:00+02:00`.
