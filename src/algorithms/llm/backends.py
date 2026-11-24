@@ -1,6 +1,9 @@
 """Backend-agnostic LLM interface. A backend maps (parent, body) -> Result; probabilities may be None."""
 import hashlib
 import json
+import math
+import re
+import threading
 import time
 from dataclasses import dataclass
 
@@ -187,9 +190,128 @@ class OpenAIBackend:
         return Result(fields, probs, time.time() - t0, j.get("usage", {}).get("completion_tokens", 0))
 
 
+_VALUE_START = re.compile(r'"agreement"\s*:\s*"')
+_STRIP = ' \t\n\r":,{}'
+
+
+def value_token_probs(content: list[dict], field_re=_VALUE_START) -> dict | None:
+    """OpenAI-format logprobs (choices[0].logprobs.content): locate the generated token that covers the FIRST character of the agreement
+    value by accumulating the decoded text (tokenisation may merge the opening quote with the value, e.g. '":"ag'), then map that token and
+    its top_logprobs alternatives to labels by prefix after stripping quotes/colons/whitespace. Returns None if the value or a label is not found."""
+    spans, pos = [], 0
+    for tok in content:
+        t = tok.get("token") or ""
+        spans.append((pos, pos + len(t)))
+        pos += len(t)
+    text = "".join(tok.get("token") or "" for tok in content)
+    m = field_re.search(text)
+    if not m:
+        return None
+    start = m.end()
+    i = next((k for k, (a, b) in enumerate(spans) if a <= start < b), None)
+    if i is None:
+        return None
+    tok = content[i]
+    raw: dict = {}
+    for alt in [{"token": tok["token"], "logprob": tok["logprob"]}] + list(tok.get("top_logprobs") or []):
+        lab = label_of_token((alt.get("token") or "").strip(_STRIP))
+        if lab and alt.get("logprob") is not None and alt["logprob"] > -1e30:
+            raw[lab] = max(raw.get(lab, 0.0), math.exp(alt["logprob"]))
+    return normalise(raw)
+
+
+class BackendDown(Exception):
+    """Transport-level failure that persisted through all retries (server dead or unreachable)."""
+
+
+class VLLMBackend:
+    """vLLM OpenAI-compatible server (D-M9). Same prompt, schema and decoding as the Ollama backend: temperature 0, seed 0, max_tokens 60,
+    thinking off, logprobs with top_logprobs 10, JSON schema enforced server-side through response_format json_schema (xgrammar).
+    cfg keys: base_url (…:8000), served_model (name the server exposes), model (cache key, e.g. qwen3.5-9b@vllm), quant_label (bf16),
+    weights_path (for provenance). Thread-safe: one requests.Session per thread."""
+
+    def __init__(self, cfg: dict):
+        self.cfg, self.url = cfg, cfg["base_url"].rstrip("/")
+        self._tls = threading.local()
+
+    @property
+    def session(self) -> requests.Session:
+        s = getattr(self._tls, "s", None)
+        if s is None:
+            s = self._tls.s = requests.Session()
+        return s
+
+    def info(self) -> dict:
+        c = self.cfg
+        try:
+            v = self.session.get(f"{self.url}/version", timeout=10).json().get("version", "?")
+        except Exception:
+            v = "?"
+        return {"quantization": c.get("quant_label", "bf16"), "ollama_version": f"vllm-{v}", "vllm_version": v,
+                "served_model": c["served_model"], "family": "qwen3_5"}
+
+    def alive(self, timeout: float = 5) -> bool:
+        try:
+            return self.session.get(f"{self.url}/health", timeout=timeout).status_code == 200
+        except Exception:
+            return False
+
+    def request(self, parent: str, body: str) -> dict:
+        c = self.cfg
+        return {"model": c["served_model"],
+                "messages": [{"role": "system", "content": system_prompt(c["prompt_version"])},
+                             {"role": "user", "content": user_message(parent, body, c["max_chars"])}],
+                "temperature": c["temperature"], "seed": c["seed"], "max_tokens": c["num_predict"],
+                "logprobs": c["prob_method"] == "logprobs", "top_logprobs": c["top_logprobs"] if c["prob_method"] == "logprobs" else None,
+                "chat_template_kwargs": {"enable_thinking": False},
+                "response_format": {"type": "json_schema", "json_schema": {"name": "extraction", "strict": True, "schema": SCHEMA}}}
+
+    def _post(self, req: dict) -> dict:
+        """POST with backoff on transport errors / 5xx (server restarts, overload). Raises BackendDown after ~cfg['down_after_s'] seconds."""
+        deadline, wait = time.time() + self.cfg.get("down_after_s", 300), 2.0
+        while True:
+            try:
+                r = self.session.post(f"{self.url}/v1/chat/completions", json=req, timeout=self.cfg.get("request_timeout", 600))
+                if r.status_code < 500:
+                    r.raise_for_status()
+                    return r.json()
+                err = f"HTTP {r.status_code}: {r.text[:200]}"
+            except (requests.ConnectionError, requests.Timeout) as e:
+                err = repr(e)
+            if time.time() > deadline:
+                raise BackendDown(err)
+            time.sleep(wait)
+            wait = min(wait * 2, 30)
+
+    def extract(self, parent: str, body: str) -> Result:
+        c, t0 = self.cfg, time.time()
+        j = self._post(self.request(parent, body))
+        ch = j["choices"][0]
+        try:
+            fields = validate(json.loads(ch["message"].get("content") or ""))
+        except ValueError as e:  # JSONDecodeError is a ValueError
+            raise InvalidOutput(str(e))
+        probs = value_token_probs((ch.get("logprobs") or {}).get("content") or []) if c["prob_method"] == "logprobs" else None
+        return Result(fields, probs, time.time() - t0, (j.get("usage") or {}).get("completion_tokens", 0))
+
+
 def make_backend(cfg: dict):
-    """cfg["backend"]: ollama (default) | llama-server | vllm | openai."""
-    return OpenAIBackend(cfg) if cfg.get("backend") in ("llama-server", "vllm", "openai") else OllamaBackend(cfg)
+    """cfg["backend"]: ollama (default) | vllm | llama-server | openai."""
+    if cfg.get("backend") == "vllm":
+        return VLLMBackend(cfg)
+    return OpenAIBackend(cfg) if cfg.get("backend") in ("llama-server", "openai") else OllamaBackend(cfg)
+
+
+def load_config(path: str = "configs/llm/llm.yaml", backend: str | None = None) -> dict:
+    """Top-level keys are the Ollama defaults; a `vllm:` block overrides them when backend == "vllm" (D-M9)."""
+    import yaml
+    cfg = yaml.safe_load(open(path))
+    b = backend or cfg.get("backend", "ollama")
+    out = {k: v for k, v in cfg.items() if k not in ("vllm",)}
+    if b == "vllm":
+        out.update(cfg.get("vllm") or {})
+    out["backend"] = b
+    return out
 
 
 class MockBackend:

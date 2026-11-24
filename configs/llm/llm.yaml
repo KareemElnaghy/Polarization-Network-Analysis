@@ -13,3 +13,15 @@ prob_method: logprobs       # logprobs | samples
 k_samples: 10               # only for prob_method=samples and the logprob validation
 top_logprobs: 10
 store: data/llm/extractions.sqlite   # append-only; data/ is git-ignored
+
+# D-M9: vLLM backend (select with --backend vllm). Overrides the keys above; prompt, schema, truncation and decoding are unchanged.
+# The cache key encodes engine + weight format, so these rows never collide with the Ollama (qwen3.5:9b-q4_K_M / Q4_K_M) rows.
+vllm:
+  base_url: http://localhost:8000
+  served_model: qwen3.5-9b          # --served-model-name in scripts/llm/wsl/serve_vllm.sh
+  model: qwen3.5-9b@vllm            # cache-key model column
+  quant_label: bf16                 # cache-key quant column (HF Qwen/Qwen3.5-9B safetensors, bf16)
+  weights_path: /home/ubuntu/models/qwen3.5-9b
+  concurrency: 64                   # in-flight requests; vLLM batches them (benchmarked at 32/64/128, D-M9)
+  down_after_s: 300                 # transport errors retried with backoff this long, then the run exits for the watcher to relaunch
+  commit_every: 200                 # single SQLite writer: rows per commit

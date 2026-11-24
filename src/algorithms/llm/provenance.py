@@ -16,6 +16,34 @@ def sha256(path) -> str:
     return h.hexdigest()
 
 
+def weights_fingerprint(path: str) -> dict:
+    """Cheap, exact identity of a HF snapshot: the commit hash and per-file sha256 etags that `hf download` records under
+    <path>/.cache/huggingface/download/*.metadata (line 1 commit, line 2 etag = sha256 for LFS files). Falls back to file sizes."""
+    p = Path(path)
+    meta = sorted((p / ".cache/huggingface/download").glob("*.metadata"))
+    out = {"path": str(p), "files": {}}
+    for m in meta:
+        lines = m.read_text().splitlines()
+        out["commit"] = lines[0] if lines else "?"
+        out["files"][m.name[:-len(".metadata")]] = lines[1] if len(lines) > 1 else "?"
+    if not meta:
+        out["files"] = {f.name: f.stat().st_size for f in sorted(p.glob("*")) if f.is_file()}
+    out["digest"] = hashlib.sha256(json.dumps(out["files"], sort_keys=True).encode()).hexdigest()
+    return out
+
+
+def engine_manifest(cfg: dict, info: dict) -> dict:
+    """Engine provenance for the run manifest (D-M9)."""
+    e = {"backend": cfg.get("backend", "ollama"), "server_info": info, "concurrency": cfg.get("concurrency") or cfg.get("parallel")}
+    if cfg.get("backend") == "vllm":
+        e.update(vllm_version=info.get("vllm_version"), served_model=cfg.get("served_model"), weights_format=cfg.get("quant_label"),
+                 nondeterminism_note="vLLM batches concurrent requests; even at temperature 0 / seed 0 the floating-point reduction order "
+                                     "depends on batch composition, so a rerun can flip a few near-tied tokens and shift logprobs slightly.")
+        if cfg.get("weights_path") and Path(cfg["weights_path"]).exists():
+            e["weights"] = weights_fingerprint(cfg["weights_path"])
+    return e
+
+
 def _git(*a) -> str:
     return subprocess.run(["git", *a], capture_output=True, text=True).stdout.strip()
 
