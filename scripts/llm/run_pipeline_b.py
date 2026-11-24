@@ -32,12 +32,15 @@ def main():
     ap.add_argument("--sources", default=None)
     ap.add_argument("--min-edges", type=int, default=None, help="plumbing checks only")
     ap.add_argument("--min-giant", type=int, default=None)
+    ap.add_argument("--workers", type=int, default=None, help="override pipeline_b.yaml workers (null-draw process pool)")
     a = ap.parse_args()
     bc = yaml.safe_load(open("configs/llm/pipeline_b.yaml"))
     if a.min_edges:
         bc["min_edges"] = a.min_edges
     if a.min_giant:
         bc["min_giant_nodes"] = a.min_giant
+    if a.workers:
+        bc["workers"] = a.workers
     src_man = json.load(open(Path(a.extraction_run) / "manifest.json"))
     cfg, rate = src_man["config"], src_man["sample_rate"]
     sel = pd.read_parquet(Path(a.extraction_run) / "selected_edges.parquet")
