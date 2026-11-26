@@ -151,3 +151,116 @@ def pair_hash(parent: str, body: str, max_chars: dict) -> str:
 
 def was_truncated(parent: str, body: str, max_chars: dict) -> bool:
     return len(parent) > max_chars["parent"] or len(body) > max_chars["body"]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# chow1 (2026-11-26): Pipeline A labeller, faithful to Chowdhury, Rashid & Terejanu (2026, arXiv:2601.00927, sec. 2.2 and 2.4).
+# Same unit and input as the paper: one call per comment, Comment1 = the comment being labelled (the reply), Comment2 = the comment it
+# replies to, Comment2 = "" for the first comment of a thread (agreement then not asked). Same attributes, same order and same value sets
+# as the paper's function call (stance; agreement yes/no/don't know; affect yes/no/don't know), instruction wording kept close to the paper.
+# Deviations (project decisions, 2026-11-26): no *_explanation fields (time budget); topic = Democratic vs Republican (2016 US election),
+# stance values democratic / republican / dont_know; "tweet" -> "comment" (Reddit); JSON schema enforced; Qwen3.5-9B instead of LLaMA 3.1 70B.
+# The parent's stance and affect come from the parent's OWN call (as in the paper), never from subreddit or user metadata.
+STANCE = ["democratic", "republican", "dont_know"]
+YND = ["yes", "no", "dont_know"]
+CHOW_TOPIC = "Democratic vs Republican (US politics, 2016 election)"
+PROMPTS["chow1"] = f"""Analyze the content of the provided comments to assess their stance and emotional tone with respect to the topic: {CHOW_TOPIC}.
+Provide detailed classifications for stance, agreement between comments, and affective polarization (emotional negativity towards opposing views).
+You are given two Reddit comments: Comment1 is a reply and Comment2 is the comment it replies to. If Comment1 is the first comment of a thread, Comment2 is an empty string ("") and agreement is not applicable.
+Return JSON with these fields, in this order:
+- comment1_stance: Classify comment1's stance on the topic: {CHOW_TOPIC}. Possible values: democratic (comment1 supports the Democratic party or a Democratic candidate such as Clinton or Sanders, or opposes the Republican party or Republicans as a group), republican (comment1 supports the Republican party or a Republican candidate such as Trump, Cruz, Rubio or Kasich, or opposes the Democratic party or Democrats as a group), dont_know (the stance is unclear: comment1 takes no side between the parties, only reports facts, polls or results, or only criticises a politician or their supporters without siding with the other party). Mentioning a party or candidate is not a stance.
+- comments_agreement (only when Comment2 is not empty): Classify the agreement between comment1 and comment2 with respect to the topic: {CHOW_TOPIC}. Agreement indicates similar views; disagreement means opposing views. Possible values: yes (agreement), no (disagreement), dont_know (unclear).
+- comment1_affect: Classify comment1's affective polarization, i.e., deeply negative emotions or attitudes specifically towards people who hold opposing views on the topic: {CHOW_TOPIC}. The focus is on emotional negativity beyond the stance itself. Possible values: yes (contains affective polarization), no (doesn't contain), dont_know (uncertain).
+Judge only the text shown."""
+CHOW_VERSIONS = {"chow1"}
+CHOW_SCHEMA_PAIR = {"type": "object",
+                    "properties": {"comment1_stance": {"type": "string", "enum": STANCE},
+                                   "comments_agreement": {"type": "string", "enum": YND},
+                                   "comment1_affect": {"type": "string", "enum": YND}},
+                    "required": ["comment1_stance", "comments_agreement", "comment1_affect"], "additionalProperties": False}
+CHOW_SCHEMA_ROOT = {"type": "object",
+                    "properties": {"comment1_stance": {"type": "string", "enum": STANCE},
+                                   "comment1_affect": {"type": "string", "enum": YND}},
+                    "required": ["comment1_stance", "comment1_affect"], "additionalProperties": False}
+
+
+def schema_for(version: str, root: bool = False) -> dict:
+    """JSON schema the server enforces for this prompt version (root = first comment of a thread, chow prompts only)."""
+    if version in CHOW_VERSIONS:
+        return CHOW_SCHEMA_ROOT if root else CHOW_SCHEMA_PAIR
+    return SCHEMA
+
+
+def user_message_for(version: str, parent: str, body: str, max_chars: dict) -> str:
+    """chow prompts: the paper's 'Tweet1: [reply] / Tweet2: [parent]' layout; empty parent -> Comment2: "". Other prompts: user_message."""
+    if version in CHOW_VERSIONS:
+        p = clip(parent, max_chars["parent"])
+        return f"Comment1: {clip(body, max_chars['body'])}\nComment2: {p if p else chr(34) * 2}"
+    return user_message(parent, body, max_chars)
+
+
+def field_labels(schema: dict) -> dict:
+    """{field: [allowed values]} in schema order; booleans -> ['true', 'false'] (their JSON spelling)."""
+    return {k: (v["enum"] if "enum" in v else ["true", "false"]) for k, v in schema["properties"].items()}
+
+# chow2 (2026-11-26): chow1 + the paper's stance explanation BEFORE the stance label (Chowdhury's field order), capped at one short sentence
+# (200 chars); agreement and affect keep no explanation. Reason: without any reasoning step Qwen3.5-9B labels most comments that criticise
+# Republicans as "republican" (smoke + 12 hand-written probes, 2026-11-26); with the one-sentence explanation it gets 7 of 8 clear probes.
+_c = PROMPTS["chow1"]
+PROMPTS["chow2"] = _c.replace("- comment1_stance: Classify comment1's stance",
+                              "- comment1_stance_explanation: Provide a brief explanation (one short sentence) of comment1's stance on the topic: "
+                              f"{CHOW_TOPIC}: which side, if any, the author of comment1 is on and why. If the stance is unclear, say so.\n"
+                              "- comment1_stance: Classify comment1's stance", 1).replace(
+                              "Classify comment1's stance on the topic: " + CHOW_TOPIC + ". Possible values:",
+                              "Classify comment1's stance on the topic: " + CHOW_TOPIC + ". This classification should be based on the explanation "
+                              "provided in comment1_stance_explanation. Possible values:", 1)
+assert PROMPTS["chow2"].count("comment1_stance_explanation") == 2
+CHOW_VERSIONS.add("chow2")
+_EXPL = {"comment1_stance_explanation": {"type": "string", "maxLength": 200}}
+CHOW2_SCHEMA_PAIR = {**CHOW_SCHEMA_PAIR, "properties": {**_EXPL, **CHOW_SCHEMA_PAIR["properties"]},
+                     "required": ["comment1_stance_explanation"] + CHOW_SCHEMA_PAIR["required"]}
+CHOW2_SCHEMA_ROOT = {**CHOW_SCHEMA_ROOT, "properties": {**_EXPL, **CHOW_SCHEMA_ROOT["properties"]},
+                     "required": ["comment1_stance_explanation"] + CHOW_SCHEMA_ROOT["required"]}
+_SCHEMAS = {"chow1": (CHOW_SCHEMA_PAIR, CHOW_SCHEMA_ROOT), "chow2": (CHOW2_SCHEMA_PAIR, CHOW2_SCHEMA_ROOT)}
+
+
+def schema_for(version: str, root: bool = False) -> dict:  # noqa: F811  (replaces the chow1-only version above)
+    """JSON schema the server enforces for this prompt version (root = first comment of a thread, chow prompts only)."""
+    if version in _SCHEMAS:
+        return _SCHEMAS[version][1 if root else 0]
+    return SCHEMA
+
+
+def field_labels(schema: dict) -> dict:  # noqa: F811
+    """{field: [allowed values]} for the categorical fields in schema order (free-text fields such as explanations are skipped)."""
+    return {k: (v["enum"] if "enum" in v else ["true", "false"]) for k, v in schema["properties"].items() if "enum" in v or v["type"] == "boolean"}
+# minimum max_tokens per prompt version (llm.yaml num_predict 60 fits v2/chow1; chow2's 200-char explanation needs more, else truncated JSON)
+MIN_MAX_TOKENS = {"chow2": 160}
+
+# stance1 (2026-11-26): stance + affect pass for the 5% tier, which already has the v2 labels. Same unit, input layout and wording as chow1
+# (stance and affect instructions copied verbatim), without the agreement field: Pipeline A on the 5% tier = stance1 stance and affect +
+# v2 agreement mapped to Chowdhury's yes/no/don't know (src/algorithms/pipeline_a/chowdhury.py, edge_scores_hybrid). Affect is asked
+# rather than inferred because a thread's top-level comments (parents of ~25% of edges) have no v2 row.
+_s = PROMPTS["chow1"]
+_i, _j, _k = _s.index("- comment1_stance:"), _s.index("- comments_agreement"), _s.index("- comment1_affect:")
+PROMPTS["stance1"] = (_s[:_s.index("Return JSON")].replace(" and agreement is not applicable", "").replace(
+                          "Provide detailed classifications for stance, agreement between comments, and affective polarization",
+                          "Provide detailed classifications for stance and affective polarization")
+                      + "Return JSON with these fields, in this order:" + chr(10) + _s[_i:_j] + _s[_k:])
+STANCE_SCHEMA = CHOW_SCHEMA_ROOT  # comment1_stance, comment1_affect
+CHOW_VERSIONS.add("stance1")
+_SCHEMAS["stance1"] = (STANCE_SCHEMA, STANCE_SCHEMA)
+
+# stance2 (2026-11-26): stance1 + the one-sentence stance explanation before the stance label, exactly as in chow2 (project decision after
+# the 300-pair comparison: without it 31 of 83 "republican" labels change, mostly comments criticising Trump/Republicans).
+PROMPTS["stance2"] = PROMPTS["stance1"].replace("- comment1_stance: Classify comment1's stance",
+                                                "- comment1_stance_explanation: Provide a brief explanation (one short sentence) of comment1's stance on the topic: "
+                                                f"{CHOW_TOPIC}: which side, if any, the author of comment1 is on and why. If the stance is unclear, say so.\n"
+                                                "- comment1_stance: Classify comment1's stance", 1).replace(
+                                                "Classify comment1's stance on the topic: " + CHOW_TOPIC + ". Possible values:",
+                                                "Classify comment1's stance on the topic: " + CHOW_TOPIC + ". This classification should be based on the explanation "
+                                                "provided in comment1_stance_explanation. Possible values:", 1)
+assert PROMPTS["stance2"].count("comment1_stance_explanation") == 2
+CHOW_VERSIONS.add("stance2")
+_SCHEMAS["stance2"] = (CHOW2_SCHEMA_ROOT, CHOW2_SCHEMA_ROOT)  # explanation, stance, affect
+MIN_MAX_TOKENS["stance2"] = 160

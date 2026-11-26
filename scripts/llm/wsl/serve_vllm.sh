@@ -31,4 +31,6 @@ exec "$HOME/vllm-env/bin/vllm" serve "$MODEL" \
   --max-num-batched-tokens "${MNBT:-8192}" \
   --max-logprobs 20 \
   --generation-config vllm \
+  ${SPEC:+--speculative-config} ${SPEC:+"$SPEC"} \
+  ${CPU_OFFLOAD_GB:+--cpu-offload-gb} ${CPU_OFFLOAD_GB:+"$CPU_OFFLOAD_GB"} \
   --seed 0 >"$LOG" 2>&1

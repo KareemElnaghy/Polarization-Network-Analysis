@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import requests
 
-from .schema import (AGREEMENT, COMPACT_GBNF, COMPACT_REGEX, COMPACT_VERSIONS, LABELLED_GBNF, LABELLED_REGEX, LABELLED_VERSIONS, SCHEMA, parse_compact,
-                     parse_labelled, system_prompt, user_message)
+from .schema import (AGREEMENT, CHOW_VERSIONS, COMPACT_GBNF, COMPACT_REGEX, COMPACT_VERSIONS, LABELLED_GBNF, LABELLED_REGEX, LABELLED_VERSIONS, SCHEMA,
+                     MIN_MAX_TOKENS, field_labels, parse_compact, parse_labelled, schema_for, system_prompt, user_message, user_message_for)
 
 
 class InvalidOutput(Exception):
@@ -23,15 +23,16 @@ class Result:
     probs: dict | None      # {"agree":p,"neutral":p,"disagree":p} or None
     latency: float
     n_tokens: int = 0
+    field_probs: dict | None = None  # vLLM only: {field: {"p": {label: p}, "mass": raw label mass in the top-k, "missing": [labels not in top-k]}}
 
 
-def validate(obj) -> dict:
-    """Raise InvalidOutput unless obj matches SCHEMA."""
-    if not isinstance(obj, dict) or list(obj) != list(SCHEMA["properties"]):
+def validate(obj, schema: dict = SCHEMA) -> dict:
+    """Raise InvalidOutput unless obj matches schema (keys in schema order, values allowed)."""
+    if not isinstance(obj, dict) or list(obj) != list(schema["properties"]):
         raise InvalidOutput(f"bad keys: {obj}")
-    for k, spec in SCHEMA["properties"].items():
+    for k, spec in schema["properties"].items():
         v = obj[k]
-        ok = isinstance(v, bool) if spec["type"] == "boolean" else v in spec["enum"]
+        ok = isinstance(v, bool) if spec["type"] == "boolean" else (v in spec["enum"]) if "enum" in spec else isinstance(v, str)
         if not ok:
             raise InvalidOutput(f"bad value {k}={v!r}")
     return obj
@@ -194,6 +195,44 @@ _VALUE_START = re.compile(r'"agreement"\s*:\s*"')
 _STRIP = ' \t\n\r":,{}'
 
 
+def label_of_prefix(tok: str, labels: list[str]) -> str | None:
+    """Map a value's first token to the unique label it is a prefix of ("dis" -> disagree, "m" -> mild, "re" -> republican)."""
+    t = tok.strip(_STRIP).lower()
+    if not t:
+        return None
+    hit = [lab for lab in labels if lab.startswith(t)]
+    return hit[0] if len(hit) == 1 else None
+
+
+def field_value_probs(content: list[dict], field: str, labels: list[str]) -> dict | None:
+    """value_token_probs for any field (string enum or JSON boolean). Probabilities are renormalised over the field's labels, which equals a
+    softmax over the labels' first-token logits when those first tokens differ (checked for Qwen3.5: agree/neutral/dis, dem/re/dont,
+    yes/no/dont, low/medium/high, none/m/strong, true/false). Also returns the raw label mass found in the top-k (vLLM may report logprobs
+    from before the grammar mask, so non-label tokens can take part of the top-k) and the labels missing from it (probability 0 after
+    renormalising). None if the value token is not found or no label is in its top-k."""
+    spans, pos = [], 0
+    for tok in content:
+        t = tok.get("token") or ""
+        spans.append((pos, pos + len(t)))
+        pos += len(t)
+    text = "".join(tok.get("token") or "" for tok in content)
+    m = re.search(r'"%s"\s*:\s*"?' % re.escape(field), text)
+    if not m:
+        return None
+    i = next((k for k, (a, b) in enumerate(spans) if a <= m.end() < b), None)
+    if i is None:
+        return None
+    tok, raw = content[i], {}
+    for alt in [{"token": tok["token"], "logprob": tok["logprob"]}] + list(tok.get("top_logprobs") or []):
+        lab = label_of_prefix(alt.get("token") or "", labels)
+        if lab and alt.get("logprob") is not None and alt["logprob"] > -1e30:
+            raw[lab] = max(raw.get(lab, 0.0), math.exp(alt["logprob"]))
+    mass = sum(raw.values())
+    if mass <= 0:
+        return None
+    return {"p": {lab: raw.get(lab, 0.0) / mass for lab in labels}, "mass": mass, "missing": [lab for lab in labels if lab not in raw]}
+
+
 def value_token_probs(content: list[dict], field_re=_VALUE_START) -> dict | None:
     """OpenAI-format logprobs (choices[0].logprobs.content): locate the generated token that covers the FIRST character of the agreement
     value by accumulating the decoded text (tokenisation may merge the opening quote with the value, e.g. '":"ag'), then map that token and
@@ -257,14 +296,15 @@ class VLLMBackend:
             return False
 
     def request(self, parent: str, body: str) -> dict:
-        c = self.cfg
+        c, v = self.cfg, self.cfg["prompt_version"]
         return {"model": c["served_model"],
-                "messages": [{"role": "system", "content": system_prompt(c["prompt_version"])},
-                             {"role": "user", "content": user_message(parent, body, c["max_chars"])}],
-                "temperature": c["temperature"], "seed": c["seed"], "max_tokens": c["num_predict"],
+                "messages": [{"role": "system", "content": system_prompt(v)},
+                             {"role": "user", "content": user_message_for(v, parent, body, c["max_chars"])}],
+                "temperature": c["temperature"], "seed": c["seed"], "max_tokens": max(c["num_predict"], MIN_MAX_TOKENS.get(v, 0)),
                 "logprobs": c["prob_method"] == "logprobs", "top_logprobs": c["top_logprobs"] if c["prob_method"] == "logprobs" else None,
                 "chat_template_kwargs": {"enable_thinking": False},
-                "response_format": {"type": "json_schema", "json_schema": {"name": "extraction", "strict": True, "schema": SCHEMA}}}
+                "response_format": {"type": "json_schema", "json_schema": {"name": "extraction", "strict": True,
+                                                                           "schema": schema_for(v, root=not parent)}}}
 
     def _post(self, req: dict) -> dict:
         """POST with backoff on transport errors / 5xx (server restarts, overload). Raises BackendDown after ~cfg['down_after_s'] seconds."""
@@ -287,18 +327,28 @@ class VLLMBackend:
         c, t0 = self.cfg, time.time()
         j = self._post(self.request(parent, body))
         ch = j["choices"][0]
+        schema = schema_for(c["prompt_version"], root=not parent)
         try:
-            fields = validate(json.loads(ch["message"].get("content") or ""))
+            fields = validate(json.loads(ch["message"].get("content") or ""), schema)
         except ValueError as e:  # JSONDecodeError is a ValueError
             raise InvalidOutput(str(e))
-        probs = value_token_probs((ch.get("logprobs") or {}).get("content") or []) if c["prob_method"] == "logprobs" else None
-        return Result(fields, probs, time.time() - t0, (j.get("usage") or {}).get("completion_tokens", 0))
+        probs = fprobs = None
+        if c["prob_method"] == "logprobs":
+            lp = (ch.get("logprobs") or {}).get("content") or []
+            fprobs = {k: field_value_probs(lp, k, labs) for k, labs in field_labels(schema).items()}
+            if "agreement" in schema["properties"]:  # Pipeline B p_agree/p_neutral/p_disagree columns (unchanged method)
+                probs = value_token_probs(lp)
+            else:  # chow prompts have no p_ columns; probs == {} means every field's probabilities were found (None counts as no_probs)
+                probs = {} if all(f is not None for f in fprobs.values()) else None
+        return Result(fields, probs, time.time() - t0, (j.get("usage") or {}).get("completion_tokens", 0), fprobs)
 
 
 def make_backend(cfg: dict):
     """cfg["backend"]: ollama (default) | vllm | llama-server | openai."""
     if cfg.get("backend") == "vllm":
         return VLLMBackend(cfg)
+    if cfg.get("prompt_version") in CHOW_VERSIONS:
+        raise ValueError(f"prompt {cfg['prompt_version']} (Pipeline A, Chowdhury) is implemented for the vLLM backend only")
     return OpenAIBackend(cfg) if cfg.get("backend") in ("llama-server", "openai") else OllamaBackend(cfg)
 
 

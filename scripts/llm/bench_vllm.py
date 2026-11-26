@@ -26,11 +26,16 @@ ap.add_argument("--n", type=int, default=2000)
 ap.add_argument("--concurrency", default="32,64,128")
 ap.add_argument("--seed", type=int, default=0)
 ap.add_argument("--name", default="bench_vllm")
+ap.add_argument("--ref", choices=["ollama", "vllm"], default="ollama",
+                help="reference rows for agreement: Ollama q4_K_M, or the existing vLLM bf16 rows (to test a server change, e.g. MTP speculative decoding)")
 a = ap.parse_args()
 
 cfg = load_config(backend="vllm")
-ocfg = load_config(backend="ollama")
-octx = {"model": ocfg["model"], "quant": "Q4_K_M", "prompt_version": ocfg["prompt_version"], "temperature": ocfg["temperature"], "seed": ocfg["seed"]}
+if a.ref == "vllm":
+    octx = {"model": cfg["model"], "quant": "bf16", "prompt_version": cfg["prompt_version"], "temperature": cfg["temperature"], "seed": cfg["seed"]}
+else:
+    ocfg = load_config(backend="ollama")
+    octx = {"model": ocfg["model"], "quant": "Q4_K_M", "prompt_version": ocfg["prompt_version"], "temperature": ocfg["temperature"], "seed": ocfg["seed"]}
 main = Store(cfg["store"])
 old = main.table(octx).set_index("pair_hash")
 e = load_shared(0.05)

@@ -37,7 +37,7 @@ def aggregate_weekly(df: pd.DataFrame, rules: dict) -> pd.DataFrame:
     """df has week + the columns from score_edges. P_A = mean score; also median, share >= threshold, n, variants."""
     g = df.groupby("week")
     w = pd.DataFrame({"P_A": g.score.mean(), "median": g.score.median(),
-                      "share_high": g.score.apply(lambda s: (s >= rules["high_threshold"]).mean()),
+                      "share_high": g.score.apply(lambda s: (s > rules["high_threshold"]).mean()),  # > 7 as in Chowdhury
                       "n": g.size(), "A_disagree": g.is_disagree.mean(), "A_hostility": g.score_hostility_only.mean()})
     w["low_n"] = w.n < rules["min_edges_per_week"]
     return w.reset_index()

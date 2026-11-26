@@ -21,7 +21,7 @@ sys.path.insert(0, ".")
 from src.algorithms.llm import extract, provenance
 from src.algorithms.llm.backends import load_config, make_backend
 from src.algorithms.llm.data import load_shared
-from src.algorithms.llm.schema import pair_hash
+from src.algorithms.llm.schema import CHOW_VERSIONS, pair_hash
 from src.algorithms.llm.store import Store
 
 ap = argparse.ArgumentParser()
@@ -34,8 +34,21 @@ ap.add_argument("--store", default=None, help="override the store path (scratch 
 ap.add_argument("--concurrency", type=int, default=None)
 ap.add_argument("--limit", type=int, default=None, help="only the first N unique pairs in processing order (smoke tests)")
 ap.add_argument("--plan-only", action="store_true")
+ap.add_argument("--prompt-version", default=None, help="override llm.yaml prompt_version: v2 = Pipeline B/shared labels, chow1 = Pipeline A "
+                "(Chowdhury); a different prompt version is a different cache key in the same store")
+ap.add_argument("--shard", default=None, help="K[,K...]/N: keep only pairs whose hash bucket (sha1 mod N) is in the list, "
+                "e.g. 0/2 and 1/2 on two machines, or 0,1/5 and 2,3,4/5 for a 2:3 speed split; buckets are disjoint, "
+                "processing order (frac) is unchanged, so the union of all shards at any stopping point is a thread-prefix")
 a = ap.parse_args()
+shard = None
+if a.shard:
+    ks, n = a.shard.split("/")
+    shard = (sorted({int(k) for k in ks.split(",")}), int(n))
+    if not shard[0] or any(k < 0 or k >= shard[1] for k in shard[0]):
+        sys.exit(f"bad --shard {a.shard}")
 cfg = load_config(backend=a.backend)
+if a.prompt_version:
+    cfg["prompt_version"] = a.prompt_version
 if a.concurrency:
     cfg["concurrency"] = a.concurrency
 if a.store:
@@ -64,8 +77,26 @@ for wk, g in e.groupby("week"):
     # position of each thread along its week's random thread order, as a fraction of the week's selected edges: processing in
     # ascending order gives a thread-complete subsample at about the same fraction in every week at any stopping point
     sel.append(gk.assign(frac=gk.link_id.map(ends) / cum))
-sel = pd.concat(sel)
+sel = pd.concat(sel).assign(role="edge")
+if cfg["prompt_version"] in CHOW_VERSIONS:
+    # Pipeline A (Chowdhury): every comment is labelled in its own call as Comment1 with its parent as Comment2, so a reply's parent needs a
+    # call of its own too. Parent that is itself a reply in the sample -> its own (grandparent, parent) pair; otherwise (top-level comment,
+    # or its own parent was removed/empty) -> a thread-root call with Comment2 = "". Parent rows inherit the earliest frac of their children,
+    # so a thread-prefix stop still has the parents of every edge it labelled.
+    need = sel[~sel.parent_comment_id.isin(set(sel.comment_id))].groupby("parent_comment_id").agg(frac=("frac", "min"), week=("week", "first"),
+                                                                                                   link_id=("link_id", "first"), text=("parent", "first"))
+    own = e[e.comment_id.isin(need.index)].drop_duplicates("comment_id").set_index("comment_id")
+    par = own.assign(frac=need.frac.reindex(own.index), role="parent").reset_index()
+    rest = need[~need.index.isin(own.index)]
+    roots = pd.DataFrame({"comment_id": rest.index, "parent_comment_id": None, "link_id": rest.link_id.values, "week": rest.week.values,
+                          "parent": "", "body": rest.text.values, "frac": rest.frac.values, "role": "root"})
+    print(f"chow: {len(sel)} edges, +{len(par)} parent pairs, +{len(roots)} thread-root calls (Comment2 empty)")
+    sel = pd.concat([sel, par[sel.columns], roots[sel.columns]], ignore_index=True)
 sel["h"] = [pair_hash(p, b, cfg["max_chars"]) for p, b in zip(sel.parent, sel.body)]
+if shard:
+    n_all = sel.h.nunique()
+    sel = sel[[int(h, 16) % shard[1] in shard[0] for h in sel.h]]
+    print(f"shard {a.shard}: {sel.h.nunique()} of {n_all} unique pairs")
 if a.limit:
     keep_h = sel.sort_values("frac", kind="stable").drop_duplicates("h").h.head(a.limit)
     sel = sel[sel.h.isin(set(keep_h))]
@@ -81,8 +112,8 @@ backend = make_backend(cfg)
 info = backend.info()
 run = provenance.new_run(a.name, cfg, ["data/processed/edges_sampled/sampled_threads.parquet", "configs/llm/llm.yaml"],
                          sample_rate=a.rate, budget_per_week=a.budget, weeks=[per_week.index.min(), per_week.index.max()],
-                         stop_at=a.stop_at, store=cfg["store"], engine=provenance.engine_manifest(cfg, info))
-sel[["comment_id", "link_id", "week", "h", "frac"]].to_parquet(run / "selected_edges.parquet")
+                         stop_at=a.stop_at, store=cfg["store"], shard=a.shard, engine=provenance.engine_manifest(cfg, info))
+sel[["comment_id", "parent_comment_id", "link_id", "week", "h", "frac", "role"]].to_parquet(run / "selected_edges.parquet")
 t0 = time.time()
 log = run / "status.json"
 

@@ -16,6 +16,8 @@ sys.path.insert(0, ".")
 from src.algorithms.llm import provenance
 from src.algorithms.llm.store import Store
 from src.algorithms.pipeline_a import aggregate as pa
+from src.algorithms.pipeline_a import chowdhury as chow
+from src.algorithms.llm.schema import CHOW_VERSIONS
 
 ap = argparse.ArgumentParser()
 ap.add_argument("extraction_run")
@@ -29,6 +31,24 @@ store = Store(cfg["store"])
 quant = store.db.execute("SELECT DISTINCT quant FROM extractions WHERE model=?", (cfg["model"],)).fetchone()[0]
 ctx = {"model": cfg["model"], "quant": quant, "prompt_version": cfg["prompt_version"], "temperature": cfg["temperature"], "seed": cfg["seed"]}
 ext = store.table(ctx).drop(columns=["model", "quant", "prompt_version", "temperature", "seed"])
+if cfg["prompt_version"] in CHOW_VERSIONS:  # faithful Chowdhury path (Table 1 + conversation means); the additive rules below are not used
+    if cfg["prompt_version"] in ("stance1", "stance2"):  # 5% tier: agreement from the v2 rows of the same pairs
+        v2 = store.table({**ctx, "prompt_version": "v2"})
+        edges = chow.edge_scores_hybrid(sel, ext, v2)
+    else:
+        edges = chow.edge_scores(sel, ext)
+    weekly = chow.weekly(edges)
+    run = provenance.new_run(a.name, cfg, [str(Path(a.extraction_run) / "selected_edges.parquet")], sample_rate=src_man.get("sample_rate"),
+                             source_run=src_man["run_id"], rules_version="chowdhury2026-table1")
+    edges.drop(columns=["frac"], errors="ignore").to_parquet(run / "edge_scores.parquet")
+    weekly.to_parquet(run / "weekly_A.parquet")
+    weekly.to_csv(run / "weekly_A.csv", index=False)
+    head = {"weeks": int(len(weekly)), "edges": int(len(edges)), "scored": int(edges.score.notna().sum()),
+            "unknown_share": float(edges.score.isna().mean()), "drop_reasons": edges["drop"].value_counts().to_dict(),
+            "P_A_min": float(weekly.P_A.min()), "P_A_max": float(weekly.P_A.max())}
+    provenance.finish_run(run, "done", head, "Pipeline A (Chowdhury Table 1) weekly scores")
+    print(run, head)
+    sys.exit()
 rules = pa.load_rules()
 edges = sel.merge(ext, left_on="h", right_on="pair_hash", how="inner")  # only edges already extracted
 edges = pa.score_edges(edges, rules)
