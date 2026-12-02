@@ -1,0 +1,23 @@
+# Pipeline C v2, 20%. PROVISIONAL, post-freeze, exploratory. Re-read between tasks. Edit the copy in ~/sna_final/gcn_c_v2/configs/ on the 4080.
+size: 20pct
+pause: false
+workers: 4            # single-thread processes while the 4080 week queue is running
+workers_when_queue_idle: 14
+device: cpu
+grid:
+  hidden: [32, 16, 64]
+  layers: [2, 1]
+  dropout: [0.5, 0.3]
+  weight: [soft, hard]
+  label_trick: ["off", "on"]   # neighbours' sides as input, own side always masked
+grid_variants: [C_signed, C_mlp]
+at_chosen_variants: [C_unsigned, C_shuffled, C_leaky, C_silver]
+train:
+  seeds: [0, 1, 2, 3, 4]
+  folds: 5
+  epochs: 200
+  patience: 20
+  lr: 0.01
+  weight_decay: 0.0005
+  val_frac: 0.1
+  mask_frac: 0.5        # label trick: share of training labels masked and predicted at each step
