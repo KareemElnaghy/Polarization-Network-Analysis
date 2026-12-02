@@ -15,7 +15,10 @@ reason; the run order below is fixed in advance so that this cannot depend on re
 GT recomputation (T2, T3): from `D:\SNA_gt\tmp\gt2_v4\compact\full\<week>.parquet` (source, target, s_side, t_side, vote), same formula as the package
 (gap = weighted mean over author side of [cross-side mean vote - within-side mean vote]; polarization = -(gap - mean of 100 label shuffles among users, seed 0)).
 Check before use: with no restriction and 1/2, 1/2 the recomputed series must correlate above 0.95 with the package column; reported either way.
-Weeks with fewer than 200 restricted replies (T2) or fewer than 30 labelled authors per side (T3) get no value; Spearman uses the weeks that have both. The count is reported.
+Weeks with fewer than 30 labelled authors per side (T3) get no value; Spearman uses the weeks that have both. The count is reported.
+**Panel fallback (added 2 Dec 22:00, decided by reply counts only, never by results):** if with the at-least-26-of-51-weeks panel any week has fewer than 200 replies among panel users (GT venue table), use users active in at least 13 weeks instead. If that still leaves any week under 200, T2 is dropped for every pipeline and the reply counts are reported as the reason. The counts are computed on the GT venue table (all replies), before any pipeline score is looked at.
+**Also (added 22:05, counts only):** the same 200-reply floor applies to each pipeline's own restricted reply set (its 5% or 20% sample, both ends in the panel). The panel level (26, then 13 weeks) is the first level at which
+the GT table AND every pipeline's restricted reply set have at least 200 replies in every week it scores; a pipeline whose sample fails at both levels has T2 dropped for that pipeline only, with the counts reported.
 
 ## Pipelines
 A 5%, A 20% (weeks with A20 final), B 5% (llm_cont family), B 20%, C v2 5% (chosen config, S1; C 20% only if it exists). C_silver excluded (primary GT only, circular).
@@ -38,8 +41,9 @@ The shrinkage constant k = 2 and the 1% trimming level are fixed now; no other v
 
 ## Fixed implementation (so that nothing is tuned)
 - B and C graphs: undirected user pairs, self-loops dropped, giant component, zero-weight pairs kept, as in `rq3.core.topology` / `pair_weights`.
-- B score: the pre-registered P_B (1 - F_obs / mean F_null), solver and settings as in the sentiment-B runs, **R = 5 sign shuffles and 3 restarts for every B specification including the baseline**
-  (compute limit; the baseline specification is rerun under the same setting; the earlier R = 20 value is shown beside it). One null seed. B 20%: specifications run in the order
+- B score: the pre-registered P_B (1 - F_obs / mean F_null), solver and settings as in the sentiment-B runs. **Sign shuffles (added 2 Dec 22:00 on Yasmina's instruction, before any specification was scored):
+  the baseline B specification keeps R = 20 shuffles (and its p-value, if one is reported); every other B specification uses R = 5 shuffles and 3 restarts and is reported with effect sizes only, no p-values
+  (5 shuffles cannot reach p below about 0.17 and would bias the curve against B).** The baseline is also run once with R = 5, so the R effect on the score itself is visible. One null seed. B 20%: specifications run in the order
   F2 soft before hard, then F3, F4, F5, F1 (lexicographic), cut at Fri 04:50; the rest are listed as not run.
 - C score: S1 (frustration of the completed side map) from the stored side maps of the chosen config; side maps are NOT refit under the specifications.
 - A score: P_A with Table 1 as in `chowdhury.py`, A2 else A1 side.

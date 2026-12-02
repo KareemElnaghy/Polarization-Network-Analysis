@@ -24,7 +24,9 @@ import eval_sb as E  # noqa: E402  (loaders and the statistics modules S, S2, PC
 
 S, S2, PC, sb = E.S, E.S2, E.PC, E.sb
 D = Path(r"D:\SNA_final\gt_layout"); IN = D / "inputs"
-OUT = ROOT / "results/postfreeze_summaries/gt_layout"
+OUT = Path(os.environ.get("LAYOUT_OUT", str(ROOT / "results/postfreeze_summaries/gt_layout")))
+EXTRA = Path(os.environ.get("LAYOUT_EXTRA", str(IN)))  # extra_*.csv / rel_*.csv series
+primary_only = lambda name: "silver" in name  # GT_ROLES.md: C_silver is scored against the vote ground truth only
 F = sb.weeks_full()
 NB, BLOCK = 5000, 4
 LABEL_GT1 = "structural reference; sides from subreddit posting; giant-thread sensitive"
@@ -62,7 +64,7 @@ for col, nm in (("C_signed", "C (W3 signed GCN) 5%"), ("C_mlp", "C (W3 no-graph 
     SC[nm] = c[col].reindex(F)
     if col in cr.index:
         REL[nm] = (f"{cr.reliability_SB[col]:.2f}", "5 seeds; side map not refit per half")
-for f in sorted(glob.glob(str(IN / "extra_*.csv"))):
+for f in sorted(glob.glob(str(EXTRA / "extra_*.csv"))):
     x = pd.read_csv(f, dtype={"week": str}).set_index("week")
     rp = Path(f.replace("extra_", "rel_"))
     rl = pd.read_csv(rp).set_index("score") if rp.exists() else None
@@ -97,6 +99,8 @@ def run_rows():
     for name, s in SC.items():
         x = s.to_numpy(float); n = int(np.isfinite(x).sum())
         for g, glab in GTS:
+            if primary_only(name) and g != "gt2_vote_polarization":
+                continue
             y = G[g].to_numpy(float)
             r, lo, hi = ci(x, y); rd, dlo, dhi = ci(fdiff(x), fdiff(y)); p = PC.pspear(x, y, Z)
             m = np.isfinite(x)
@@ -125,7 +129,7 @@ class Safe:
 
 
 def run_events():
-    full = {k: v.astype(float) for k, v in SC.items() if v.notna().sum() == len(F)}
+    full = {k: v.astype(float) for k, v in SC.items() if v.notna().sum() == len(F) and not primary_only(k)}
     et = ens["event_table"](full, T1, Safe(), "pipeline_scores")
     ref = ens["event_table"]({"GT vote polarization": G.gt2_vote_polarization.astype(float), "GT dictionary (absolute)": G.gt2_dict_abs_excess.astype(float),
                               "GT1 canonical": G.gt1_excess.astype(float), "GT1 trimmed": G.gt1_trim1.astype(float)}, T1, Safe(), "ground_truths_rerun")
@@ -157,6 +161,8 @@ def run_rq34():
         if name == "A 5%" or s.notna().sum() < len(F):
             continue
         for g, glab in GTS:
+            if primary_only(name) and g != "gt2_vote_polarization":
+                continue
             d = S2.design(G[g].to_numpy(float), SC["A 5%"].to_numpy(float), s.to_numpy(float))
             f = S2.rolling_forecasts(d, init=20); m = S2.forecast_metrics(f).set_index("model")
             e = {k: v.set_index("t").err for k, v in f.groupby("model")}
@@ -199,7 +205,7 @@ def main():
          f"A 20% source: {a20src.split('/')[-1]}.", "", "## 1. PRIMARY: vote polarization (RQ I)", ""]
     L += table(R, "gt2_vote_polarization")
     L += ["", f"## 2. Event validity: tier-1 events (BH family: {nfam} complete scores x 3 tests)", ""]
-    L += event_lines(et, [n for n in SC if SC[n].notna().sum() == len(F)])
+    L += event_lines(et, [n for n in SC if SC[n].notna().sum() == len(F) and not primary_only(n)])
     L += ["", "Ground truths through the same functions (q within this 4-series family; the final table's own q for vote is 0.0009 at t):", ""]
     L += event_lines(ref, ["GT vote polarization", "GT dictionary (absolute)", "GT1 canonical", "GT1 trimmed"])
     L += ["", "## 3. SECONDARY: dictionary measure (absolute)", ""] + table(R, "gt2_dict_abs_excess")

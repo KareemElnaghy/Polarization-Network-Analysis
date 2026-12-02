@@ -39,7 +39,7 @@ Not implemented anywhere: empirical-Bayes shrinkage of low-activity users, confi
 | rows at 01:45 on 2 Dec | A1 2,829,937; A2 792,044; A3 2,517,733 (total 6.14 M; 21.8 M, 210.1 M and 10.4 M tokens) | full-week store 3,688,180 (87.6 M tokens); 20% store 2,246,225 (53.4 M); 5% bf16 617,040 |
 | mean latency | 2.1 s (A1), 22.6 s (A2), 1.45 s (A3) | 4.1 s |
 | throughput | about 12.7 calls/s on each of A1 and A3, 0.69/s on A2 | 15 calls/s (11 since 21:00 today) |
-| GPU-hours (my arithmetic from status files; not logged) | not computed | about 67 (full weeks) + 41 (20%) + 11 (5%) |
+| GPU-hours (estimated, my arithmetic from status files; not logged) | not computed | about 67 (full weeks) + 41 (20%) + 11 (5%), estimated |
 
 | A one-shot (A1) vs thinking (A2), stance | value |
 |---|---|
