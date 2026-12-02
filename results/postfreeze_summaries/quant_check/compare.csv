@@ -1,0 +1,9 @@
+call,field,n_compared,agree_fp8_vs_16,kappa_fp8_vs_16,noise_floor_16_vs_16,noise_n,hand_n,acc_16,acc_fp8,acc_diff_pts,hand_items_label_differs,parse_fail_16,parse_fail_fp8,agree_fp8_3090_vs_4080,n_cross,checks_failed
+A1,stance,1100,0.9564,0.907,0.9867,300,100,0.63,0.65,2.0,7,0.0,0.0,0.9173,1100,
+A1,affect,1100,0.9773,,0.9967,300,70,0.886,0.9,1.4,3,0.0,0.0,0.9791,1100,
+A2,stance,400,0.8325,0.734,0.92,300,100,0.61,0.63,2.0,17,0.0,0.0,0.8225,400,agreement by 8.8 pts
+A3,agreement,1091,0.9569,0.886,0.9933,300,66,0.682,0.727,4.5,3,0.0,0.0,0.9624,1091,
+B,agreement,1000,0.936,0.891,1.0,300,0,,,,,0.0,0.0,0.962,1000,agreement by 1.4 pts
+B,emotional_charge,1000,0.967,,1.0,300,0,,,,,0.0,0.0,0.969,1000,
+B,hostility,1000,0.943,,1.0,300,0,,,,,0.0,0.0,0.956,1000,agreement by 0.7 pts
+B,personal_attack,1000,0.988,,1.0,300,0,,,,,0.0,0.0,0.991,1000,

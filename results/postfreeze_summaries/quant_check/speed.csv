@@ -1,0 +1,17 @@
+tag,run,call,n,seconds,calls_per_s,concurrency,errors,file,peak_gpu_mib,production_16bit_calls_per_s_at_conc64
+fp16,main,A1,1100,158.9,6.92,8,0,ref_fp16_3090.jsonl,24237,8.8
+fp16,main,A2,400,437.6,0.91,8,0,ref_fp16_3090.jsonl,24237,1.83
+fp16,main,A3,1091,58.6,18.61,8,0,ref_fp16_3090.jsonl,24237,15.3
+fp16,main,B,1000,149.6,6.68,8,0,ref_fp16_3090.jsonl,24237,14.4
+fp16,repeat,A1,300,43.7,6.86,8,0,ref_fp16_3090.jsonl,24237,8.8
+fp16,repeat,A2,300,350.8,0.86,8,0,ref_fp16_3090.jsonl,24237,1.83
+fp16,repeat,A3,300,16.2,18.54,8,0,ref_fp16_3090.jsonl,24237,15.3
+fp16,repeat,B,300,41.5,7.23,8,0,ref_fp16_3090.jsonl,24237,14.4
+fp8,main,A1,1100,88.7,12.4,64,0,fp8_3090.jsonl,18553,8.8
+fp8,main,A2,400,177.9,2.25,64,0,fp8_3090.jsonl,18553,1.83
+fp8,main,A3,1091,36.0,30.32,64,0,fp8_3090.jsonl,18553,15.3
+fp8,main,B,1000,58.3,17.15,64,0,fp8_3090.jsonl,18553,14.4
+fp8-4080,main,A1,1100,39.9,27.54,64,0,fp8_4080.jsonl,15123,8.8
+fp8-4080,main,A2,400,131.2,3.05,64,0,fp8_4080.jsonl,15123,1.83
+fp8-4080,main,A3,1091,16.1,67.72,64,0,fp8_4080.jsonl,15123,15.3
+fp8-4080,main,B,1000,31.3,31.98,64,0,fp8_4080.jsonl,15123,14.4
