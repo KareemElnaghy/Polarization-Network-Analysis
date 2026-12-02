@@ -7,7 +7,7 @@ Set-Content "$repo\results\labelling_v3\STOP_B_full" "stop for PC restart"
 New-Item -ItemType File -Force D:\analysis_v3\rq124_5pct\watch\STOP_INC | Out-Null
 Set-Content D:\sentiment_B_e298552ea126\STOP "stop for PC restart"
 function Left { Get-CimInstance Win32_Process -Filter "Name like 'python%'" | ? { $_.CommandLine -match 'incwatch\.py|run_chain\.py|final_overnight|spawn_main' } }
-function BLeft { wsl -d Ubuntu-24.04 -- pgrep -f "[r]un_b_full|[w]atch_b_full|[c]hain_b_full" }
+function BLeft { wsl -d Ubuntu-24.04 -- sh -c "pgrep -f '[r]un_b_full|[w]atch_b_full|[c]hain_b_full'" }
 $end=(Get-Date).AddMinutes(12)
 while ((Get-Date) -lt $end -and ((Left) -or (BLeft))) { Start-Sleep 15 }
 if (BLeft) { "B labeller still running after 12 min: NOT safe"; exit 1 }

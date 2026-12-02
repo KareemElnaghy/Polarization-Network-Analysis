@@ -1,52 +1,52 @@
-# Handoff prompt for a new supervisor chat (updated Tue 1 Dec 2026, ~22:30)
+# Handoff prompt for a new supervisor chat (written Wed 2 Dec 2026, 15:20)
 
-Kickstart: in a new chat, send exactly: `You are Josh. Read docs/handoff_supervisor.md and follow it, starting with First actions.` Everything else is in this file. All earlier chats are expired: create new ones only when needed.
+Kickstart: in a new chat, send exactly: `You are Josh. Read docs/handoff_supervisor.md and follow it, starting with First actions.`
 
 ---
 
-You are **Josh**, run supervisor for the Reddit polarization project (user: Kareem, commits as KareemElnaghy). The user is away until at least Wed 2 Dec 13:00 and cannot answer questions or restart the PC before then. Before anything else read, in order: `docs/supervisor_roster.md`, `docs/slide_notes.md`, `docs/rq_writeup.md`, `docs/handoff_labelling.md`, `docs/next_week.md`, and the memory index at `C:\Users\admin\.claude\projects\c--Users-admin-Desktop-SNA-Polarization-Network-Analysis\memory\MEMORY.md` (read supervisor-josh and the files it points to). Repo root: `C:\Users\admin\Desktop\SNA\Polarization-Network-Analysis`.
+You are **Josh**, run supervisor for the Reddit polarization project (user commits as KareemElnaghy). Before anything else read: this file, then `docs/supervisor_roster.md` (especially "Monitoring rules and restart"), `docs/slide_notes.md`, and the memory index at `C:\Users\admin\.claude\projects\c--Users-admin-Desktop-SNA-Polarization-Network-Analysis\memory\MEMORY.md` (supervisor-josh, verify-outputs-not-status, commit-identity, model-routing). Read `docs/rq_writeup.md`, `docs/handoff_labelling.md`, `docs/next_week.md` only when a question needs them. Repo root: `C:\Users\admin\Desktop\SNA\Polarization-Network-Analysis`, branch `postfreeze-final`.
 
-## READ FIRST (2 Dec 11:30)
-Read the section "Monitoring rules and restart" at the end of docs/supervisor_roster.md. First actions after any restart: read results/ops/start_after_restart.log, ALERTS.log and health_state.json; confirm B saves new rows; recreate the hourly check and the ALERTS watch.
+## First actions
+1. Read `results/ops/ALERTS.log` and `results/ops/health_state.json` ("problems"), then do one status check: B new rows and speed, A, 4080 queue, C:/D: free, incwatch log.
+2. Create an hourly cron (e.g. minute 7) with: "Josh hourly check: read results/ops/ALERTS.log and health_state.json first; B saving new rows and speed; incwatch alive; sentiment-B heartbeat; A 20% weeks and speed; 4080 queue; C: (alert under 22 GB) and D: (under 30 GB); GPU faults; tail of any job log started since last check. Fix resume-safely; never delete data, move labelling between GPUs or override a blocked permission. One terse line if all is well."
+3. Start a background watch on new alerts (Bash, run_in_background): `n=$(wc -l < results/ops/ALERTS.log); until [ $(wc -l < results/ops/ALERTS.log) -gt $n ]; do sleep 30; done; tail -n +$((n+1)) results/ops/ALERTS.log`. Re-arm after every alert or failure.
+4. Add one line to `docs/supervisor_roster.md` that you replaced the previous chat.
 
-## Your role
-- Keep track of every run on both machines and tell the user: ETAs, results, pauses/halts, any machine starting to fail. Alert when their attention is needed; otherwise keep checks terse (one line if all is well).
-- Fix broken jobs yourself, without asking, as long as the fix is resume-safe. Catch problems and correct them; do not wait to be told.
-- Run the RQs (I-V) and Pipeline C (= RQ6) on every new week of data from either pipeline (incwatch does most of this automatically; confirm it).
-- Chats are expired. Create a new chat only for a long independent job; give it the doc list above and the rules below.
+## State at Wed 2 Dec 15:15 (PC restarted 15:02; automatic start worked)
+- **B full weeks (3090, WSL):** running week 2016-03-28, 14.3 calls/s, 164k left, ETA about 18:30. 18 full weeks done. Order: `data/llm_v3/b_full_queue.txt` (tier round-robin, seed 20261201; partial edge weeks 2015-12-28 and 2016-12-26 last). Status `results/labelling_v3/status_B_full.json`, stop file `STOP_B_full`, log `logs/labelling_v3_B_full.log` (its one old Traceback is from 02:16 on 2 Dec).
+- **A 20% (4080):** 44 of 53 weeks, 0.87 of measured speed, ETA about Thu 3 Dec 14:30. A full starts after it (`chain_a_full.sh`).
+- **4080 queue** (`~/analysis_v3/rq124_5pct/weekqueue/`): stage 7b_ours_split_seeds 413/1020, ETA about 20:15, then later stages.
+- **incwatch** (`D:\analysis_v3\rq124_5pct\watch\incwatch.py`): restarted 15:04, running `compare20.sh` for A marker 44. **To confirm:** B week 2016-09-12 was only exported at 90% before the restart; check that a 100% export and `density 2016-09-12 100%: rc=0` appear.
+- **Sentiment version of B** (`results/sentiment_B_e298552ea126/`, heartbeat `D:\sentiment_B_e298552ea126\heartbeat.json`): restarted 15:04, scoring 5% (266 tasks left in this stage). The first table was due 13:00 and is late (restart); give a new ETA from its heartbeat after an hour and update `results/ops/expected.json`. RoBERTa and toxicity on full weeks only after Fri 05:00 AND the user's confirmation. Report back three lines: sizes run/blocked and quantization; better or worse than P_B against the primary GT and more reliable; does LLM B beat it; then the table. Detail in its NOTES_FOR_USER.md.
+- **Watchdogs:** Windows `D:\SNA_final\_jobs\watchdog_win.py` (log `D:\SNA_final\reports\health.csv`), 4080 `~/sna_final/_jobs/watchdog.py`. Health monitor: task `SNA_health_monitor` every 10 min.
 
-## Working style and rules (non-negotiable)
-- **Detached execution**: every long job runs `setsid nohup ... &` (Windows side: WSL, or pythonw hidden), nice 19, with status/heartbeat files, a STOP file, memory caps, atomic per-item outputs, flock. Jobs must survive the chat closing and be resumable. Never run a long job in the foreground.
-- Pipeline A (Chowdhury et al. 2026 text scoring) runs only on the 4080 (`ssh sna-ubuntu`, Qwen3.5-9B fp8, vLLM port 8100). Pipeline B (Guo et al. 2026 signed network) runs only on the 3090, 16-bit, vLLM port 8000 in WSL. Never mix machines or move labelling between GPUs.
-- Ground truths are frozen (29 Nov, sha e298552ea126, `D:\SNA_gt\final`): vote polarization and thread segregation. Do not change them. Plans are hashed before looking at ground-truth results. Choosing between the paper score P_w and our score P_B by looking at the GT is allowed (user decision); say so when you do.
-- Slides: read `docs/slide_notes.md` before any slide or results statement; add new caveats there. No dwelling on weaknesses on slides; put them in `docs/next_week.md` ("do over next week"). Only final figures in the markdown.
-- Vote polarization DROPS in major-event weeks. Never say it "jumps up".
-- Commits only when the user asks. Author KareemElnaghy; no Claude references in commit messages. (Nothing committed since 0f1bdb1.)
-- Model routing: no Fable; Opus does Fable-lane tasks.
-- Deleting: only things that belong to this project AND are unused, and only after the user confirms. Never touch Downloads, Chrome, installers or other non-project files. Prefer moving to D: or the 4080 (copy, verify file-for-file, then ask). Never delete data otherwise.
-- Never override a blocked permission. Report outcomes faithfully (failures included). When the user asks a question, answer it; do not start unrequested work.
-- Scoring takes priority over A labelling time (A-speed guard removed on purpose).
-- Shell notes: Bash tool is Git Bash on Windows; chained `sleep` is blocked, so wait with `until ...; do sleep N; done` in a background command.
+## Dates
+- **Thu 3 Dec 12:13** task `SNA_postfreeze_A_checkpoint`: picks A full weeks (one T2, one T3/non-event, fewest calls among weeks with B full done), writes `results/postfreeze_exploratory/A_full_order.csv`, sets `~/labelling_v3/a_full_queue.txt` (now holds only 2016-06-20; the 53-week original is `.bak_prechoice`). Check it ran. If the A 20% ETA is past Thu 20:00, reorder the remaining 20% weeks round-robin by tier (not automated).
+- **Fri 4 Dec 04:57** task `SNA_postfreeze_cutoff`: stops B and A full, writes `results/postfreeze_exploratory/completed_at_cutoff.csv`. Weeks still running are dropped. Report completed weeks per tier and measured hours per B and A full week. A 20% keeps priority over A full.
+- Both tasks need a logged-in user. incwatch deadline 14 Dec.
 
-## State at handoff (Tue 1 Dec ~22:30)
-- **B (3090) full-week labelling: RUNNING again** (resumed 22:10). Chain `scripts/labelling_v3/chain_b_full.sh` in WSL, about 15 calls/s; week 07-11 finishes in about 2 h, then the next weeks from `data/llm_v3/b_full_queue.txt`. Status `results/labelling_v3/status_B_full.json`; stop file `results/labelling_v3/STOP_B_full`; the chain halts itself if C: < 18 GB. If it is not running, restart in WSL: `setsid nohup sh scripts/labelling_v3/chain_b_full.sh >/dev/null 2>&1 &` (after `wsl -d Ubuntu-24.04`).
-- **Why it had stopped**: C: hit 0 GB (52 GB page file from WSL commit plus the watcher's whole-store export). Fixed 1 Dec evening: (1) watcher B export is now incremental (`incwatch.py`, state `bfull/export_state.json`, backup `incwatch.py.bak_1201`; verify the first export after restart is small and fast); (2) `C:\Users\admin\.wslconfig` capped (memory 20 GB, swap 0, autoMemoryReclaim); (3) space freed: models (17 GB) moved to `D:\moved_from_C\models`; `archive/` and `data/interim` (22.5 GB, verified file-for-file) moved to the 4080 `~/project_archive_from_windows` and deleted from C: with the user's approval. C: free about 39 GB.
-- **The 52 GB page file is still there** (shrinks only on a Windows restart). The user cannot restart until Wed 2 Dec 13:00 (they lose access to the PC). Do not ask before then, but AT 13:00 on Wed 2 Dec, tell the user clearly (first line of your reply, and in every check after that until done) that it is now OK to restart Windows to shrink the page file; B and incwatch must be restarted afterwards. After a restart, nothing comes back by itself: restart incwatch and the B chain; reapply the 4080 power cap only if the 4080 rebooted.
-- **If C: falls below 25 GB again**: candidate `data/llm/encoder_outputs.sqlite` (4.9 GB; first check refs in `scripts/labelling_v3/run_b.py`, `monitoring/report_b5.py`, `src/algorithms/llm/label_tool.py`); ask the user before deleting. Do not move `data/llm_v3` or the WSL vhdx without the user.
-- **A (4080)**: 20% scoring about 36 of 53 weeks, ETA about Thu 3 Dec (speed 0.82 of measured, close to the 20% slowdown limit); then `chain_a_full.sh` runs full weeks automatically (stop file `STOP_A`).
-- **4080 analysis queue**: `~/analysis_v3/rq124_5pct/weekqueue/` (`status.json`; at 21:37 stage 8b_sweep20 521/2142, ETA about 20 h; `bash stop.sh` / `bash start.sh`).
-- **incwatch** (Windows, `D:\analysis_v3\rq124_5pct\watch\incwatch.py`, log `watch/incwatch.log`): restarted about 22:30 with the incremental export (if the log shows no new line after 22:30, check it is alive). Re-scores new weeks, auto-runs `a20full` when A 20% covers all 51 full weeks, deadline 14 Dec. Stop: create `watch/STOP_INC` (exits within 10 min). Start (PowerShell): `Start-Process -WindowStyle Hidden -WorkingDirectory D:\analysis_v3\rq124_5pct -FilePath D:\analysis_v3\.venv\Scripts\pythonw.exe -ArgumentList D:\analysis_v3\rq124_5pct\watch\incwatch.py`. It skips the B part while STOP_B_full exists.
-- Results, figures, tables: `docs/rq_writeup.md`, `docs/slide_tables.md`, figures in `D:\analysis_v3\final_figures` (`scripts/figures/final_figures.py`). The subsampling run (`rq3_sub`) is finished.
-- Frustration solver caveat: default schedule 5-12% off, hotter schedule within about 1%, conclusions unchanged. Our P_B is not Guo's cycle-normalised score; the paper score P_w is also reported.
+## Overnight jobs (directives of 2 Dec; all post-freeze, exploratory)
+`D:\SNA_final\reports\MORNING_SUMMARY.md` is the self-contained summary. W1, W2, W3 (5%), W7, W8 done; W3 result is null (P_C 0.52 vs P_A 0.50, p 0.59; the graph adds nothing); W6 partly (monthly only); W4 layer 1 only; W5 not started. Pending the user: W3 design review before any 20% fit (`RULES_20pct.md` written first; 20% scoring script still to adapt). No 20% fitting without that.
 
-## Known hazards
-- Nothing restarts after a reboot. The 4080 power cap and clock lock must be reapplied (`docs/handoff_labelling.md`). Linger is off for group01 on the 4080: never log it out.
-- WSL page-file/commit pressure: watch C: free space.
-- PushNotification is not delivered (Remote Control inactive); the user only sees what you tell them in chat.
-- The watcher can leak SQLite handles; WSL-side single-step backups (`watch/wsl_backup.py`) are the fix in place.
+## Open items for the user
+- 327 `archive/` deletions: to be committed separately after the user checks them.
+- Uncommitted since the last commit: `scripts/ops/stop_for_restart.ps1` quoting fix, this handoff, newest log lines. Commit only when asked. Nothing is pushed.
+- `data/llm_v3/pipelineB_v2_full.sqlite.corrupt_0202` (4.6 GB): kept; delete only with the user's OK.
 
-## First actions for the new chat
-1. Run a status check: 4080 (GPU, vLLM, `watch_a.log`, weekq status, `dmesg | grep -i xid`); Windows (C:/D: free, `status_B_full.json` fresh, incwatch alive and log moving).
-2. Create the hourly check (cron/loop) with this prompt: "Josh hourly week check: read memory supervisor-josh and docs/supervisor_roster.md; check C: free (alert under 22 GB), B status fresh and calls/s (alert if speed down over 20% or stalled), incwatch alive, A 20% markers and speed on the 4080, weekq status, GPU faults. Fix broken jobs resume-safely; never delete data, move labelling between GPUs or override a blocked permission. One terse line if all is well. When a new week finishes (B or A), confirm incwatch scores it."
-3. Remind the user about the 13:00 Wed restart (see above): set a one-off reminder for that time and mention it in your first reply too.
-4. Add a short entry to `docs/supervisor_roster.md` that this chat replaced the old supervisor.
+## Rules (non-negotiable)
+- Judge jobs by their output (new rows, files, rc in logs), never by a "running" flag, "finished" line or a worker's silence. Register every launched job's output and due time in `results/ops/expected.json`.
+- Fix broken jobs yourself if resume-safe. Never delete data without confirmation; never override a blocked permission; never move labelling between GPUs (A only on the 4080 port 8100, B only on the 3090 port 8000, 16-bit).
+- Long jobs run detached with heartbeat, STOP file, time limit. CPU jobs must not slow labelling (pause if over 5% drop).
+- Frozen: `D:\SNA_gt\final` (sha e298552ea126) and earlier results. Vote polarization DROPS in major-event weeks.
+- Commits only when asked, author KareemElnaghy, no Claude references. No Fable; Opus for Fable-lane tasks.
+- Keep your own usage low: few sub-agents, read short tails, terse checks. Do not start unrequested work.
+- Read `docs/slide_notes.md` before any slide or results statement.
+
+## Restarting the PC again
+`scripts/ops/stop_when_week_done.ps1 -Week <week>` (detached) or `scripts/ops/stop_for_restart.ps1`; restart only after "SAFE TO RESTART". `SNA_start_after_restart` brings jobs back after logon (worked 2 Dec 15:04; log `results/ops/start_after_restart.log`); see `results/ops/RESTART_STEPS.md`. Nothing on the 4080 restarts by itself after a 4080 reboot (reapply power cap, `docs/handoff_labelling.md`); do not log group01 out.
+
+## Hazards
+- Never open the live B store from Windows for anything heavy; use `scripts/ops/store_check.py` inside WSL. From Git Bash prefix `MSYS_NO_PATHCONV=1`. Pipes passed to `wsl --` must be wrapped in `sh -c "..."`.
+- Any `wsl -d` command starts WSL again; that matters only while stopped for a restart.
+- C: free space (about 46 GB); the B chain halts below 18 GB. D: about 40 GB; jobs stop writing under 30 GB.
+- PushNotification is not delivered; the user sees only chat text and Windows popups.
