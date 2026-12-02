@@ -11,3 +11,9 @@
 - Running: B full week 2016-03-28 (ETA ~18:30); A 20% 44/53 weeks (ETA ~Thu 15:00); 2016-09-12 100% density rescore on the 4080
   (started ~15:40, rc not yet seen); sentiment-B 5% scoring 102/266 of this stage at 16:22 (stage ETA ~18:30), then toxicity 5%.
 - Not started: specification curve, synthetic signed SBM, real-graph perturbations, GPU_PLAN_FRI.md (due Thu 20:00).
+
+## Wed 2 Dec ~20:10
+- GCN v2 5% AUC table done (`W3b_gcn_c_v2/results_5pct/AUC_5pct.md`). Held-out AUC for A's side: signed .622 [.591,.645], no graph .540,
+  unsigned .576, shuffled signs .561, old leaky design .664. Signed minus no graph +.082 [+.060,+.099]. Side accuracy .653 vs majority class .643.
+- 20% not started (5% took more than 2 h); Friday GPU item (a) or on request. Ground-truth evaluation not yet run.
+- Table step had failed on a missing import (fixed, rerun; chosen.json and RULES_final.md unchanged).

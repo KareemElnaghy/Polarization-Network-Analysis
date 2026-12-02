@@ -3,6 +3,7 @@ choose: after the grid; writes out/<size>/chosen.json (never overwritten) and ap
 import json, os, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
+from sklearn.metrics import roc_auc_score
 sys.path.insert(0, str(Path(__file__).parent))
 import gcn_train as T
 
