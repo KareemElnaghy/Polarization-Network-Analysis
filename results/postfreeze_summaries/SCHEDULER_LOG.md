@@ -1,0 +1,14 @@
+# Scheduler log (post-freeze, exploratory)
+- 2026-12-02 00:55 Josh: directives josh_overnight_0202 received. Plan: watchdog + W1 + W2 + W8 first (light, read-only); then W3, W6, W4, W7, W5 staggered 5 min apart subject to load limits. Sentiment-B job (6 threads, Windows) counts against Windows capacity.
+- 01:25 Josh: DECISION. D: has 45.6 GB free, already under the 50 GB stop rule. Reading taken: no job writes bulk data to D:. Heavy work and caches go to ~/sna_final/<job>/ on the 4080 (637 GB free) or, for Windows-only inputs, to a scratch dir on the 4080 after copying inputs; only small outputs (RULES, LOG, NOTES, REPORT, CSV/PNG, total under 200 MB) are mirrored to D:\SNA_final\<job>\. 4080 python for jobs: ~/vllm-env has torch+transformers but no scipy/pandas check; no installs allowed without noting (pip into a new venv in ~/sna_final/venv is a fresh dir, counted as acceptable only if no network need; else use existing envs on D:\analysis_v3\.venv or Windows).
+- Capacity at 01:20: 4080 load avg ~19/32 (59%): spare to 75% cap = about 5 threads; Windows host: 16 logical, sentiment-B takes 6, labelling clients some: spare about 4-6 threads. So at most one job per machine at a time beyond the watchdog; priority W1,W2,W8,W3,W6,W4,W7,W5.
+- 2026-12-02 01:21:44 watchdog(win): started, ncpu=16
+- 2026-12-02 01:23:53 watchdog(win): started, ncpu=16
+- 12-02 01:26 Josh: B labelling fell to 11.6 calls/s (about -23% vs 15) while host CPU 85-100%; suspended sentiment-B worker pid 62608 (resume-safe). Will resume when B recovers to >=14.3.
+- 01:46 Josh: B recovered to 14.7 calls/s (host CPU 58%); the suspended sentiment worker pid had already exited (it spawns per-chunk workers); nothing left suspended, no action needed.
+- 03:40 Josh: B full store corrupted: writer thread died 02:16:51 (database disk image is malformed, extraction_probs tail pages ~1119695+ zero); labelling kept calling vLLM with nothing saved for ~85 min. Stopped chain (STOP_B_full) and run_b_full pid 3575. Recovery in progress.
+- 12-02 10:45 W6 launched (fork), Windows, pid 42560, BelowNormal, registered with watchdog; R=3, own deadline 11:35.
+- 2026-12-02 11:28:10 watchdog(win): PAUSED w6 pid 41300: B throughput 11.4 < 95% of 13.5
+- 11:42 fork: W6 partly done, W4 layer 1 done, W7 done; no fork processes left running; own finished-job pid files removed (watchdog untouched).
+- 12-02 11:48 Josh: stop script started 11:42 stopped B mid-week at 11:44 (cancelled, B relaunched 11:46, nothing lost). Waiter armed: clean stop after week 2016-09-12 finishes; see results/ops/RESTART_STEPS.md
+- 12-02 11:50 Josh: deleted scratch_b_recover/ (4.6 GB, my partial copy of the damaged B store), user approved; data/llm_v3/pipelineB_v2_full.sqlite.corrupt_0202 kept.
