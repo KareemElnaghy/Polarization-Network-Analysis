@@ -1,0 +1,26 @@
+score,seed,r_half,status,gt_sha256,design
+C_signed,0,0.8234389140271492,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,0,0.8219004524886878,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,0,0.8247058823529412,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,0,0.8223529411764706,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,0,0.8247058823529412,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_signed,1,0.8243438914027149,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,1,0.8202714932126696,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,1,0.8212669683257918,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,1,0.8219004524886878,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,1,0.8229864253393664,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_signed,2,0.794841628959276,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,2,0.799185520361991,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,2,0.7936651583710408,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,2,0.7911312217194569,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,2,0.7931221719457012,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_signed,3,0.811131221719457,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,3,0.8084162895927601,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,3,0.8134841628959275,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,3,0.8097737556561087,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,3,0.8084162895927601,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_signed,4,0.8380090497737557,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,4,0.8440723981900452,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,4,0.8376470588235293,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,4,0.8386425339366514,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,4,0.8343891402714932,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary

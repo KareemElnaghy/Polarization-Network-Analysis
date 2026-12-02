@@ -1,0 +1,6 @@
+C,beta_discordance,z,p_one_sided,n,status,gt_sha256,design
+C_signed,-0.10291771736681596,-0.7862181129447077,0.2158698581745941,51,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_mlp,-0.10273921462025098,-0.7888046469873626,0.21511309653776928,51,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_unsigned,-0.10217266015167506,-0.7907223907206258,0.214553003540576,51,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_shuffled,-0.10217266015167506,-0.7907223907206258,0.214553003540576,51,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
+C_vader,-0.10273921462025098,-0.7888046469873626,0.21511309653776928,51,"post-freeze, exploratory, not part of the frozen results",e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b,primary
