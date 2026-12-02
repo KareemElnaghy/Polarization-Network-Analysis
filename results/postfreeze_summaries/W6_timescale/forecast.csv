@@ -1,0 +1,5 @@
+kind,model,n_origins,mae_persist,mae_model,ratio,DM_HLN
+biweekly,A,16,2.5577728904542704e-05,2.6879663592646895e-05,1.050901105917694,computed in RQ IV code only; n small
+biweekly,A+B,16,2.5577728904542704e-05,,,computed in RQ IV code only; n small
+monthly,A,5,2.1626093719635967e-05,2.3531698815458037e-05,1.0881160102479268,not estimable (n<10)
+monthly,A+B,5,2.1626093719635967e-05,2.8140000646273608e-05,1.3012058955761934,not estimable (n<10)

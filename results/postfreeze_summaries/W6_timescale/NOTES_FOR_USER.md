@@ -1,0 +1,1 @@
+Finished 11:42 (partly: see REPORT.md). Post-freeze, exploratory. REPORT.md; progress: run2.out / heartbeat.json; per-window scores: P_A_windows.csv, P_B_windows.csv. Stop: create D:\SNA_final\_jobs\STOP_w6. Scripts: scripts/final_overnight/w6_timescale.py, w6_analyze.py. Note R=3 shuffles (weekly reference used R=20), so P_B windows are noisier.
