@@ -1,0 +1,7 @@
+- 02:24 Step 0 over (final package finished; final status: state='ok', finished='2026-11-28 02:24:12'); starting work
+- 02:26 Part A finished (weekly_levels_vader.csv, weekly_gap_vader.csv, relationships/event_tests/reliability, PNGs)
+- 02:40 benchmark toxicity: 10.9 replies/s; plan 30% of replies
+- 02:40 benchmark roberta: 12.6 replies/s; plan 30% of replies
+- 07:23 scoring toxicity: finished (rc 0)
+- 07:23 scoring roberta: finished (rc 0)
+- 07:26 Part B analysis finished
