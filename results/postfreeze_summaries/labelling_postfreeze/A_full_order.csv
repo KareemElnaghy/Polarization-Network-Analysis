@@ -1,0 +1,4 @@
+# post-freeze, exploratory; chosen 2026-12-01T23:32
+# Post-freeze, exploratory. A full weeks: one T2 week and one T3-or-non-event week among weeks with B full finished (partial edge weeks excluded); in each group the week with the fewest A full calls.
+position,week,tier,A_full_calls,B_full_finished_candidates_in_group
+1,2016-06-20,T2,229171,4
