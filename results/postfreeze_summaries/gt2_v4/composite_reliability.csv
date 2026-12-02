@@ -1,0 +1,10 @@
+series,reliability_spearman_full_vs_s20
+dict_gap,0.6891402714932127
+dict_abs,0.5340271493212669
+contro_gap,0.6367420814479637
+contro_abs,0.5307692307692308
+vote_gap_aligned,0.5181900452488687
+vote_abs,0.5684162895927601
+composite_equal,0.6064253393665158
+composite_reliability,0.6126696832579185
+composite_no_contro,0.6617194570135747
