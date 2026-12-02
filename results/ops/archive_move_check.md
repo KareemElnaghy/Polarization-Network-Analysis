@@ -363,3 +363,7 @@ A file matches if the 4080 copy equals the committed bytes, or the bytes a Windo
 | archive/results_llm/synthetic/synthetic_checks.png | match (git blob) | 150190 | 8bd7d231c3b400c90dd8eb32e758a674759e37e6e3d5dd205a7b42a69198d3cb |
 | archive/results_llm/synthetic/synthetic_checks_plot_data.csv | match (Windows checkout, CRLF) | 1056 | 5a8acc7c416a38bb243295ac890c24c478db1484f92708bd4cc01bd20e125be1 |
 | archive/results_llm/synthetic/synthetic_replicates.csv | match (Windows checkout, CRLF) | 30285 | 64b615e84851d89dd9ad3818499fff69edb5987f14aa3bc77b71567f00db93c9 |
+
+## Decision, Wed 2 Dec ~21:30
+User: line-ending-only differences count as matching. All 8 re-compared against the 4080 copies with CR removed: empty difference for all 8.
+Deletions committed as "move archive/ to 4080" (e72004f).

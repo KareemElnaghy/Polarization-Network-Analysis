@@ -74,3 +74,4 @@ PC restart: when the user says go, run `scripts/ops/stop_for_restart.ps1` (up to
 - Wed 2 Dec 15:20: PC restarted 15:02, automatic start verified; this chat hands over to a new Josh (docs/handoff_supervisor.md); its hourly timer deleted.
 - Wed 2 Dec 15:25: new supervisor chat (Josh) replaced the previous one per docs/handoff_supervisor.md; hourly check (minute 7) and ALERTS watch armed.
 - Wed 2 Dec 19:20: handoff rewritten in docs/handoff_supervisor.md for a new Josh; this chat's cron jobs and watches should be stopped once the new Josh has taken over.
+- Wed 2 Dec 20:55: no new supervisor yet; this chat continues (user said "continue") and is now running the GCN v2 ground-truth evaluation. A new Josh should not start it a second time.

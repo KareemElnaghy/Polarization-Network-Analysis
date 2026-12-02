@@ -69,9 +69,9 @@ if before_cutoff and not stop.exists() and not restarting:
             bad("b_nogrow", "B has saved no new rows for 20+ min")
     try:
         v = json.loads(read(R / "results/labelling_v3/status_B_full.json")).get("calls_per_s_10min") or 0
-        new["b_slow"] = old.get("b_slow", 0) + 1 if v < 12 else 0
-        if new["b_slow"] >= 3:
-            bad("b_speed", f"B slow: {v} calls/s for 30+ min")
+        new["b_slow"] = old.get("b_slow", 0) + 1 if v < 14.2 else 0  # 95% of the 15 calls/s baseline
+        if new["b_slow"] >= 2:
+            bad("b_speed", f"B slow: {v} calls/s, under 14.2 (95% of baseline) on two checks")
     except Exception:
         bad("b_status", "B status file unreadable")
 
