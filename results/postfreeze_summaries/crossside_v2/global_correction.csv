@@ -1,0 +1,309 @@
+source,series,variant,test,p,effect_sd,q_global
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),all,1_mean_diff,0.9307069293070693,0.02906624903314652,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),all,2_jump_t,0.8721127887211279,0.0008816478520986409,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),all,3_jump_t+1,0.4821517848215178,0.0595052510028457,0.9391135886411359
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),no_election,1_mean_diff,0.9815018498150185,0.009052031167037367,0.9944163478389003
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),no_election,2_jump_t,0.8461153884611539,-0.04614811161260832,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),gt1_excess (archived),no_election,3_jump_t+1,0.2662733726627337,0.1278506135462138,0.8794554506813469
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,all,1_mean_diff,0.9119088091190881,-0.03730923302591783,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,all,2_jump_t,0.5627437256274372,-0.002525222781263399,0.978749755557004
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,all,3_jump_t+1,0.668033196680332,-0.15134424000521088,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,no_election,1_mean_diff,0.9312068793120688,0.0318149357551186,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,no_election,2_jump_t,0.8615138486151385,-0.03742447033217509,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),a_equal excess,no_election,3_jump_t+1,0.5888411158884111,-0.17185799503728721,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,all,1_mean_diff,0.9307069293070693,0.02906624903314574,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,all,2_jump_t,0.8721127887211279,0.0008816478520980026,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,all,3_jump_t+1,0.4821517848215178,0.05950525100284548,0.9391135886411359
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,no_election,1_mean_diff,0.9815018498150185,0.009052031167037369,0.9944163478389003
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,no_election,2_jump_t,0.8461153884611539,-0.04614811161260902,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),b_size excess,no_election,3_jump_t+1,0.2662733726627337,0.12785061354621344,0.8794554506813469
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,all,1_mean_diff,0.9803019698030196,-0.00783221819346939,0.9910044977511244
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,all,2_jump_t,0.38016198380161986,0.008863860779892799,0.875184123378707
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,all,3_jump_t+1,0.6995300469953005,-0.12548024624017162,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,no_election,1_mean_diff,0.9394060593940606,0.025973644831480704,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,no_election,2_jump_t,0.9253074692530747,-0.054199439898244335,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),c_sqrt excess,no_election,3_jump_t+1,0.6977302269773022,-0.12718839087510675,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,all,1_mean_diff,0.9378062193780622,0.026875056515750978,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,all,2_jump_t,0.2572742725727427,0.0387698198382164,0.7596846737921362
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,all,3_jump_t+1,0.6533346665333467,-0.12370757101296427,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,no_election,1_mean_diff,0.9191080891910809,0.034517943919881146,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,no_election,2_jump_t,0.8764123587641236,-0.05245426578803856,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),d_cap95 excess,no_election,3_jump_t+1,0.6575342465753424,-0.1214851213031111,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,all,1_mean_diff,0.9257074292570743,-0.03312143388066567,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,all,2_jump_t,0.6303369663033697,-0.015993666314939294,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,all,3_jump_t+1,0.649035096490351,-0.14505553444254465,0.9824636583960652
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,no_election,1_mean_diff,0.9598040195980402,0.017638112794571816,0.9920122081751556
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,no_election,2_jump_t,0.9768023197680232,-0.05681442013333329,0.9944163478389003
+gt1_review weekly (GT1 + thread-weighted variants),a2_equal_min2 excess,no_election,3_jump_t+1,0.7073292670732927,-0.1417387237486175,0.9920122081751556
+crossside weekly,reply_share excess,all,1_mean_diff,0.29987001299870014,-0.35356477080370335,0.7596846737921362
+crossside weekly,reply_share excess,all,2_jump_t,0.014498550144985502,-0.202078668881929,0.31896810318968105
+crossside weekly,reply_share excess,all,3_jump_t+1,0.8171182881711829,0.07174344052087751,0.9824636583960652
+crossside weekly,reply_share excess,no_election,1_mean_diff,0.26847315268473154,-0.39074027999079836,0.8794554506813469
+crossside weekly,reply_share excess,no_election,2_jump_t,0.0903909609039096,-0.1372645689609888,0.8794554506813469
+crossside weekly,reply_share excess,no_election,3_jump_t+1,0.8569143085691431,0.07979294789913349,0.9920122081751556
+crossside weekly,reply_index excess,all,1_mean_diff,0.29987001299870014,-0.35356477080370374,0.7596846737921362
+crossside weekly,reply_index excess,all,2_jump_t,0.014498550144985502,-0.20207866888192924,0.31896810318968105
+crossside weekly,reply_index excess,all,3_jump_t+1,0.8171182881711829,0.07174344052087775,0.9824636583960652
+crossside weekly,reply_index excess,no_election,1_mean_diff,0.26847315268473154,-0.3907402799907987,0.8794554506813469
+crossside weekly,reply_index excess,no_election,2_jump_t,0.0903909609039096,-0.13726456896098893,0.8794554506813469
+crossside weekly,reply_index excess,no_election,3_jump_t+1,0.8569143085691431,0.07979294789913356,0.9920122081751556
+crossside weekly,reply_share_politics excess,all,1_mean_diff,0.5164483551644835,-0.22022346496804335,0.9699152036015909
+crossside weekly,reply_share_politics excess,all,2_jump_t,0.1354864513548645,-0.10609872526810646,0.7596846737921362
+crossside weekly,reply_share_politics excess,all,3_jump_t+1,0.8131186881311869,0.1497555323162892,0.9824636583960652
+crossside weekly,reply_share_politics excess,no_election,1_mean_diff,0.45825417458254175,-0.2629306591749251,0.9409485718094857
+crossside weekly,reply_share_politics excess,no_election,2_jump_t,0.37616238376162386,-0.04308002321161062,0.9325400793254008
+crossside weekly,reply_share_politics excess,no_election,3_jump_t+1,0.6559344065593441,0.18317552903964282,0.9920122081751556
+crossside weekly,reply_share_PD excess,all,1_mean_diff,0.022497750224977502,-0.7727426638937506,0.36571342865713424
+crossside weekly,reply_share_PD excess,all,2_jump_t,0.013398660133986601,-0.3807408626575184,0.31896810318968105
+crossside weekly,reply_share_PD excess,all,3_jump_t+1,0.2913708629137086,-0.2405037304863743,0.7596846737921362
+crossside weekly,reply_share_PD excess,no_election,1_mean_diff,0.030596940305969402,-0.754679232021539,0.8794554506813469
+crossside weekly,reply_share_PD excess,no_election,2_jump_t,0.012798720127987202,-0.4115404844237195,0.8794554506813469
+crossside weekly,reply_share_PD excess,no_election,3_jump_t+1,0.05879412058794121,-0.440940501170794,0.8794554506813469
+crossside weekly,thread_eq excess,all,1_mean_diff,0.17228277172282772,-0.46236220182864224,0.7596846737921362
+crossside weekly,thread_eq excess,all,2_jump_t,0.6744325567443256,-0.02395136794447234,0.9824636583960652
+crossside weekly,thread_eq excess,all,3_jump_t+1,0.9036096390360964,0.09242031283293667,0.9824636583960652
+crossside weekly,thread_eq excess,no_election,1_mean_diff,0.10598940105989402,-0.5725269323208629,0.8794554506813469
+crossside weekly,thread_eq excess,no_election,2_jump_t,0.33296670332966705,-0.11616453313756654,0.9109404848988785
+crossside weekly,thread_eq excess,no_election,3_jump_t+1,0.6158384161583842,-0.039141220696884756,0.9920122081751556
+crossside weekly,thread_prop excess,all,1_mean_diff,0.29987001299870014,-0.35356477080370335,0.7596846737921362
+crossside weekly,thread_prop excess,all,2_jump_t,0.014498550144985502,-0.202078668881929,0.31896810318968105
+crossside weekly,thread_prop excess,all,3_jump_t+1,0.8171182881711829,0.07174344052087751,0.9824636583960652
+crossside weekly,thread_prop excess,no_election,1_mean_diff,0.26847315268473154,-0.39074027999079836,0.8794554506813469
+crossside weekly,thread_prop excess,no_election,2_jump_t,0.0903909609039096,-0.1372645689609888,0.8794554506813469
+crossside weekly,thread_prop excess,no_election,3_jump_t+1,0.8569143085691431,0.07979294789913349,0.9920122081751556
+crossside weekly,thread_sqrt excess,all,1_mean_diff,0.20687931206879312,-0.43149516226583107,0.7596846737921362
+crossside weekly,thread_sqrt excess,all,2_jump_t,0.0856914308569143,-0.154350277737866,0.7596846737921362
+crossside weekly,thread_sqrt excess,all,3_jump_t+1,0.8560143985601439,0.06084277107212806,0.9824636583960652
+crossside weekly,thread_sqrt excess,no_election,1_mean_diff,0.15448455154484553,-0.5045419829159223,0.8794554506813469
+crossside weekly,thread_sqrt excess,no_election,2_jump_t,0.11558844115588442,-0.15650402474392602,0.8794554506813469
+crossside weekly,thread_sqrt excess,no_election,3_jump_t+1,0.6584341565843416,0.013401845834576539,0.9920122081751556
+crossside weekly,thread_cap excess,all,1_mean_diff,0.25637436256374363,-0.386156426046064,0.7596846737921362
+crossside weekly,thread_cap excess,all,2_jump_t,0.024997500249975,-0.20190487780324298,0.36571342865713424
+crossside weekly,thread_cap excess,all,3_jump_t+1,0.5995400459954005,0.01803409456206921,0.9822251817371453
+crossside weekly,thread_cap excess,no_election,1_mean_diff,0.20517948205179481,-0.44951526093922234,0.8794554506813469
+crossside weekly,thread_cap excess,no_election,2_jump_t,0.07589241075892411,-0.16867593683442117,0.8794554506813469
+crossside weekly,thread_cap excess,no_election,3_jump_t+1,0.5817418258174183,0.009462445781570582,0.9920122081751556
+crossside weekly,thread_eq_min2 excess,all,1_mean_diff,0.20557944205579443,-0.43326260403871,0.7596846737921362
+crossside weekly,thread_eq_min2 excess,all,2_jump_t,0.5744425557444256,-0.039441987035874586,0.978749755557004
+crossside weekly,thread_eq_min2 excess,all,3_jump_t+1,0.8593140685931406,0.11019434421143563,0.9824636583960652
+crossside weekly,thread_eq_min2 excess,no_election,1_mean_diff,0.14408559144085592,-0.5194593453610874,0.8794554506813469
+crossside weekly,thread_eq_min2 excess,no_election,2_jump_t,0.43465653434656537,-0.08058651910913403,0.9409485718094857
+crossside weekly,thread_eq_min2 excess,no_election,3_jump_t+1,0.825917408259174,0.03214404313904743,0.9920122081751556
+crossside weekly,mixed_share excess,all,1_mean_diff,0.42795720427957207,-0.26955919807903045,0.9028138282062206
+crossside weekly,mixed_share excess,all,2_jump_t,0.7045295470452955,-0.021663757135691453,0.9824636583960652
+crossside weekly,mixed_share excess,all,3_jump_t+1,0.7541245875412459,0.0024384446888925083,0.9824636583960652
+crossside weekly,mixed_share excess,no_election,1_mean_diff,0.3026697330266973,-0.36590141383382657,0.8794554506813469
+crossside weekly,mixed_share excess,no_election,2_jump_t,0.39966003399660033,-0.09358149454105198,0.9325400793254008
+crossside weekly,mixed_share excess,no_election,3_jump_t+1,0.43485651434856515,-0.09937315459219291,0.9409485718094857
+crossside weekly,mixed_cross excess,all,1_mean_diff,0.4400559944005599,-0.2598248930047574,0.9157922045633274
+crossside weekly,mixed_cross excess,all,2_jump_t,0.825017498250175,0.005264799713306789,0.9824636583960652
+crossside weekly,mixed_cross excess,all,3_jump_t+1,0.9767023297670233,0.06395407226960632,0.9910044977511244
+crossside weekly,mixed_cross excess,no_election,1_mean_diff,0.29587041295870414,-0.3706961114452862,0.8794554506813469
+crossside weekly,mixed_cross excess,no_election,2_jump_t,0.45465453454654536,-0.0735609306779834,0.9409485718094857
+crossside weekly,mixed_cross excess,no_election,3_jump_t+1,0.6318368163183682,-0.02650256469116204,0.9920122081751556
+crossside_v2 weekly,assort (std null),all,1_mean_diff,0.40045995400459955,0.2844303938431969,0.8842186203914819
+crossside_v2 weekly,assort (std null),all,2_jump_t,0.20777922207779223,0.035758955251767796,0.7596846737921362
+crossside_v2 weekly,assort (std null),all,3_jump_t+1,0.38076192380761925,-0.2318838975277234,0.875184123378707
+crossside_v2 weekly,assort (std null),no_election,1_mean_diff,0.38536146385361464,0.3091976855424123,0.9325400793254008
+crossside_v2 weekly,assort (std null),no_election,2_jump_t,0.8738126187381262,-0.064005758055453,0.9920122081751556
+crossside_v2 weekly,assort (std null),no_election,3_jump_t+1,0.24167583241675833,-0.259567213852972,0.8794554506813469
+crossside_v2 weekly,share_cross (std null),all,1_mean_diff,0.2966703329667033,-0.3564766541572895,0.7596846737921362
+crossside_v2 weekly,share_cross (std null),all,2_jump_t,0.011498850114988501,-0.20971186547832726,0.31896810318968105
+crossside_v2 weekly,share_cross (std null),all,3_jump_t+1,0.7390260973902609,0.057199154525903594,0.9824636583960652
+crossside_v2 weekly,share_cross (std null),no_election,1_mean_diff,0.265973402659734,-0.39317102895710127,0.8794554506813469
+crossside_v2 weekly,share_cross (std null),no_election,2_jump_t,0.0776922307769223,-0.14433542078379072,0.8794554506813469
+crossside_v2 weekly,share_cross (std null),no_election,3_jump_t+1,0.7865213478652134,0.06643095176123624,0.9920122081751556
+crossside_v2 weekly,ei_index (std null),all,1_mean_diff,0.2966703329667033,-0.3564766541572899,0.7596846737921362
+crossside_v2 weekly,ei_index (std null),all,2_jump_t,0.011498850114988501,-0.20971186547832793,0.31896810318968105
+crossside_v2 weekly,ei_index (std null),all,3_jump_t+1,0.7390260973902609,0.05719915452590278,0.9824636583960652
+crossside_v2 weekly,ei_index (std null),no_election,1_mean_diff,0.265973402659734,-0.39317102895710176,0.8794554506813469
+crossside_v2 weekly,ei_index (std null),no_election,2_jump_t,0.0776922307769223,-0.14433542078379155,0.8794554506813469
+crossside_v2 weekly,ei_index (std null),no_election,3_jump_t+1,0.7865213478652134,0.0664309517612355,0.9920122081751556
+crossside_v2 weekly,mixed_share (std null),all,1_mean_diff,0.42085791420857915,-0.2736760269748701,0.9001683165016833
+crossside_v2 weekly,mixed_share (std null),all,2_jump_t,0.7157284271572842,-0.02005659428099695,0.9824636583960652
+crossside_v2 weekly,mixed_share (std null),all,3_jump_t+1,0.7038296170382962,-0.004382446043950939,0.9824636583960652
+crossside_v2 weekly,mixed_share (std null),no_election,1_mean_diff,0.2943705629437056,-0.3734636329101638,0.8794554506813469
+crossside_v2 weekly,mixed_share (std null),no_election,2_jump_t,0.390960903909609,-0.09555652239482933,0.9325400793254008
+crossside_v2 weekly,mixed_share (std null),no_election,3_jump_t+1,0.39366063393660633,-0.10912937167410001,0.9325400793254008
+crossside_v2 weekly,bridge_any (std null),all,1_mean_diff,0.5551444855514449,-0.20020806072013578,0.978749755557004
+crossside_v2 weekly,bridge_any (std null),all,2_jump_t,0.028497150284971504,-0.18809536925554068,0.36571342865713424
+crossside_v2 weekly,bridge_any (std null),all,3_jump_t+1,0.12638736126387362,-0.13369763398834686,0.7596846737921362
+crossside_v2 weekly,bridge_any (std null),no_election,1_mean_diff,0.44785521447855214,-0.268373438378154,0.9409485718094857
+crossside_v2 weekly,bridge_any (std null),no_election,2_jump_t,0.0418958104189581,-0.19000541453711428,0.8794554506813469
+crossside_v2 weekly,bridge_any (std null),no_election,3_jump_t+1,0.1090890910908909,-0.16481277541201847,0.8794554506813469
+crossside_v2 weekly,bridge_major (std null),all,1_mean_diff,0.22257774222577742,-0.41581952473234784,0.7596846737921362
+crossside_v2 weekly,bridge_major (std null),all,2_jump_t,0.0064993500649935,-0.1845814713697361,0.31896810318968105
+crossside_v2 weekly,bridge_major (std null),all,3_jump_t+1,0.893010698930107,0.09758613172671356,0.9824636583960652
+crossside_v2 weekly,bridge_major (std null),no_election,1_mean_diff,0.19038096190380963,-0.46389737980094786,0.8794554506813469
+crossside_v2 weekly,bridge_major (std null),no_election,2_jump_t,0.059194080591940805,-0.11887049443102869,0.8794554506813469
+crossside_v2 weekly,bridge_major (std null),no_election,3_jump_t+1,0.9465053494650535,0.10740643865189528,0.9920122081751556
+crossside_v2 weekly,bridge_any_L (std null),all,1_mean_diff,0.40555944405559446,-0.28658013638377056,0.8842186203914819
+crossside_v2 weekly,bridge_any_L (std null),all,2_jump_t,0.1316868313168683,-0.23154293394600958,0.7596846737921362
+crossside_v2 weekly,bridge_any_L (std null),all,3_jump_t+1,0.11898810118988101,-0.2780358967469925,0.7596846737921362
+crossside_v2 weekly,bridge_any_L (std null),no_election,1_mean_diff,0.44965503449655037,-0.270037917213143,0.9409485718094857
+crossside_v2 weekly,bridge_any_L (std null),no_election,2_jump_t,0.0958904109589041,-0.27857382622834237,0.8794554506813469
+crossside_v2 weekly,bridge_any_L (std null),no_election,3_jump_t+1,0.054894510548945105,-0.383645144722445,0.8794554506813469
+crossside_v2 weekly,bridge_any_R (std null),all,1_mean_diff,0.593040695930407,-0.18161672570851792,0.9820243782073406
+crossside_v2 weekly,bridge_any_R (std null),all,2_jump_t,0.027297270272972702,-0.09759647116131508,0.36571342865713424
+crossside_v2 weekly,bridge_any_R (std null),all,3_jump_t+1,0.9869013098690131,0.12269467504657126,0.9910044977511244
+crossside_v2 weekly,bridge_any_R (std null),no_election,1_mean_diff,0.44765523447655237,-0.27128943441383824,0.9409485718094857
+crossside_v2 weekly,bridge_any_R (std null),no_election,2_jump_t,0.25137486251374863,-0.026267791170046854,0.8794554506813469
+crossside_v2 weekly,bridge_any_R (std null),no_election,3_jump_t+1,0.6512348765123488,0.16219050598860563,0.9920122081751556
+crossside_v2 weekly,bridge_major_L (std null),all,1_mean_diff,0.0565943405659434,-0.6518296607367272,0.582061793820618
+crossside_v2 weekly,bridge_major_L (std null),all,2_jump_t,0.2298770122987701,-0.23522851507163528,0.7596846737921362
+crossside_v2 weekly,bridge_major_L (std null),all,3_jump_t+1,0.32956704329567044,0.10656919116380104,0.8056083280560833
+crossside_v2 weekly,bridge_major_L (std null),no_election,1_mean_diff,0.19938006199380062,-0.46406428469883404,0.8794554506813469
+crossside_v2 weekly,bridge_major_L (std null),no_election,2_jump_t,0.5337466253374663,-0.1577804760581972,0.9920122081751556
+crossside_v2 weekly,bridge_major_L (std null),no_election,3_jump_t+1,0.7234276572342766,-0.004589961130088258,0.9920122081751556
+crossside_v2 weekly,bridge_major_R (std null),all,1_mean_diff,0.9223077692230777,-0.03324019592906298,0.9824636583960652
+crossside_v2 weekly,bridge_major_R (std null),all,2_jump_t,0.5660433956604339,0.040061958660734136,0.978749755557004
+crossside_v2 weekly,bridge_major_R (std null),all,3_jump_t+1,0.561043895610439,0.1673027549042856,0.978749755557004
+crossside_v2 weekly,bridge_major_R (std null),no_election,1_mean_diff,0.6792320767923208,-0.14730698352379548,0.9920122081751556
+crossside_v2 weekly,bridge_major_R (std null),no_election,2_jump_t,0.9577042295770423,0.07957827676610804,0.9920122081751556
+crossside_v2 weekly,bridge_major_R (std null),no_election,3_jump_t+1,0.16978302169783022,0.22845183283086157,0.8794554506813469
+crossside_v2 weekly,assort (activity null),all,1_mean_diff,0.4076592340765923,0.27959737177864274,0.8842186203914819
+crossside_v2 weekly,assort (activity null),all,2_jump_t,0.22407759224077592,0.03236031953414842,0.7596846737921362
+crossside_v2 weekly,assort (activity null),all,3_jump_t+1,0.34996500349965004,-0.23773261466212864,0.8421032896710329
+crossside_v2 weekly,assort (activity null),no_election,1_mean_diff,0.39486051394860516,0.3036721910308198,0.9325400793254008
+crossside_v2 weekly,assort (activity null),no_election,2_jump_t,0.9025097490250975,-0.06724496322277164,0.9920122081751556
+crossside_v2 weekly,assort (activity null),no_election,3_jump_t+1,0.21687831216878312,-0.2651995571272396,0.8794554506813469
+crossside_v2 weekly,share_cross (activity null),all,1_mean_diff,0.3026697330266973,-0.3510862066559287,0.7596846737921362
+crossside_v2 weekly,share_cross (activity null),all,2_jump_t,0.11328867113288671,-0.09532286045710138,0.7596846737921362
+crossside_v2 weekly,share_cross (activity null),all,3_jump_t+1,0.7099290070992901,0.18495977510802633,0.9824636583960652
+crossside_v2 weekly,share_cross (activity null),no_election,1_mean_diff,0.3371662833716628,-0.343108860159562,0.9109404848988785
+crossside_v2 weekly,share_cross (activity null),no_election,2_jump_t,0.6483351664833517,0.024083442488333075,0.9920122081751556
+crossside_v2 weekly,share_cross (activity null),no_election,3_jump_t+1,0.639036096390361,0.1963848142742467,0.9920122081751556
+crossside_v2 weekly,bridge_any (activity null),all,1_mean_diff,0.48785121487851213,-0.23665186933924312,0.9391135886411359
+crossside_v2 weekly,bridge_any (activity null),all,2_jump_t,0.1484851514848515,-0.13640899460423256,0.7596846737921362
+crossside_v2 weekly,bridge_any (activity null),all,3_jump_t+1,0.21177882211778823,-0.1075055259723858,0.7596846737921362
+crossside_v2 weekly,bridge_any (activity null),no_election,1_mean_diff,0.46835316468353166,-0.25865209493571784,0.949031412648209
+crossside_v2 weekly,bridge_any (activity null),no_election,2_jump_t,0.24547545245475452,-0.10857993736642384,0.8794554506813469
+crossside_v2 weekly,bridge_any (activity null),no_election,3_jump_t+1,0.1354864513548645,-0.16340297651879712,0.8794554506813469
+crossside_v2 weekly,bridge_major (activity null),all,1_mean_diff,0.27687231276872315,-0.3724441724486175,0.7596846737921362
+crossside_v2 weekly,bridge_major (activity null),all,2_jump_t,0.12838716128387162,-0.0787366712773293,0.7596846737921362
+crossside_v2 weekly,bridge_major (activity null),all,3_jump_t+1,0.28217178282171784,0.2525971856677144,0.7596846737921362
+crossside_v2 weekly,bridge_major (activity null),no_election,1_mean_diff,0.27007299270072993,-0.3939384014084212,0.8794554506813469
+crossside_v2 weekly,bridge_major (activity null),no_election,2_jump_t,0.5982401759824018,0.018755522309286624,0.9920122081751556
+crossside_v2 weekly,bridge_major (activity null),no_election,3_jump_t+1,0.21347865213478653,0.26529458357807717,0.8794554506813469
+crossside_v2 weekly,gt1_like (std null),all,1_mean_diff,0.781021897810219,0.09593128582967918,0.9824636583960652
+crossside_v2 weekly,gt1_like (std null),all,2_jump_t,0.9304069593040696,-0.03339066177564152,0.9824636583960652
+crossside_v2 weekly,gt1_like (std null),all,3_jump_t+1,0.9496050394960504,-0.07181604245811515,0.9881025410972416
+crossside_v2 weekly,gt1_like (std null),no_election,1_mean_diff,0.7781221877812219,0.10112111964338791,0.9920122081751556
+crossside_v2 weekly,gt1_like (std null),no_election,2_jump_t,0.6904309569043096,-0.09345904150278894,0.9920122081751556
+crossside_v2 weekly,gt1_like (std null),no_election,3_jump_t+1,0.7464253574642535,-0.03581106386631537,0.9920122081751556
+crossside_v2 weekly,share_cross_resid,all,1_mean_diff,0.6666333366663334,0.1486056109592004,0.9824636583960652
+crossside_v2 weekly,share_cross_resid,all,2_jump_t,0.056694330566943306,0.35542581391237726,0.582061793820618
+crossside_v2 weekly,share_cross_resid,all,3_jump_t+1,0.022497750224977502,0.44873409797317554,0.36571342865713424
+crossside_v2 weekly,share_cross_resid,no_election,1_mean_diff,0.7544245575442455,0.11398959264016664,0.9920122081751556
+crossside_v2 weekly,share_cross_resid,no_election,2_jump_t,0.1720827917208279,0.2755871412876348,0.8794554506813469
+crossside_v2 weekly,share_cross_resid,no_election,3_jump_t+1,0.07189281071892811,0.3943961227119104,0.8794554506813469
+crossside_v2 daily event study,assort,all,lag_-3,0.4752623688155922,-0.7082799939645837,0.9391135886411359
+crossside_v2 daily event study,assort,all,lag_-2,0.6616691654172914,-0.42260673683996863,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_-1,0.7611194402798601,0.3146600301791934,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_0,0.6241879060469765,0.493785290678575,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_1,0.6256871564217891,0.484469727536034,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_2,0.46326836581709147,0.7070788026974015,0.9387280044188432
+crossside_v2 daily event study,assort,all,lag_3,0.7436281859070465,0.3252794717943399,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_4,0.6561719140429785,0.4318170447823087,0.9824636583960652
+crossside_v2 daily event study,assort,all,lag_5,0.5092453773113443,0.6625154601005144,0.9681949148882348
+crossside_v2 daily event study,assort,all,lag_6,0.2513743128435782,1.1434215679658215,0.7596846737921362
+crossside_v2 daily event study,assort,all,lag_7,0.19940029985007496,1.2818273776080642,0.7596846737921362
+crossside_v2 daily event study,assort,no_election,lag_-3,0.3583208395802099,-0.9215090247148292,0.9325400793254008
+crossside_v2 daily event study,assort,no_election,lag_-2,0.4877561219390305,-0.6757564054276138,0.9508157313748189
+crossside_v2 daily event study,assort,no_election,lag_-1,0.9550224887556222,-0.052038862957113276,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_0,0.7796101949025487,-0.27429900533216534,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_1,0.7436281859070465,-0.30606417200197406,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_2,0.9440279860069966,-0.06558308138053803,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_3,0.783608195902049,-0.2707940529678916,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_4,0.9575212393803099,0.05832149820253503,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_5,0.6906546726636682,0.4017907557497003,0.9920122081751556
+crossside_v2 daily event study,assort,no_election,lag_6,0.3248375812093953,0.9883843812259976,0.9095452273863069
+crossside_v2 daily event study,assort,no_election,lag_7,0.27886056971514245,1.09501926953187,0.8794554506813469
+crossside_v2 daily event study,bridge_any,all,lag_-3,0.7721139430284858,-0.2979163273295463,0.9824636583960652
+crossside_v2 daily event study,bridge_any,all,lag_-2,0.8545727136431784,0.18045411661132474,0.9824636583960652
+crossside_v2 daily event study,bridge_any,all,lag_-1,0.9035482258870565,0.1274281379352826,0.9824636583960652
+crossside_v2 daily event study,bridge_any,all,lag_0,0.8320839580209896,-0.21424048847408364,0.9824636583960652
+crossside_v2 daily event study,bridge_any,all,lag_1,0.9250374812593704,-0.10621911400736814,0.9824636583960652
+crossside_v2 daily event study,bridge_any,all,lag_2,0.5352323838080959,-0.6195694101793643,0.9733368609812741
+crossside_v2 daily event study,bridge_any,all,lag_3,0.2908545727136432,-1.0541383362058,0.7596846737921362
+crossside_v2 daily event study,bridge_any,all,lag_4,0.18990504747626186,-1.311752993758323,0.7596846737921362
+crossside_v2 daily event study,bridge_any,all,lag_5,0.15292353823088456,-1.434674295029877,0.7596846737921362
+crossside_v2 daily event study,bridge_any,all,lag_6,0.11544227886056972,-1.5777491465460733,0.7596846737921362
+crossside_v2 daily event study,bridge_any,all,lag_7,0.04997501249375312,-1.9393735688550156,0.582061793820618
+crossside_v2 daily event study,bridge_any,no_election,lag_-3,0.7616191904047976,0.3129968088859861,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_-2,0.4827586206896552,0.7217562379325123,0.9508157313748189
+crossside_v2 daily event study,bridge_any,no_election,lag_-1,0.5642178910544727,0.5870752816729985,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_0,0.9055472263868066,0.12609698217263052,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_1,0.847576211894053,0.19456762371697217,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_2,0.8105947026486756,-0.23523382604619525,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_3,0.6661669165417291,-0.4401143690205685,0.9920122081751556
+crossside_v2 daily event study,bridge_any,no_election,lag_4,0.4782608695652174,-0.6972428859958989,0.9508157313748189
+crossside_v2 daily event study,bridge_any,no_election,lag_5,0.2983508245877061,-1.02824684017108,0.8794554506813469
+crossside_v2 daily event study,bridge_any,no_election,lag_6,0.20789605197401298,-1.25428770157803,0.8794554506813469
+crossside_v2 daily event study,bridge_any,no_election,lag_7,0.11544227886056972,-1.5687274115710488,0.8794554506813469
+crossside_v2 daily event study,ei_index,all,lag_-3,0.4547726136931534,0.7330138563519274,0.933799766783275
+crossside_v2 daily event study,ei_index,all,lag_-2,0.7151424287856072,0.3532364091453931,0.9824636583960652
+crossside_v2 daily event study,ei_index,all,lag_-1,0.8430784607696152,-0.20477118829731988,0.9824636583960652
+crossside_v2 daily event study,ei_index,all,lag_0,0.8360819590204898,-0.2083192230869023,0.9824636583960652
+crossside_v2 daily event study,ei_index,all,lag_1,0.751624187906047,-0.3128196860572599,0.9824636583960652
+crossside_v2 daily event study,ei_index,all,lag_2,0.3698150924537731,-0.8883455407931646,0.875184123378707
+crossside_v2 daily event study,ei_index,all,lag_3,0.3058470764617691,-1.0389146834868679,0.7596846737921362
+crossside_v2 daily event study,ei_index,all,lag_4,0.2773613193403298,-1.110744372450395,0.7596846737921362
+crossside_v2 daily event study,ei_index,all,lag_5,0.2748625687156422,-1.1032832566493012,0.7596846737921362
+crossside_v2 daily event study,ei_index,all,lag_6,0.15942028985507245,-1.4242949315780224,0.7596846737921362
+crossside_v2 daily event study,ei_index,all,lag_7,0.1294352823588206,-1.5277332452530679,0.7596846737921362
+crossside_v2 daily event study,ei_index,no_election,lag_-3,0.28285857071464265,1.0781149836074102,0.8794554506813469
+crossside_v2 daily event study,ei_index,no_election,lag_-2,0.4257871064467766,0.814793063546595,0.9409485718094857
+crossside_v2 daily event study,ei_index,no_election,lag_-1,0.7206396801599201,0.35559488765045977,0.9920122081751556
+crossside_v2 daily event study,ei_index,no_election,lag_0,0.6986506746626686,0.378140670550919,0.9920122081751556
+crossside_v2 daily event study,ei_index,no_election,lag_1,0.7966016991504248,0.25645099243071073,0.9920122081751556
+crossside_v2 daily event study,ei_index,no_election,lag_2,0.7211394302848576,-0.3584080303473534,0.9920122081751556
+crossside_v2 daily event study,ei_index,no_election,lag_3,0.7001499250374813,-0.40239414530769235,0.9920122081751556
+crossside_v2 daily event study,ei_index,no_election,lag_4,0.5137431284357821,-0.6559570968785146,0.9889555222388806
+crossside_v2 daily event study,ei_index,no_election,lag_5,0.37681159420289856,-0.8648723644760317,0.9325400793254008
+crossside_v2 daily event study,ei_index,no_election,lag_6,0.19540229885057472,-1.2898468406169852,0.8794554506813469
+crossside_v2 daily event study,ei_index,no_election,lag_7,0.15742128935532235,-1.401901934777383,0.8794554506813469
+crossside_v2 daily event study,gt1_like,all,lag_-3,0.5372313843078461,0.6067290876038447,0.9733368609812741
+crossside_v2 daily event study,gt1_like,all,lag_-2,0.9710144927536232,0.04427138911975011,0.9910044977511244
+crossside_v2 daily event study,gt1_like,all,lag_-1,0.5847076461769115,0.5627997916861889,0.978749755557004
+crossside_v2 daily event study,gt1_like,all,lag_0,0.21189405297351324,1.2451998277681937,0.7596846737921362
+crossside_v2 daily event study,gt1_like,all,lag_1,0.17391304347826086,1.3826751759532965,0.7596846737921362
+crossside_v2 daily event study,gt1_like,all,lag_2,0.12643678160919541,1.5136110293682288,0.7596846737921362
+crossside_v2 daily event study,gt1_like,all,lag_3,0.2588705647176412,1.1285691348804126,0.7596846737921362
+crossside_v2 daily event study,gt1_like,all,lag_4,0.5312343828085957,0.6360954418218498,0.9733368609812741
+crossside_v2 daily event study,gt1_like,all,lag_5,0.5787106446776612,0.5556483015203862,0.978749755557004
+crossside_v2 daily event study,gt1_like,all,lag_6,0.8605697151424287,0.18790953482506034,0.9824636583960652
+crossside_v2 daily event study,gt1_like,all,lag_7,0.9910044977511244,0.018037623140343167,0.9910044977511244
+crossside_v2 daily event study,gt1_like,no_election,lag_-3,0.7181409295352323,0.37487344725979976,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_-2,0.9260369815092454,-0.09554629343771945,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_-1,0.792103948025987,0.2740884500815281,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_0,0.3828085957021489,0.8307442259774237,0.9325400793254008
+crossside_v2 daily event study,gt1_like,no_election,lag_1,0.408295852073963,0.8286845818754636,0.9384710629759746
+crossside_v2 daily event study,gt1_like,no_election,lag_2,0.3173413293353323,0.9731496832465646,0.9050104577340959
+crossside_v2 daily event study,gt1_like,no_election,lag_3,0.5887056471764118,0.5158374895251819,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_4,0.8520739630184908,0.17788497518811358,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_5,0.8035982008995503,0.2710353161615289,0.9920122081751556
+crossside_v2 daily event study,gt1_like,no_election,lag_6,0.9945027486256871,-0.007260916359874061,0.9945027486256871
+crossside_v2 daily event study,gt1_like,no_election,lag_7,0.9945027486256871,0.00514299225649018,0.9945027486256871
+crossside_v2 daily event study,mixed_share,all,lag_-3,0.14942528735632185,1.4434256627505493,0.7596846737921362
+crossside_v2 daily event study,mixed_share,all,lag_-2,0.09845077461269365,1.663639703549542,0.7596846737921362
+crossside_v2 daily event study,mixed_share,all,lag_-1,0.25237381309345325,1.1676516651889175,0.7596846737921362
+crossside_v2 daily event study,mixed_share,all,lag_0,0.23588205897051473,1.198009033650125,0.7596846737921362
+crossside_v2 daily event study,mixed_share,all,lag_1,0.9315342328835582,0.08505291520805869,0.9824636583960652
+crossside_v2 daily event study,mixed_share,all,lag_2,0.974512743628186,-0.03520024725627587,0.9910044977511244
+crossside_v2 daily event study,mixed_share,all,lag_3,0.6921539230384808,0.4044861819250365,0.9824636583960652
+crossside_v2 daily event study,mixed_share,all,lag_4,0.11694152923538231,1.5730789919521042,0.7596846737921362
+crossside_v2 daily event study,mixed_share,all,lag_5,0.3988005997001499,0.876941360659682,0.8842186203914819
+crossside_v2 daily event study,mixed_share,all,lag_6,0.8710644677661169,0.16794380927734995,0.9824636583960652
+crossside_v2 daily event study,mixed_share,all,lag_7,0.6671664167916042,0.43878918490966334,0.9824636583960652
+crossside_v2 daily event study,mixed_share,no_election,lag_-3,0.09645177411294353,1.6286717418327046,0.8794554506813469
+crossside_v2 daily event study,mixed_share,no_election,lag_-2,0.06946526736631684,1.8219017572173561,0.8794554506813469
+crossside_v2 daily event study,mixed_share,no_election,lag_-1,0.19990004997501248,1.2887015465599398,0.8794554506813469
+crossside_v2 daily event study,mixed_share,no_election,lag_0,0.2563718140929535,1.1212707950673275,0.8794554506813469
+crossside_v2 daily event study,mixed_share,no_election,lag_1,0.9080459770114943,-0.1105568515599929,0.9920122081751556
+crossside_v2 daily event study,mixed_share,no_election,lag_2,0.7416291854072964,-0.336439127971049,0.9920122081751556
+crossside_v2 daily event study,mixed_share,no_election,lag_3,0.6796601699150425,0.4295082098303149,0.9920122081751556
+crossside_v2 daily event study,mixed_share,no_election,lag_4,0.18490754622688654,1.3275937271578209,0.8794554506813469
+crossside_v2 daily event study,mixed_share,no_election,lag_5,0.5982008995502249,0.5339550450060042,0.9920122081751556
+crossside_v2 daily event study,mixed_share,no_election,lag_6,0.9315342328835582,-0.09316807459554964,0.9920122081751556
+crossside_v2 daily event study,mixed_share,no_election,lag_7,0.9105447276361819,0.10732264347453559,0.9920122081751556

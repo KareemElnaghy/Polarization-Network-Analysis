@@ -1,0 +1,89 @@
+series,reference,kind,n_weeks,spearman,same_direction_share_weekly_change,spearman_weekly_change,partial_spearman_given_volume
+reply_share,"gt1_excess (GT1, variant b)",ground truth,51,-0.7227149321266968,0.5,0.02424969987995198,-0.4912477001957173
+reply_share,gt2 vote_gap_excess,ground truth,51,-0.5135746606334841,0.26,-0.5250900360144057,-0.4603347001526058
+reply_share,gt2 dict_gap_excess,ground truth,51,-0.37873303167420813,0.58,0.13277310924369748,-0.25617554430009165
+reply_share,gt2 contro_abs_gap_excess,ground truth,51,-0.015565610859728506,0.54,0.06516206482593037,-0.03570138815064844
+reply_share,n_replies (labelled unit),volume / composition,51,-0.5434389140271493,0.54,-0.20192076830732295,
+reply_share,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.31837104072398187,0.52,-0.26674669867947176,
+reply_share,n_labelled_users,volume / composition,51,-0.36497737556561083,0.52,-0.1846863070474003,
+reply_share,left_user_share,volume / composition,51,-0.846787330316742,0.24,-0.5877070828331332,
+reply_index,"gt1_excess (GT1, variant b)",ground truth,51,-0.7227149321266968,0.5,0.02424969987995198,-0.4912477001957173
+reply_index,gt2 vote_gap_excess,ground truth,51,-0.5135746606334841,0.26,-0.5250900360144057,-0.4603347001526058
+reply_index,gt2 dict_gap_excess,ground truth,51,-0.37873303167420813,0.58,0.13277310924369748,-0.25617554430009165
+reply_index,gt2 contro_abs_gap_excess,ground truth,51,-0.015565610859728506,0.54,0.06516206482593037,-0.03570138815064844
+reply_index,n_replies (labelled unit),volume / composition,51,-0.5434389140271493,0.54,-0.20192076830732295,
+reply_index,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.31837104072398187,0.52,-0.26674669867947176,
+reply_index,n_labelled_users,volume / composition,51,-0.36497737556561083,0.52,-0.1846863070474003,
+reply_index,left_user_share,volume / composition,51,-0.846787330316742,0.24,-0.5877070828331332,
+reply_share_politics,"gt1_excess (GT1, variant b)",ground truth,51,-0.7180995475113122,0.52,0.04460984393757503,-0.5167166221972086
+reply_share_politics,gt2 vote_gap_excess,ground truth,51,-0.5638914027149322,0.28,-0.5471788715486194,-0.5038190168967535
+reply_share_politics,gt2 dict_gap_excess,ground truth,51,-0.39782805429864254,0.56,0.12576230492196877,-0.27607401037304335
+reply_share_politics,gt2 contro_abs_gap_excess,ground truth,51,-0.010678733031674208,0.56,0.09445378151260504,-0.03523227156683986
+reply_share_politics,n_replies (labelled unit),volume / composition,51,-0.46081447963800903,0.52,-0.13056422569027612,
+reply_share_politics,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.39131221719457016,0.5,-0.1992316926770708,
+reply_share_politics,n_labelled_users,volume / composition,51,-0.2860633484162896,0.5,-0.11577708951931413,
+reply_share_politics,left_user_share,volume / composition,51,-0.88,0.26,-0.5969267707082833,
+reply_share_PD,"gt1_excess (GT1, variant b)",ground truth,51,0.004796380090497737,0.58,0.15966386554621848,0.30655295861676296
+reply_share_PD,gt2 vote_gap_excess,ground truth,51,0.25031674208144794,0.54,-0.009843937575030014,0.2612997412492525
+reply_share_PD,gt2 dict_gap_excess,ground truth,51,-0.11565610859728506,0.46,-0.004561824729891957,-0.13694310164746482
+reply_share_PD,gt2 contro_abs_gap_excess,ground truth,51,0.14398190045248868,0.54,0.03894357743097239,0.21750597099978347
+reply_share_PD,n_replies (labelled unit),volume / composition,51,-0.511131221719457,0.42,-0.38141656662665063,
+reply_share_PD,active_authors (politics + PoliticalDiscussion),volume / composition,51,-0.40398190045248866,0.44,-0.36009603841536614,
+reply_share_PD,n_labelled_users,volume / composition,51,-0.5392760180995475,0.48,-0.3510288363277421,
+reply_share_PD,left_user_share,volume / composition,51,0.09266968325791854,0.52,-0.07217286914765905,
+thread_eq,"gt1_excess (GT1, variant b)",ground truth,51,-0.5238914027149321,0.54,0.09954381752701079,-0.3822315990819128
+thread_eq,gt2 vote_gap_excess,ground truth,51,-0.11701357466063347,0.5,-0.12614645858343337,-0.05394388164553597
+thread_eq,gt2 dict_gap_excess,ground truth,51,-0.3010859728506788,0.5,-0.009459783913565426,-0.24044324152052346
+thread_eq,gt2 contro_abs_gap_excess,ground truth,51,-0.058280542986425335,0.46,-0.02280912364945978,-0.05805082427975808
+thread_eq,n_replies (labelled unit),volume / composition,51,-0.4197285067873303,0.5,-0.12,
+thread_eq,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.0009049773755656108,0.48,-0.21517406962785113,
+thread_eq,n_labelled_users,volume / composition,51,-0.4114932126696832,0.48,-0.17407380734446856,
+thread_eq,left_user_share,volume / composition,51,-0.5524886877828055,0.36,-0.4468187274909964,
+thread_prop,"gt1_excess (GT1, variant b)",ground truth,51,-0.7227149321266968,0.5,0.02424969987995198,-0.4912477001957173
+thread_prop,gt2 vote_gap_excess,ground truth,51,-0.5135746606334841,0.26,-0.5250900360144057,-0.4603347001526058
+thread_prop,gt2 dict_gap_excess,ground truth,51,-0.37873303167420813,0.58,0.13277310924369748,-0.25617554430009165
+thread_prop,gt2 contro_abs_gap_excess,ground truth,51,-0.015565610859728506,0.54,0.06516206482593037,-0.03570138815064844
+thread_prop,n_replies (labelled unit),volume / composition,51,-0.5434389140271493,0.54,-0.20192076830732295,
+thread_prop,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.31837104072398187,0.52,-0.26674669867947176,
+thread_prop,n_labelled_users,volume / composition,51,-0.36497737556561083,0.52,-0.1846863070474003,
+thread_prop,left_user_share,volume / composition,51,-0.846787330316742,0.24,-0.5877070828331332,
+thread_sqrt,"gt1_excess (GT1, variant b)",ground truth,51,-0.6409954751131222,0.44,0.08792316926770707,-0.42321355784341513
+thread_sqrt,gt2 vote_gap_excess,ground truth,51,-0.31909502262443434,0.4,-0.36662665066026406,-0.23345952495894207
+thread_sqrt,gt2 dict_gap_excess,ground truth,51,-0.352579185520362,0.52,0.07063625450180072,-0.2544377364944148
+thread_sqrt,gt2 contro_abs_gap_excess,ground truth,51,-0.05312217194570135,0.44,-0.003793517406962785,-0.06669623655216483
+thread_sqrt,n_replies (labelled unit),volume / composition,51,-0.5194570135746606,0.44,-0.2568547418967587,
+thread_sqrt,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.15212669683257918,0.42,-0.3589435774309723,
+thread_sqrt,n_labelled_users,volume / composition,51,-0.4225339366515837,0.42,-0.29181973165029945,
+thread_sqrt,left_user_share,volume / composition,51,-0.7315837104072398,0.34,-0.5856902761104442,
+thread_cap,"gt1_excess (GT1, variant b)",ground truth,51,-0.6826244343891403,0.46,0.03587034813925571,-0.45791712014789826
+thread_cap,gt2 vote_gap_excess,ground truth,51,-0.41402714932126694,0.38,-0.35539015606242497,-0.33779564192155836
+thread_cap,gt2 dict_gap_excess,ground truth,51,-0.4073303167420814,0.54,0.026362545018007204,-0.3119075335306269
+thread_cap,gt2 contro_abs_gap_excess,ground truth,51,-0.057466063348416294,0.54,0.01157262905162065,-0.0800035755212183
+thread_cap,n_replies (labelled unit),volume / composition,51,-0.5308597285067873,0.42,-0.2791356542617046,
+thread_cap,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.22180995475113122,0.36,-0.38362545018007205,
+thread_cap,n_labelled_users,volume / composition,51,-0.40470588235294114,0.36,-0.3053134529920362,
+thread_cap,left_user_share,volume / composition,51,-0.8101357466063347,0.36,-0.5995198079231692,
+thread_eq_min2,"gt1_excess (GT1, variant b)",ground truth,51,-0.5595475113122171,0.5,0.1543817527010804,-0.35895898485618494
+thread_eq_min2,gt2 vote_gap_excess,ground truth,51,-0.19031674208144797,0.42,-0.21286914765906362,-0.10173086097310802
+thread_eq_min2,gt2 dict_gap_excess,ground truth,51,-0.2970135746606335,0.58,0.09195678271308522,-0.20759677519922734
+thread_eq_min2,gt2 contro_abs_gap_excess,ground truth,51,-0.05312217194570135,0.42,0.00849939975990396,-0.05902778664648165
+thread_eq_min2,n_replies (labelled unit),volume / composition,51,-0.47285067873303166,0.38,-0.23418967587034814,
+thread_eq_min2,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.08009049773755655,0.36,-0.2672268907563025,
+thread_eq_min2,n_labelled_users,volume / composition,51,-0.41755656108597283,0.36,-0.2484093256256375,
+thread_eq_min2,left_user_share,volume / composition,51,-0.6250678733031675,0.32,-0.4669867947178871,
+mixed_share,"gt1_excess (GT1, variant b)",ground truth,51,-0.6247963800904976,0.58,0.12902761104441776,-0.4696693885475965
+mixed_share,gt2 vote_gap_excess,ground truth,51,-0.15782805429864255,0.46,-0.13623049219687874,-0.057602950593029896
+mixed_share,gt2 dict_gap_excess,ground truth,51,-0.34561085972850675,0.58,0.07063625450180072,-0.2643806516647295
+mixed_share,gt2 contro_abs_gap_excess,ground truth,51,-0.06081447963800904,0.54,0.11644657863145258,-0.06882250470413968
+mixed_share,n_replies (labelled unit),volume / composition,51,-0.44533936651583705,0.42,-0.050660264105642255,
+mixed_share,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.1004524886877828,0.44,-0.08945978391356542,
+mixed_share,n_labelled_users,volume / composition,51,-0.38506787330316744,0.44,-0.0507575212036147,
+mixed_share,left_user_share,volume / composition,51,-0.6221719457013575,0.28,-0.4368307322929172,
+mixed_cross,"gt1_excess (GT1, variant b)",ground truth,51,-0.6473303167420814,0.58,0.1675390156062425,-0.4764915791498376
+mixed_cross,gt2 vote_gap_excess,ground truth,51,-0.20914027149321265,0.42,-0.14785114045618247,-0.09661092554387146
+mixed_cross,gt2 dict_gap_excess,ground truth,51,-0.35972850678733026,0.58,0.1348859543817527,-0.26772084002596364
+mixed_cross,gt2 contro_abs_gap_excess,ground truth,51,-0.049773755656108594,0.54,0.16129651860744296,-0.061014642637218834
+mixed_cross,n_replies (labelled unit),volume / composition,51,-0.4518552036199095,0.46,-0.006482593037214886,
+mixed_cross,active_authors (politics + PoliticalDiscussion),volume / composition,51,0.1574660633484163,0.48,-0.018103241296518604,
+mixed_cross,n_labelled_users,volume / composition,51,-0.37248868778280547,0.48,0.004898076785968495,
+mixed_cross,left_user_share,volume / composition,51,-0.6747511312217195,0.28,-0.46295318127250895,

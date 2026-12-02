@@ -1,0 +1,145 @@
+series,reference,n_weeks,spearman,same_direction_share_weekly_change,spearman_weekly_change
+assort (std null),GT1 excess (variant b),51,0.7128506787330315,0.6,0.10770708283313324
+assort (std null),crossside reply_share excess,51,-0.9180090497737555,0.22,-0.8470108043217286
+assort (std null),crossside mixed_share excess,51,-0.6371945701357465,0.42,-0.10002400960384153
+assort (std null),GT2 vote_gap_excess,51,0.5832579185520362,0.68,0.3831452581032413
+assort (std null),GT2 dict_abs_gap_excess,51,0.42289592760180994,0.42,-0.28489795918367344
+assort (std null),GT2 contro_abs_gap_excess,51,0.0592760180995475,0.56,-0.03510204081632653
+assort (std null),composition: left_share,51,0.8929411764705882,0.58,0.3605762304921969
+assort (std null),composition: n_replies,51,0.4849773755656109,0.48,0.2010564225690276
+assort (std null),composition: active_authors,51,-0.43348416289592756,0.5,0.23303721488595439
+share_cross (std null),GT1 excess (variant b),51,-0.7245248868778281,0.5,0.026170468187274906
+share_cross (std null),crossside reply_share excess,51,0.9999095022624435,1.0,0.9959663865546219
+share_cross (std null),crossside mixed_share excess,51,0.8009954751131222,0.68,0.3741176470588235
+share_cross (std null),GT2 vote_gap_excess,51,-0.5105882352941176,0.26,-0.529795918367347
+share_cross (std null),GT2 dict_abs_gap_excess,51,-0.3507692307692307,0.68,0.3737334933973589
+share_cross (std null),GT2 contro_abs_gap_excess,51,-0.016651583710407238,0.54,0.08955582232893158
+share_cross (std null),composition: left_share,51,-0.8454298642533937,0.24,-0.6047058823529412
+share_cross (std null),composition: n_replies,51,-0.5428959276018099,0.54,-0.1795438175270108
+share_cross (std null),composition: active_authors,51,0.3150226244343891,0.52,-0.2575270108043217
+ei_index (std null),GT1 excess (variant b),51,-0.7245248868778281,0.5,0.026170468187274906
+ei_index (std null),crossside reply_share excess,51,0.9999095022624435,1.0,0.9959663865546219
+ei_index (std null),crossside mixed_share excess,51,0.8009954751131222,0.68,0.3741176470588235
+ei_index (std null),GT2 vote_gap_excess,51,-0.5105882352941176,0.26,-0.529795918367347
+ei_index (std null),GT2 dict_abs_gap_excess,51,-0.3507692307692307,0.68,0.3737334933973589
+ei_index (std null),GT2 contro_abs_gap_excess,51,-0.016651583710407238,0.54,0.08955582232893158
+ei_index (std null),composition: left_share,51,-0.8454298642533937,0.24,-0.6047058823529412
+ei_index (std null),composition: n_replies,51,-0.5428959276018099,0.54,-0.1795438175270108
+ei_index (std null),composition: active_authors,51,0.3150226244343891,0.52,-0.2575270108043217
+mixed_share (std null),GT1 excess (variant b),51,-0.6187330316742081,0.58,0.1433373349339736
+mixed_share (std null),crossside reply_share excess,51,0.8019004524886878,0.68,0.3562545018007203
+mixed_share (std null),crossside mixed_share excess,51,0.9976470588235294,1.0,0.9857863145258102
+mixed_share (std null),GT2 vote_gap_excess,51,-0.17918552036199092,0.46,-0.14516206482593036
+mixed_share (std null),GT2 dict_abs_gap_excess,51,-0.25176470588235295,0.56,0.1504441776710684
+mixed_share (std null),GT2 contro_abs_gap_excess,51,-0.060361990950226235,0.54,0.09896758703481391
+mixed_share (std null),composition: left_share,51,-0.6287782805429865,0.28,-0.4530612244897959
+mixed_share (std null),composition: n_replies,51,-0.42561085972850676,0.42,-0.018775510204081632
+mixed_share (std null),composition: active_authors,51,0.1062443438914027,0.44,-0.0640096038415366
+bridge_any (std null),GT1 excess (variant b),51,-0.7685972850678734,0.4,-0.14237695078031212
+bridge_any (std null),crossside reply_share excess,51,0.9124886877828053,0.82,0.7594237695078031
+bridge_any (std null),crossside mixed_share excess,51,0.7824434389140271,0.62,0.28633853541416565
+bridge_any (std null),GT2 vote_gap_excess,51,-0.40542986425339367,0.32,-0.3411764705882353
+bridge_any (std null),GT2 dict_abs_gap_excess,51,-0.41276018099547507,0.62,0.15966386554621848
+bridge_any (std null),GT2 contro_abs_gap_excess,51,-0.020090497737556563,0.44,-0.0010084033613445378
+bridge_any (std null),composition: left_share,51,-0.7405429864253393,0.38,-0.4354861944777911
+bridge_any (std null),composition: n_replies,51,-0.5217194570135746,0.52,-0.03442977190876351
+bridge_any (std null),composition: active_authors,51,0.3026244343891402,0.54,-0.11279711884753903
+bridge_major (std null),GT1 excess (variant b),51,-0.7217194570135747,0.48,0.010228091236494596
+bridge_major (std null),crossside reply_share excess,51,0.9731221719457013,0.9,0.9328691476590636
+bridge_major (std null),crossside mixed_share excess,51,0.7308597285067874,0.66,0.21430972388955583
+bridge_major (std null),GT2 vote_gap_excess,51,-0.49647058823529405,0.32,-0.4078271308523409
+bridge_major (std null),GT2 dict_abs_gap_excess,51,-0.33529411764705885,0.7,0.44364945978391357
+bridge_major (std null),GT2 contro_abs_gap_excess,51,0.019819004524886875,0.52,0.0017767106842737094
+bridge_major (std null),composition: left_share,51,-0.8240723981900452,0.34,-0.4853301320528211
+bridge_major (std null),composition: n_replies,51,-0.5695022624434388,0.48,-0.19289315726290512
+bridge_major (std null),composition: active_authors,51,0.38180995475113116,0.42,-0.2910444177671068
+bridge_any_L (std null),GT1 excess (variant b),51,-0.4933031674208144,0.42,-0.21210084033613444
+bridge_any_L (std null),crossside reply_share excess,51,0.5723981900452488,0.68,0.4584393757503001
+bridge_any_L (std null),crossside mixed_share excess,51,0.6191855203619909,0.6,0.19433373349339736
+bridge_any_L (std null),GT2 vote_gap_excess,51,-0.10036199095022624,0.46,-0.16869147659063624
+bridge_any_L (std null),GT2 dict_abs_gap_excess,51,-0.18597285067873304,0.48,0.007635054021608643
+bridge_any_L (std null),GT2 contro_abs_gap_excess,51,0.052488687782805424,0.5,0.07150060024009604
+bridge_any_L (std null),composition: left_share,51,-0.24895927601809953,0.52,-0.1863625450180072
+bridge_any_L (std null),composition: n_replies,51,-0.4796380090497737,0.46,-0.03606242496998799
+bridge_any_L (std null),composition: active_authors,51,-0.07900452488687783,0.48,-0.11356542617046818
+bridge_any_R (std null),GT1 excess (variant b),51,-0.6729411764705882,0.44,-0.11231692677070829
+bridge_any_R (std null),crossside reply_share excess,51,0.8234389140271492,0.7,0.5510204081632653
+bridge_any_R (std null),crossside mixed_share excess,51,0.5767420814479638,0.54,0.02424969987995198
+bridge_any_R (std null),GT2 vote_gap_excess,51,-0.5712217194570136,0.32,-0.26213685474189674
+bridge_any_R (std null),GT2 dict_abs_gap_excess,51,-0.46036199095022623,0.58,0.22333733493397356
+bridge_any_R (std null),GT2 contro_abs_gap_excess,51,-0.11927601809954749,0.4,-0.1262424969987995
+bridge_any_R (std null),composition: left_share,51,-0.9200904977375566,0.42,-0.22957983193277312
+bridge_any_R (std null),composition: n_replies,51,-0.41004524886877824,0.52,-0.16523409363745495
+bridge_any_R (std null),composition: active_authors,51,0.5232579185520362,0.46,-0.1936614645858343
+bridge_major_L (std null),GT1 excess (variant b),51,0.18262443438914025,0.42,-0.1142376950780312
+bridge_major_L (std null),crossside reply_share excess,51,-0.1798190045248869,0.6,0.4655462184873949
+bridge_major_L (std null),crossside mixed_share excess,51,-0.06235294117647059,0.48,0.06410564225690277
+bridge_major_L (std null),GT2 vote_gap_excess,51,0.4115837104072398,0.54,-0.11298919567827131
+bridge_major_L (std null),GT2 dict_abs_gap_excess,51,0.31800904977375566,0.6,0.32168067226890756
+bridge_major_L (std null),GT2 contro_abs_gap_excess,51,0.1478733031674208,0.62,0.2028811524609844
+bridge_major_L (std null),composition: left_share,51,0.5828054298642534,0.6,0.11327731092436974
+bridge_major_L (std null),composition: n_replies,51,-0.22488687782805428,0.34,-0.39783913565426166
+bridge_major_L (std null),composition: active_authors,51,-0.5189140271493213,0.4,-0.3732533013205282
+bridge_major_R (std null),GT1 excess (variant b),51,-0.638371040723982,0.52,0.08552220888355341
+bridge_major_R (std null),crossside reply_share excess,51,0.8180995475113122,0.74,0.6166146458583432
+bridge_major_R (std null),crossside mixed_share excess,51,0.5507692307692307,0.54,0.023001200480192076
+bridge_major_R (std null),GT2 vote_gap_excess,51,-0.6065158371040723,0.36,-0.29594237695078035
+bridge_major_R (std null),GT2 dict_abs_gap_excess,51,-0.45565610859728506,0.66,0.306218487394958
+bridge_major_R (std null),GT2 contro_abs_gap_excess,51,-0.11990950226244343,0.48,-0.06477791116446578
+bridge_major_R (std null),composition: left_share,51,-0.9473303167420815,0.3,-0.43663865546218483
+bridge_major_R (std null),composition: n_replies,51,-0.32506787330316744,0.6,-0.06448979591836734
+bridge_major_R (std null),composition: active_authors,51,0.5594570135746606,0.54,-0.11980792316926771
+assort (activity null),GT1 excess (variant b),51,0.7123981900452487,0.6,0.10837935174069627
+assort (activity null),crossside reply_share excess,51,-0.9165610859728507,0.22,-0.8497959183673469
+assort (activity null),crossside mixed_share excess,51,-0.6345701357466064,0.42,-0.10405762304921969
+assort (activity null),GT2 vote_gap_excess,51,0.5835294117647059,0.68,0.384969987995198
+assort (activity null),GT2 dict_abs_gap_excess,51,0.4278733031674208,0.42,-0.28950780312124846
+assort (activity null),GT2 contro_abs_gap_excess,51,0.05936651583710407,0.56,-0.03692677070828331
+assort (activity null),composition: left_share,51,0.8952036199095021,0.58,0.36403361344537816
+assort (activity null),composition: n_replies,51,0.4790045248868778,0.48,0.1983673469387755
+assort (activity null),composition: active_authors,51,-0.4399095022624434,0.5,0.2211284513805522
+share_cross (activity null),GT1 excess (variant b),51,-0.7075113122171945,0.4,-0.017430972388955582
+share_cross (activity null),crossside reply_share excess,51,0.9458823529411764,0.86,0.9013685474189675
+share_cross (activity null),crossside mixed_share excess,51,0.6685972850678732,0.66,0.21939975990396157
+share_cross (activity null),GT2 vote_gap_excess,51,-0.5627149321266968,0.36,-0.39217286914765903
+share_cross (activity null),GT2 dict_abs_gap_excess,51,-0.3971945701357466,0.66,0.34280912364945976
+share_cross (activity null),GT2 contro_abs_gap_excess,51,-0.040904977375565615,0.48,0.03577430972388955
+share_cross (activity null),composition: left_share,51,-0.86289592760181,0.38,-0.3671068427370948
+share_cross (activity null),composition: n_replies,51,-0.5347511312217195,0.44,-0.3001680672268907
+share_cross (activity null),composition: active_authors,51,0.3643438914027149,0.46,-0.30967587034813926
+bridge_any (activity null),GT1 excess (variant b),51,-0.7997285067873303,0.34,-0.35250900360144055
+bridge_any (activity null),crossside reply_share excess,51,0.8361990950226244,0.72,0.4910924369747899
+bridge_any (activity null),crossside mixed_share excess,51,0.6498642533936652,0.56,-0.04336134453781513
+bridge_any (activity null),GT2 vote_gap_excess,51,-0.3710407239819004,0.42,-0.13018007202881152
+bridge_any (activity null),GT2 dict_abs_gap_excess,51,-0.5063348416289593,0.52,0.027515006002400956
+bridge_any (activity null),GT2 contro_abs_gap_excess,51,-0.02941176470588235,0.42,-0.08629051620648259
+bridge_any (activity null),composition: left_share,51,-0.6720361990950227,0.48,-0.05027611044417767
+bridge_any (activity null),composition: n_replies,51,-0.5744796380090498,0.46,-0.15486194477791115
+bridge_any (activity null),composition: active_authors,51,0.2761990950226244,0.48,-0.14890756302521005
+bridge_major (activity null),GT1 excess (variant b),51,-0.7219909502262443,0.46,-0.03615846338535413
+bridge_major (activity null),crossside reply_share excess,51,0.9476923076923076,0.84,0.841344537815126
+bridge_major (activity null),crossside mixed_share excess,51,0.680180995475113,0.64,0.07217286914765905
+bridge_major (activity null),GT2 vote_gap_excess,51,-0.5251583710407239,0.38,-0.3562545018007203
+bridge_major (activity null),GT2 dict_abs_gap_excess,51,-0.36660633484162897,0.68,0.42684273709483794
+bridge_major (activity null),GT2 contro_abs_gap_excess,51,-0.033393665158371034,0.5,0.006866746698679471
+bridge_major (activity null),composition: left_share,51,-0.8455203619909503,0.4,-0.3023769507803121
+bridge_major (activity null),composition: n_replies,51,-0.5697737556561085,0.46,-0.2915246098439376
+bridge_major (activity null),composition: active_authors,51,0.39710407239819007,0.44,-0.33695078031212483
+gt1_like (std null),GT1 excess (variant b),51,0.9644343891402716,0.92,0.9422809123649459
+gt1_like (std null),crossside reply_share excess,51,-0.7592760180995475,0.54,-0.05699879951980792
+gt1_like (std null),crossside mixed_share excess,51,-0.6262443438914026,0.62,0.16782713085234094
+gt1_like (std null),GT2 vote_gap_excess,51,0.34171945701357465,0.44,-0.211812725090036
+gt1_like (std null),GT2 dict_abs_gap_excess,51,0.5341176470588236,0.58,0.23418967587034814
+gt1_like (std null),GT2 contro_abs_gap_excess,51,0.12144796380090496,0.64,0.3741176470588235
+gt1_like (std null),composition: left_share,51,0.6896832579185521,0.38,-0.32974789915966385
+gt1_like (std null),composition: n_replies,51,0.6419909502262443,0.6,0.2107563025210084
+gt1_like (std null),composition: active_authors,51,-0.2932126696832579,0.5,0.0724609843937575
+share_cross_resid,GT1 excess (variant b),51,-0.19330316742081446,0.52,-0.04028811524609843
+share_cross_resid,crossside reply_share excess,51,0.37248868778280547,0.78,0.6448499399759904
+share_cross_resid,crossside mixed_share excess,51,0.5415384615384615,0.58,0.23351740696278508
+share_cross_resid,GT2 vote_gap_excess,51,0.1390045248868778,0.36,-0.27500600240096035
+share_cross_resid,GT2 dict_abs_gap_excess,51,0.05638009049773756,0.58,0.17608643457382953
+share_cross_resid,GT2 contro_abs_gap_excess,51,0.03158371040723982,0.52,0.11865546218487394
+share_cross_resid,composition: left_share,51,-0.025882352941176467,0.38,-0.23524609843937574
+share_cross_resid,composition: n_replies,51,-0.1641628959276018,0.6,0.20902761104441775
+share_cross_resid,composition: active_authors,51,-0.016199095022624434,0.58,0.25810324129651857
