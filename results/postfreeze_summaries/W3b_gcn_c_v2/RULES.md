@@ -115,3 +115,7 @@ reused; only the event check and the trimmed GT1 are new).
 
 C_silver is reported against the primary (vote) GT only, never GT1. Note: the vote GT's sides also come from party-tagged subreddit posting
 (W2 METHODS_FACTS item 4), so that comparison is partly circular as well.
+
+## Event-check family (Yasmina, 2 Dec ~23:15, written before the GCN ground-truth scoring finished)
+Main event BH family: the original 12 scores + C2 signed S1 5% (13) + the A3-signed B primary (B A3 signs 5%) once it exists (14).
+Every other GCN series (S1b, S2, S3, mlp/no-graph, unsigned, shuffled, leaky, silver, predicted-side variants, the GCN A3-signs arm) forms a separate EXPLORATORY family with its own BH, labelled so in every table.

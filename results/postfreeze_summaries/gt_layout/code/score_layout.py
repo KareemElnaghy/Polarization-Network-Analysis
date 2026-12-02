@@ -26,6 +26,8 @@ S, S2, PC, sb = E.S, E.S2, E.PC, E.sb
 D = Path(r"D:\SNA_final\gt_layout"); IN = D / "inputs"
 OUT = Path(os.environ.get("LAYOUT_OUT", str(ROOT / "results/postfreeze_summaries/gt_layout")))
 EXTRA = Path(os.environ.get("LAYOUT_EXTRA", str(IN)))  # extra_*.csv / rel_*.csv series
+MAIN_EXTRA = ("C2 signed S1 5%", "B A3 signs 5%")  # Yasmina 2 Dec: only these join the main event BH family
+exploratory = lambda name: (name.startswith("C2 ") or "A3" in name) and name not in MAIN_EXTRA
 primary_only = lambda name: "silver" in name  # GT_ROLES.md: C_silver is scored against the vote ground truth only
 F = sb.weeks_full()
 NB, BLOCK = 5000, 4
@@ -130,7 +132,10 @@ class Safe:
 
 def run_events():
     full = {k: v.astype(float) for k, v in SC.items() if v.notna().sum() == len(F) and not primary_only(k)}
-    et = ens["event_table"](full, T1, Safe(), "pipeline_scores")
+    fm = {k: v for k, v in full.items() if not exploratory(k)}; fe = {k: v for k, v in full.items() if exploratory(k)}
+    et = ens["event_table"](fm, T1, Safe(), "pipeline_scores").assign(family="main BH family")
+    if fe:
+        et = pd.concat([et, ens["event_table"](fe, T1, Safe(), "pipeline_scores_exploratory").assign(family="exploratory BH family (own BH)")])
     ref = ens["event_table"]({"GT vote polarization": G.gt2_vote_polarization.astype(float), "GT dictionary (absolute)": G.gt2_dict_abs_excess.astype(float),
                               "GT1 canonical": G.gt1_excess.astype(float), "GT1 trimmed": G.gt1_trim1.astype(float)}, T1, Safe(), "ground_truths_rerun")
     old = pd.read_csv(r"D:\SNA_gt\crossside\event_tests.csv")
@@ -144,7 +149,7 @@ def run_events():
                         "p_rerun": n_.p_main, "p_final": o_.p_main, "q_final_table": o_.bh_q})
     chk = pd.DataFrame(chk)
     assert np.allclose(chk.effect_sd_rerun, chk.effect_sd_final_table_signed, atol=1e-6), chk
-    return et, ref, chk, len(full)
+    return et, ref, chk, (len(fm), len(fe))
 
 
 def run_rq34():
@@ -204,8 +209,10 @@ def main():
          "dictionary-absolute and trimmed GT1 columns and all event tests is new (post-freeze). No B-type score reaches reliability 0.5: treat every B-based correlation as exploratory. "
          f"A 20% source: {a20src.split('/')[-1]}.", "", "## 1. PRIMARY: vote polarization (RQ I)", ""]
     L += table(R, "gt2_vote_polarization")
-    L += ["", f"## 2. Event validity: tier-1 events (BH family: {nfam} complete scores x 3 tests)", ""]
-    L += event_lines(et, [n for n in SC if SC[n].notna().sum() == len(F) and not primary_only(n)])
+    L += ["", f"## 2. Event validity: tier-1 events (main BH family: {nfam[0]} complete scores x 3 tests; exploratory family, own BH: {nfam[1]} scores)", ""]
+    ok = [n for n in SC if SC[n].notna().sum() == len(F) and not primary_only(n)]
+    L += event_lines(et, [n for n in ok if not exploratory(n)])
+    L += ["", "Exploratory family (all other GCN v2 series and the A3 arm; BH within this family only; label: EXPLORATORY):", ""] + event_lines(et, [n for n in ok if exploratory(n)])
     L += ["", "Ground truths through the same functions (q within this 4-series family; the final table's own q for vote is 0.0009 at t):", ""]
     L += event_lines(ref, ["GT vote polarization", "GT dictionary (absolute)", "GT1 canonical", "GT1 trimmed"])
     L += ["", "## 3. SECONDARY: dictionary measure (absolute)", ""] + table(R, "gt2_dict_abs_excess")
