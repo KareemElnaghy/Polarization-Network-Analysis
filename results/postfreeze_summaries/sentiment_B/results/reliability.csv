@@ -1,0 +1,7 @@
+size,score,seeds,seed_list,n_weeks,complete_51,r_mean,reliability_SB,flag,tag
+5pct,vader3,1,0,51,True,-0.07257918552036198,-0.1565183450429352,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+5pct,llm_cont,5,"0,1,2,3,4",51,True,0.04448868778280543,0.08518749566784502,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+5pct,llm_bin,5,"0,1,2,3,4",51,True,0.06718552036199095,0.1259116040839863,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,vader3,1,0,51,True,0.04986425339366515,0.09499181105077148,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,llm_cont,5,"0,1,2,3,4",51,True,0.09857013574660634,0.1794516936865691,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,llm_bin,1,0,51,True,0.05203619909502262,0.09892473118279568,UNRELIABLE,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"

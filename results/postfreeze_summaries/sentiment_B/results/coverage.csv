@@ -1,0 +1,10 @@
+size,model,weeks_in_size,suite_weeks_full,suite_weeks_partial,suite_weeks_none,suite_share_replies,weeks_100pct_after_this_job,weeks_100pct_full51,note,tag
+5pct,roberta,53,0.0,53.0,0.0,0.2997310413283093,5,4.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+5pct,toxicity,53,0.0,53.0,0.0,0.2997310413283093,0,0.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+5pct,vader,53,,,,,53,,VADER compound on every reply,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,roberta,53,0.0,53.0,0.0,0.013378467803140339,0,0.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,toxicity,53,0.0,53.0,0.0,0.013378467803140339,0,0.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+20pct,vader,53,,,,,53,,VADER compound on every reply,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+full,roberta,17,0.0,17.0,0.0,0.013215259420781438,0,0.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+full,toxicity,17,0.0,17.0,0.0,0.013215259420781438,0,0.0,,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
+full,vader,17,,,,,0,,VADER compound on every reply,"post-freeze, exploratory, not part of the frozen results; GT package sha256 e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b"
