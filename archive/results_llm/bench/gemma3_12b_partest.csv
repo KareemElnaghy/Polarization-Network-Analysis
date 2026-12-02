@@ -1,2 +1,0 @@
-model,parallel,edges,done,failed,edges_per_s,tokens_per_s,first_try_valid,valid_final,probs_present,peak_ollama_gb,wall_s,truncation,proj_hours_0.01,proj_hours_0.05,proj_hours_0.2
-gemma3:12b,8,150,150,0,2.0691639572291036,58.43319015214988,1.0,1.0,1.0,12.191363072,72.49304699897766,0.0,20.443978978395016,82.83552261721512,366.99833262084104
