@@ -1,0 +1,2 @@
+# W8 report (post-freeze, exploratory)
+Done. 2 sheets x 150 rows (30 shared), 270 unique items, 9 cells (A side x B agreement) x 30, spread across months. Model labels, subreddit, week and ids hidden; key.csv holds the labels. Cell sizes (reply edges available): see sampling_summary.json; smallest cell Rep|neutral 3,174. Definitions in INSTRUCTIONS.md are quoted from the stance (A1/A2) and Pipeline B prompts. No xlsx.
