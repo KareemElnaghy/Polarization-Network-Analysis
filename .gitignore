@@ -40,3 +40,21 @@ archive/results_ignored/
 archive/logs_llm/
 archive/runs/
 archive/exports/
+
+# Post-freeze (2026-12-02): keep bulk, private and local files out
+*.pdf
+*.sqlite
+*.sqlite-*
+*.sqlite.*
+*.bak
+*.bak_*
+logs/
+scratch_*/
+results/llm/stance_confusion/
+!results/postfreeze_summaries/
+!results/postfreeze_summaries/**
+!results/ops/
+results/ops/*
+!results/ops/RESTART_STEPS.md
+results/postfreeze_summaries/**/*.log
+results/postfreeze_summaries/**/*.parquet
