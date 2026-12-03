@@ -209,7 +209,7 @@ Simple baseline: the weekly share of negative replies is reliable (our labels 0.
 
 ## RQ III. Do better edge signs give a better network score?
 **Measure:** same graphs, only signs change (LLM vs sentiment tool, noise); paper score, ours as caveat; 5%, 20%, full weeks.
-Sign accuracy on hand labels: LLM 0.69, sentiment 0.48.
+Sign accuracy on model-drafted reference labels: LLM 0.69, sentiment 0.48.
 
 | LLM minus sentiment, vote ground truth | Paper score | Ours |
 |---|---|---|

@@ -5,12 +5,12 @@ Any chat asked about slides, results or claims: read this file, then `docs/final
 ## Must be said
 - **Pipeline B's score is not the paper's score.** Guo et al.: P_w = 1 - F_w / C_w (C_w = total weight minus maximum spanning forest). Ours: 1 - F_obs / mean F_null (shuffled signs). The paper's score is being computed; report it beside the pre-registered one, as a correction toward the paper, never as a replacement picked because it looks better.
 - **The frustration search was not converged** (found 29 Nov). All B scores so far are preliminary. The full-data density curve is not usable. The pre-registered search is 5-12% off; a hotter schedule (80k sweeps, best of 3) is within about 1% and is used for the paper-score check.
-- Other differences from Guo: general LLM (about 69-72% sign accuracy on hand labels) vs their fine-tuned model (84.5%); weekly vs monthly windows.
+- Other differences from Guo: general LLM (about 69-72% sign accuracy on model-drafted reference labels) vs their fine-tuned model (84.5%); weekly vs monthly windows.
 - B is unreliable: split-half 0.085 (5%), 0.18 (20%), bar 0.5. A is reliable (0.87).
 - Pipeline A runs in fp8 on the 4080, B in 16-bit on the 3090.
 - A's apparent advantage over B is mostly shared left/right composition and vanishes in first differences.
 - 20% results, RQ V, Pipeline C and anything run after 28 Nov are exploratory.
-- Ground truth: frozen on 29 Nov, after the first results were scored (table unchanged since 28 Nov 02:24). Not blind. Hand-label sets are small, single rater.
+- Ground truth: frozen on 29 Nov, after the first results were scored (table unchanged since 28 Nov 02:24). Not blind. model-drafted reference sets are small, single rater.
 
 - Which B score continues onto the larger runs (paper's or ours) was chosen **after seeing ground-truth results** (user decision, for time). Show both wherever both exist, say how the choice was made, and call the chosen score's ground-truth results exploratory.
 

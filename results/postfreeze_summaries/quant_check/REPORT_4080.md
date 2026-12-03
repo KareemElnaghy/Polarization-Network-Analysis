@@ -19,7 +19,7 @@ The run was driven over SSH from the main PC, with the user's approval. It used 
 
 ## Results
 
-| Field | 4080 fp8 = 16-bit | 4080 fp8 = 3090 fp8 (cross-machine) | Hand-label accuracy: 16-bit / 3090 fp8 / 4080 fp8 |
+| Field | 4080 fp8 = 16-bit | 4080 fp8 = 3090 fp8 (cross-machine) | accuracy against the model-drafted reference: 16-bit / 3090 fp8 / 4080 fp8 |
 |---|---|---|---|
 | A1 stance | 90.1% | **91.7%** | 63% / 65% / 63% |
 | A1 affect | 97.1% | 97.9% | 88.6% / 90.0% / 91.4% |
@@ -33,7 +33,7 @@ The run was driven over SSH from the main PC, with the user's approval. It used 
 No parse failures on any machine.
 
 **Verdicts:**
-- **fp8 vs 16-bit:** FAIL, as on the 3090. The labels differ from 16-bit, but accuracy on the hand labels is the same.
+- **fp8 vs 16-bit:** FAIL, as on the 3090. The labels differ from 16-bit, but accuracy on the model-drafted reference labels is the same.
 - **Cross-machine consistency (≥ 97% on every field): FAIL.** Stance agrees only 91.7% between the two fp8 machines, because the two cards run different FP8 kernels. **Do not mix 3090 and 4080 labels within one pipeline.**
 
 ## Speed (concurrency 64)
@@ -50,7 +50,7 @@ No parse failures on any machine.
 **Run all of Pipeline A on the 4080 in fp8, and all of Pipeline B on the 3090 in 16-bit.**
 - **One machine per pipeline,** so each pipeline's labels are consistent.
 - **B matches its existing 5% labels.**
-- **A is as accurate on the 4080 as in 16-bit** on the hand labels.
+- **A is as accurate on the 4080 as in 16-bit** on the model-drafted reference labels.
 - **The 4080 is the fastest option for A,** about 2–3× the 3090.
 
 Estimated 4080 time for the whole 5% year of Pipeline A:

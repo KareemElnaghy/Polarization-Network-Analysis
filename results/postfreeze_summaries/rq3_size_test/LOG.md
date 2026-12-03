@@ -26,7 +26,7 @@
 - 2026-11-29 02:11 user: cut the first batch from 20 to 10 x 5%-sized draws to move on to other RQs. FIRST_SUMMARY.md uses draws d00-d09 (+ min-max range, as 10th-90th is rough with 10); the run stops after it (STOP_SUB). 10%-sized draws and 5% d10+ deferred (resumable with run_sub2.sh).
 - 2026-11-29 03:11 supervisor request (user "go", Sun 03:05), 05:00 deadline:
   - 20% chain paused at 03:11:13 right after split reached 265/265 (scope stopped; 20/265 noise outputs kept). evaluate/report rerun after an
-    E1 fix (117 of 150 hand-labelled pairs are not in the 20% draw -> E1 skipped there). Resume: pause_resume.sh relaunches it at 05:00.
+    E1 fix (117 of 150 with a model-drafted reference label pairs are not in the 20% draw -> E1 skipped there). Resume: pause_resume.sh relaunches it at 05:00.
   - 4080 part restarted after the pause: d00-d09 only (FIRST_N 10, reverse), 12 workers, nice 19, CPU only, MemoryMax 12G. STOP_SUB on the
     4080 removed at start; Windows still stops after its 10 draws (FIRST_SUMMARY.md -> STOP_SUB here + on the 4080).
   - Guard v2 by phase (gpu_log col 9 calls/s < 4 = A2 thinking): A2 -> stop only if the 10-min svm mean < 0.88; other phases -> 95% of the

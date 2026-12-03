@@ -85,7 +85,7 @@ Recompute forecasts with `.venv/Scripts/python.exe -I scripts/labelling_v3/monit
 
 ## Quality
 Latest check, Sat about 01:45: no unparsed answers.
-| Check | Hand-label match | Match with quant-check run |
+| Check | match with the model-drafted reference | Match with quant-check run |
 |---|---|---|
 | A stance (one-shot) | 62% (n=100; earlier 64-66%) | 96.0% |
 | A affect | 94% (n=70; earlier 90%) | 98.0% |
@@ -97,7 +97,7 @@ Latest check, Sat about 01:45: no unparsed answers.
   only to within a few percent. The alert floor for A stance was lowered to 90%; the user was told.
 - **Slides:** report stance with the thinking pass only (earlier 100-item test: 63% to 74%). One-shot stance leans Democratic. Missed sides
   ("dont_know") are never rechecked. A and B agreement use different prompts and categories and must not be presented as the same measure.
-  B's hand score uses A's labels mapped across, so it is rough. Hand test sets are small.
+  B's hand score uses A's labels mapped across, so it is rough. Model-drafted reference sets are small.
 - Method note: Pipeline A = fp8 on the 4080, Pipeline B = 16-bit on the 3090.
 
 ### 5% label mix (reported to the user Friday)

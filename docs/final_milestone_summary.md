@@ -176,7 +176,7 @@ Three LLM calls per item (prompts in `results/llm/prompt_drafts/PROMPTS_IN_USE.m
 ## 6. Label quality (how good are the LLM labels?)
 
 ### 6.1 Pipeline B (agreement signs)
-- Pilot hand labels, 150 reply pairs, single rater:
+- Pilot model-drafted reference labels, 150 reply pairs, single rater:
 
   | Split | Accuracy | κ |
   |---|---|---|
@@ -200,9 +200,9 @@ Three LLM calls per item (prompts in `results/llm/prompt_drafts/PROMPTS_IN_USE.m
 - **Gold sets:**
   - a hard-case set of 150 (`stance_gold_v2.csv`, including the user's 25 blind labels; the user agreed with the draft on 18 of 25);
   - a random set of 200 with agreement and affect labelled on 140.
-- **Hand-label accuracy (latest quality check):**
+- **accuracy against the model-drafted reference (latest quality check):**
 
-  | Field | Hand-label accuracy | Agreement with the quantisation-check run |
+  | Field | accuracy against the model-drafted reference | Agreement with the quantisation-check run |
   |---|---|---|
   | Stance, one-shot | ~62–66% | 96% |
   | Affect | ~90–94% | 98% |
@@ -224,7 +224,7 @@ Three LLM calls per item (prompts in `results/llm/prompt_drafts/PROMPTS_IN_USE.m
 
 ### 6.3 Quantisation check (fp8 vs 16-bit)
 - **Verdict: FAIL on agreement** (A2 stance 83% fp8 = 16-bit vs a 92% noise floor; cross-machine fp8 stance 91.7%).
-- **Accuracy against the hand labels is unchanged or slightly better in fp8.** fp8 gives *different* labels, not *worse* ones.
+- **Accuracy against the model-drafted reference labels is unchanged or slightly better in fp8.** fp8 gives *different* labels, not *worse* ones.
 - That is why each pipeline stays on one machine, and why "A fp8 on the 4080 vs B bf16 on the 3090" is a stated caveat.
 
 ---
@@ -232,7 +232,7 @@ Three LLM calls per item (prompts in `results/llm/prompt_drafts/PROMPTS_IN_USE.m
 ## 7. Evaluation design (common to all RQs)
 
 - **Plans frozen before any GT correlation:** RQ III plan (27 Nov 03:35), RQ I/II/IV plan (27 Nov 20:32). The analyst had seen earlier exploratory results, so the analysis is **not blind**, and the report says so.
-- **Rule kept throughout:** no setting (prompt, model, threshold) was ever chosen by correlation with a ground truth. Only pilot and hand-label agreement were used.
+- **Rule kept throughout:** no setting (prompt, model, threshold) was ever chosen by correlation with a ground truth. Only pilot and model-drafted reference agreement were used.
 - **Unit:** 51 full weeks. Spearman correlations on weekly levels are primary; first differences are the robustness check.
 - **Inference for autocorrelated series:**
   - **circular-shift p-value:** shift the GT against both series; 51 shifts, so the minimum p is about 0.02;
@@ -311,7 +311,7 @@ Three LLM calls per item (prompts in `results/llm/prompt_drafts/PROMPTS_IN_USE.m
 | Others (12 series) | | | −0.22 to +0.10 | all CIs include 0 | all ≥ 0.24 | | |
 
 **Supporting results:**
-- **E1, sign quality:** LLM signs are clearly better than VADER on the hand labels (held-out accuracy 0.69 vs 0.48; κ 0.41 vs 0.11). The accuracy gap is real; the measurement gain is not.
+- **E1, sign quality:** LLM signs are clearly better than VADER on the model-drafted reference labels (held-out accuracy 0.69 vs 0.48; κ 0.41 vs 0.11). The accuracy gap is real; the measurement gain is not.
 - **E4, noise dose-response:** adding flips makes the P_B series diverge from the clean one (ρ with clean 0.63 at 5% flips, 0.44 at 10%), so the signs *do* shape the score. But ρ with the GT stays near 0 at every noise level (−0.08 to +0.10 on the primary GT). Sign errors move P_B, yet P_B was not tracking the GT to begin with.
 - **E5, camp recovery:** partitions recover posting-based sides only barely above chance. Balanced accuracy is 0.517–0.525 against a null of ~0.510 for every arm; the unsigned arm is as good as the signed ones.
 - **E6:** VADER and LLM signs barely agree (κ 0.105).
@@ -462,7 +462,7 @@ Calendar-month averages of the weekly scores (not a monthly network score), 12 m
   - one SQLite writer thread with batched commits;
   - cache keys by model and quantisation;
   - run manifests with weight hashes;
-  - hourly quality checks against hand labels ("canaries").
+  - hourly quality checks against model-drafted reference labels ("canaries").
 - **Incidents handled:**
   - Two GPU crashes on the 4080 (Xid 79, card fell off the PCIe bus). Fixed with a 250 W power cap, locked clocks and persistence mode; no errors since.
   - A >4096-token "zalgo" comment crashed A three times; such items are now recorded as `too_long`.
@@ -478,7 +478,7 @@ Calendar-month averages of the weekly scores (not a monthly network score), 12 m
 ### 10.3 Still open
 - A 20% labelling; full-data B labelling of 3 weeks (density check). Daily RQ IV is not done.
 - The unexplained negative of label-free modularity M1 vs P_A after controls.
-- Small, single-rater hand-label sets (150 B pairs; 100 to 200 A comments).
+- Small, single-rater model-drafted reference sets (150 B pairs; 100 to 200 A comments).
 - Nothing since commit `0f1bdb1` is committed.
 
 ---
@@ -487,14 +487,14 @@ Calendar-month averages of the weekly scores (not a monthly network score), 12 m
 
 00. **Pipeline B's score differs from the cited paper (found 29 Nov, late morning).** Guo et al. normalise frustration by cycle capacity (P_w = 1 - F_w / C_w; C_w = total weight minus the maximum spanning forest). This project uses 1 - F_obs / mean F_null (sign-shuffled copies). The paper's score has been computed as a correction toward the paper (section 9.7), reported beside the pre-registered one. Other differences: general LLM (not fine-tuned), weekly (not monthly) windows.
 0. **Frustration solver not converged (found 29 Nov, about 06:00; affects every Pipeline B score).** Longer searches find about 5% less frustration on 5% graphs (still falling at 80k sweeps). On 6 test weeks P_B at 5% moved little (mean +0.009, max 0.02; weekly sd 0.031) because observed and null fall together; whether the 51-week ranking changes is **unclear**. 20% graphs are more exposed but untested; on the full-data election week the effect was large (P_B +0.012 to about +0.09), so the full-data density curve is not usable. No score has been replaced. Treat B results as preliminary. Details: `D:/analysis_v3/rq124_5pct/results/solvercheck/` and `jumpcheck/`.
-1. **Different hardware and precision:** Pipeline A ran in fp8 on the 4080 and Pipeline B in bf16 on the 3090. The fp8 vs 16-bit agreement check failed, although accuracy on the hand labels was unchanged.
+1. **Different hardware and precision:** Pipeline A ran in fp8 on the 4080 and Pipeline B in bf16 on the 3090. The fp8 vs 16-bit agreement check failed, although accuracy on the model-drafted reference labels was unchanged.
 2. **A's stance is weak:** about 75% of comments get no side, and stance agrees with user sides no better than the majority baseline. Only about 14% of edges are scored.
 3. **Shared construct:** A's stance and the ground truths both relate to user sides. A correlation is partly composition, not independent validation.
 4. **n = 51 autocorrelated weeks:** the minimum circular-shift p is about 0.02. Block-bootstrap CIs can look tighter than the circular-shift test when both series trend.
 5. **P_B is unreliable at 5%** (split-half ≈ 0.1). A near-zero correlation for B is bounded by noise, so it is not evidence that structure is irrelevant at higher density.
 6. **The GT was frozen on 29 Nov, after the first results were scored** (the package itself is unchanged since 28 Nov 02:24). The vote GT may partly reflect audience and attention: call it *cross-side reception*, not hostility.
 7. **Not blind:** earlier exploratory results had been seen before the plans were frozen.
-8. **Single-rater hand labels**, small sets; the B held-out set has only 4 neutral items.
+8. **Single-rater model-drafted reference labels**, small sets; the B held-out set has only 4 neutral items.
 9. **Window GT for 2- and 4-week windows** is an approximation (reply-weighted mean of weekly GT).
 10. **Earlier-phase numbers** (midway, density ladder, encoder, Pipeline C, alignment) used Ollama q4 labels and older GTs. Label them as such.
 

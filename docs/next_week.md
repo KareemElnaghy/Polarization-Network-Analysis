@@ -7,7 +7,7 @@
 - Choose the headline score before looking at ground-truth results.
 - Pipeline B reliability stays below 0.5 at every size tried.
 - RQ III 20% positive: re-test on a reliable score.
-- Hand-label sets: larger, more than one rater.
+- model-drafted reference sets: larger, more than one rater.
 - Left/right composition: design ground truths that do not share side labels with the scores.
 - Daily RQ IV (needs a daily vote ground truth).
 - Commit the work (nothing since 0f1bdb1).

@@ -43,13 +43,13 @@ Not implemented anywhere: empirical-Bayes shrinkage of low-activity users, confi
 
 | A one-shot (A1) vs thinking (A2), stance | value |
 |---|---|
-| hand-label accuracy, 100 items | one-shot 63%, thinking 74% (quality check: 62% one-shot) |
+| accuracy against the model-drafted reference, 100 items | one-shot 63%, thinking 74% (quality check: 62% one-shot) |
 | A2 changed the side on | 29.7% of the sided items it re-checked |
 | on items A2 flipped, correct | A1 53.7%, A2 46.3% |
 | label mix, one-shot (Dem / Rep / no side) | 25.1% / 3.3% / 71.6% |
 | label mix, final (A2 where present) | 15.2% / 9.4% / 75.4% |
-| other hand-label accuracy | A affect 94%, A agreement 70%, B agreement 59% (rough) |
-| fp8 vs 16-bit | labels differ (check failed), accuracy on hand labels the same; cross-machine fp8 stance agreement 91.7% |
+| other accuracy against the model-drafted reference | A affect 94%, A agreement 70%, B agreement 59% (rough) |
+| fp8 vs 16-bit | labels differ (check failed), accuracy on model-drafted reference labels the same; cross-machine fp8 stance agreement 91.7% |
 
 ### A3 vs B agreement, same 617,567 reply pairs (5% edge set; rows A3, columns B; mapping yes = agree, no = disagree, dont_know = neutral)
 
