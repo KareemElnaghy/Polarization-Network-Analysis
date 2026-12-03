@@ -8,3 +8,29 @@
 - Detoxify comes from a copy of its package folder (`D:\SNA_final\gpu_test\pylib`), added through PYTHONPATH; nothing is installed into the environments.
 - GPU-hours anywhere in this plan are ESTIMATES unless measured and labelled "measured".
 - No quantization. Hard stop for new GPU analysis Sat 18:00.
+
+---
+# PLAN (Thu 3 Dec, written 14:50; due 20:00). All hours are ESTIMATES until measured; the first 10 minutes of Fri 05:00 measure them (see "Measurements first").
+
+## What can use the GPU
+- **GCN v2 20% and completed full weeks:** the GCN code and its venv are CPU-only (torch 2.15 +cpu in `~/sna_final/venv`; the vllm-env has CUDA torch but no installs are allowed, and the GCN stack was not tested there). Plan: run it on the freed 4080-machine CPU from Fri 05:00, not the GPU. 5% took 14,952 s (4.2 h, measured). 20% with the config FIXED from 5% is about 4x the edges: estimated 17 h on the same CPU; re-grid at 20% is about 5x that and does not fit. **Decision needed from you: fixed config at 20% (my recommendation) or re-grid.** Full weeks: after 20%, in the order of completed weeks, as time allows.
+- **RoBERTa soft and toxicity inference** (`GPU_FRI/infer_gpu.py` + `gpu_runner.py`): the CPU chain's work, on GPU (fp32, no quantization). Replies: 20% edge set 2,736,711 (RoBERTa and toxicity), full weeks about 277k per week median (about 14.1 M for 51 weeks).
+- **LLM self-consistency (kappa):** needs the model servers. About 2,000 stratified pairs, new seed and paraphrased prompt, A on the 4080 (fp8) and B on the 3090 (bf16); estimated 5-10 min of server start plus about 3 min of calls each.
+- Nothing else is planned; synthetic check and perturbation stage 2 are CPU.
+
+## Order and GPU assignment (starts automatically only after the cutoff task has written completed_at_cutoff.csv and the 04:57 stop has cleared the GPUs)
+| step | machine / GPU | what | estimated hours | note |
+|---|---|---|---|---|
+| 0 | both | Measurements first: 2 min each of RoBERTa and toxicity on 5,000 replies on each GPU, record replies/s and memory | 0.2 | replaces every estimate below with a measured number in this file |
+| 1 | 4080 PC CPU | GCN v2 20% (fixed config), then full weeks | 17 (estimate) | starts 05:00; runs in parallel to the GPU work |
+| 2 | 3090 (WSL) | self-consistency B (about 2,000 pairs) | 0.3 | server start first |
+| 2 | 4080 | self-consistency A | 0.3 | after the A servers stop |
+| 3 | 3090 | RoBERTa soft, 20% edge set, all 51 weeks (weeks in the chain's order) | 1.5-4 (est. 300-800 replies/s) | `gpu_runner.py roberta 20pct 0 1` |
+| 4 | 4080 | toxicity, 20% edge set | 1.5-4 (est.) | `gpu_runner.py toxicity 20pct 0 1` |
+| 5 | both | RoBERTa then toxicity on full weeks, weeks split between the GPUs (part 0/1 of 2) | 6-16 per model, halved by two GPUs (est.) | whatever is unfinished at Sat 18:00 is reported as "not run", in week order |
+| - | - | hard stop 18:00 Sat; freeze about 20:00 | | `STOP_GPU` file stops cleanly |
+
+Dependencies and risks: (1) the chain's CPU-side text preparation for the 20% and full-week chunks must keep running after 05:00 (light CPU; it writes the chunk files the GPU consumes). Please confirm that the "no CPU work after 05:00" rule excludes this preparation. (2) 20% toxicity currently runs on CPU at about 20 replies/s (week 6 of 51 at 14:20); it will be handed to the GPU at 05:00 and the outputs are interchangeable. (3) The GPU runner and infer_gpu.py are tested for CPU equivalence only; the first GPU run is the real test, hence step 0. (4) Sat 18:00 may not fit the full-week RoBERTa and toxicity; the plan lists them last on purpose.
+
+## Launch scripts (ready, not yet run)
+`results/postfreeze_summaries/GPU_FRI/infer_gpu.py` (tested on CPU), `gpu_runner.py` (this plan; uses infer_gpu.py on chunk files; resumable). The GCN launch is `W3b_gcn_c_v2/code/chain.sh` with `configs/gcn_v2_20pct.yaml` (fixed config) once you decide.
