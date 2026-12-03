@@ -14,7 +14,7 @@ _R = {}
 def replies(size):
     if size not in _R:
         r = pd.read_parquet(REP[size]); r["week"] = r.week.astype(str)
-        a = pd.read_csv(W / "a3_probs.csv.gz").drop_duplicates("h")
+        a = pd.read_csv(W / ("a3_probs_v2.csv.gz" if size == "20" else "a3_probs.csv.gz")).drop_duplicates("h")
         n0 = len(r); r = r.merge(a, on="h", how="left")
         r["has_a3"] = r.a3.notna()
         _R[size] = r
