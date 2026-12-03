@@ -51,7 +51,15 @@ Not implemented anywhere: empirical-Bayes shrinkage of low-activity users, confi
 | other hand-label accuracy | A affect 94%, A agreement 70%, B agreement 59% (rough) |
 | fp8 vs 16-bit | labels differ (check failed), accuracy on hand labels the same; cross-machine fp8 stance agreement 91.7% |
 
-No computed agreement or kappa between A3 and B exists yet. Self-consistency (re-label with a new seed and a paraphrased prompt) is planned for the Friday GPU slot.
+### A3 vs B agreement, same 617,567 reply pairs (5% edge set; rows A3, columns B; mapping yes = agree, no = disagree, dont_know = neutral)
+
+| A3 \ B | agree | disagree | neutral | total |
+|---|---|---|---|---|
+| yes | 82,713 | 43,253 | 5,292 | 131,258 |
+| no | 112,544 | 293,369 | 57,406 | 463,319 |
+| dont_know | 6,310 | 1,893 | 14,787 | 22,990 |
+
+Agreement rate 0.633 (390,869 of 617,567); Cohen's kappa 0.287; decisive pairs only (yes/no vs agree/disagree): agreement 0.707, kappa 0.319. Caveats: different prompts and categories, fp8 (4080) vs 16-bit (3090) models, B labels are the 16-bit replies store. Self-consistency (re-label with a new seed and a paraphrased prompt) is planned for the Friday GPU slot.
 
 ## 3. Timescale (W6): Spearman with the vote ground truth, block-bootstrap 95% CI, split-half reliability
 
@@ -63,15 +71,15 @@ No computed agreement or kappa between A3 and B exists yet. Self-consistency (re
 | biweekly | A 5% | 25 | +0.54 [+0.10, +0.74] | 0.93 |
 | biweekly | B 5%, B 20% | 25 | not computed (time limit) | not measured |
 | monthly | A 5% | 12 | +0.73 [-0.08, +0.94] | 0.95 |
-| monthly | B 5% | 12 | +0.29 [-0.47, +0.75] | not measured |
-| monthly | B 20% | 12 | +0.67 [+0.00, +0.88] | not measured |
+| monthly | B 5% | 12 | +0.29 [-0.47, +0.75] | -0.43 (3 seeds; per seed -0.64, +0.29, -0.18) |
+| monthly | B 20% | 12 | +0.67 [+0.00, +0.88] | 0.74 (2 seeds; split-half r +0.61, +0.56) |
 
 | persistence comparison (MAE ratio, above 1 = worse than persistence) | origins | A | A + B |
 |---|---|---|---|
 | biweekly | 16 | 1.05 | not computed |
 | monthly | 5 | 1.09 | 1.30 |
 
-Month-over-month changes against the change in the vote ground truth (n = 11): A 5% +0.15 (p 0.67), B 5% -0.10 (p 0.77), B 20% +0.23 (p 0.50). Rule fixed in advance: **no clear improvement shown**; A rises too, so the gain is not specific to B. Window P_B used 3 sign shuffles instead of 20.
+Month-over-month changes against the change in the vote ground truth (n = 11): A 5% +0.15 (p 0.67), B 5% -0.10 (p 0.77), B 20% +0.23 (p 0.50). Rule fixed in advance: **no clear improvement shown**; A rises too, so the gain is not specific to B. Window P_B used 3 sign shuffles instead of 20. Monthly reliability: thread split-half as for weekly, but 5 sign shuffles, 10 restarts, 3 seeds at 5% and 2 at 20% (fewer than weekly), n = 12 months, so noisy; at 5% the halves do not agree (negative), at 20% they do (0.74), the first B variant above 0.5 on any window. Biweekly B not computed.
 
 ## 4. Structure descriptors as moderators (W4 layer 1): error of each score against the vote ground truth, by descriptor
 
