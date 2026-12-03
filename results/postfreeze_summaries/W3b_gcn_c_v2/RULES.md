@@ -125,3 +125,15 @@ Every other GCN series (S1b, S2, S3, mlp/no-graph, unsigned, shuffled, leaky, si
 - Sensitivity row: the fixed 5%-chosen config scored on 20% (hidden 16, 2 layers, dropout 0.3, soft weights, label trick on), reported next to the 20%-chosen config.
 - Completed full-size weeks: use the 20%-chosen config. No separate grid.
 - Runs on GPU after the cutoff if the CUDA torch stack in the existing environments can run the code without any install; otherwise on CPU (decided by a 10-minute import and timing test after 05:00, logged in GPU_PLAN_FRI.md).
+
+## 20% selection by successive halving (Yasmina, 4 Dec ~00:25; written 00:40, before any 20% model is trained and before any ground-truth file is opened)
+Selection is ONLY by user-level held-out AUC (side prediction), never by ground truth. The AUC is the 5% definition: the AUC of the mean out-of-fold probability among a week's labelled users, averaged over the weeks weighted by labelled users. Grid weeks = the 20% weeks with A 20% complete (all 53 minus the partial edge weeks, as at 5%).
+- **Round 1:** every one of the 48 C_signed cells (hidden {16,32,64} x layers {1,2} x dropout {0.3,0.5} x weights {soft,hard} x label trick {off,on}); 3 folds x 1 seed (seed 0). C_mlp: its 24 no-graph cells in the same round (3 folds x 1 seed), only to report its own best.
+- **Round 2:** the top 25% of the 48 C_signed cells by round-1 AUC (12 cells; ties: smaller hidden, fewer layers, then lower dropout); 5 folds x 2 seeds (seeds 0 and 1).
+- **Pick:** the cell with the highest round-2 AUC (same tie rule). **Chosen run:** that config with 5 folds x 5 seeds (seeds 0-4), all weeks. Then C_unsigned, C_shuffled, C_leaky and C_silver at the chosen config (5 folds x 5 seeds), C_mlp at the chosen config and at its round-1 best (labelled "round-1 best"; it is not refit with more seeds).
+- **Sensitivity row:** the fixed 5%-chosen config (hidden 16, 2 layers, dropout 0.3, soft, label trick on), 5 folds x 5 seeds on 20%, reported next to the chosen config.
+- **Recorded:** per round the full AUC table (csv) and the survivors; after the pick, `RULES_final_20pct.md` is written (automatically by code/gcn_select.py, before any GT file is opened).
+- Folds: fold = hash(user, seed) mod number of folds, so a user is in the same fold in every cell of a round; rounds use different fold counts by design (3, 5, 5).
+- Work is split across the two GPUs by cell (cells numbered in grid order; machine A takes odd cells, machine B even cells); both machines write to their own output folder, merged by copying the per-week npz files before selection. The training settings id differs per round, so outputs never mix.
+- Weekly reliability at 20% is computed for the chosen config with the side map REFIT on each half (at 5% the number stays and is labelled "overstated: side map not refit per half").
+- Dropped (Yasmina, 4 Dec): GCN on full-size weeks using A full (only 2 weeks completed). New exploratory items (monthly 20% GCN; "B full + A 20%") have their own rule sections, written before they run.
