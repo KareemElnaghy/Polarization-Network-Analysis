@@ -119,3 +119,9 @@ C_silver is reported against the primary (vote) GT only, never GT1. Note: the vo
 ## Event-check family (Yasmina, 2 Dec ~23:15, written before the GCN ground-truth scoring finished)
 Main event BH family: the original 12 scores + C2 signed S1 5% (13) + the A3-signed B primary (B A3 signs 5%) once it exists (14).
 Every other GCN series (S1b, S2, S3, mlp/no-graph, unsigned, shuffled, leaky, silver, predicted-side variants, the GCN A3-signs arm) forms a separate EXPLORATORY family with its own BH, labelled so in every table.
+
+## GCN 20% and full weeks: re-grid rule (Yasmina, 4 Dec ~00:10, written before any 20% model is trained or any ground truth is touched)
+- 20%: re-grid with the SAME grid as 5% (hidden, layers, dropout, soft/hard weights, label trick). Selection ONLY by user-level held-out AUC (the selection rule of RULES_final.md at 5%). The chosen config is written to `RULES_final_20pct.md` BEFORE any ground-truth correlation is computed on 20%.
+- Sensitivity row: the fixed 5%-chosen config scored on 20% (hidden 16, 2 layers, dropout 0.3, soft weights, label trick on), reported next to the 20%-chosen config.
+- Completed full-size weeks: use the 20%-chosen config. No separate grid.
+- Runs on GPU after the cutoff if the CUDA torch stack in the existing environments can run the code without any install; otherwise on CPU (decided by a 10-minute import and timing test after 05:00, logged in GPU_PLAN_FRI.md).

@@ -44,7 +44,7 @@ The shrinkage constant k = 2 and the 1% trimming level are fixed now; no other v
 - B score: the pre-registered P_B (1 - F_obs / mean F_null), solver and settings as in the sentiment-B runs. **Sign shuffles (added 2 Dec 22:00 on Yasmina's instruction, before any specification was scored):
   the baseline B specification keeps R = 20 shuffles (and its p-value, if one is reported); every other B specification uses R = 5 shuffles and 3 restarts and is reported with effect sizes only, no p-values
   (5 shuffles cannot reach p below about 0.17 and would bias the curve against B).** The baseline is also run once with R = 5, so the R effect on the score itself is visible. One null seed. B 20%: specifications run in the order
-  F2 soft before hard, then F3, F4, F5, F1 (lexicographic), cut at Fri 04:50; the rest are listed as not run.
+  F2 soft before hard, then F3, F4, F5, F1 (lexicographic), cut at the Sat 18:00 hard stop (the earlier Fri 04:50 cut was lifted by Yasmina on 4 Dec, before any specification was scored); the rest are listed as not run.
 - C score: S1 (frustration of the completed side map) from the stored side maps of the chosen config; side maps are NOT refit under the specifications.
 - A score: P_A with Table 1 as in `chowdhury.py`, A2 else A1 side.
 - Spearman on levels with moving-block bootstrap 95% CI (block 4, 5,000 draws), as elsewhere.
@@ -57,3 +57,5 @@ Separate numbers for the four targets. No headline is taken from the best specif
 ## Order of work
 1. Target construction (T2, T3) and the check against the package. 2. A (cheap, formula only). 3. C (cheap). 4. B 5% (about 20 CPU-hours at R = 5). 5. B 20% as time allows.
 CPU only before Fri 05:00; machine load rules apply (the B labelling guard: pause if B calls/s falls under 14.2).
+
+**Amendment 4 Dec ~00:15 (before any specification was scored, by Yasmina):** after the Fri 04:57 cutoff the CPU limits that protected labelling no longer apply; health limits stay (load <= 75%, RAM >= 20% free, temperatures, disk). CPU work continues to Sat 18:00 on both machines. The fixed run order is unchanged.

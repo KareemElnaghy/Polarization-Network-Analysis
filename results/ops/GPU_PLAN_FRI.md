@@ -34,3 +34,27 @@ Dependencies and risks: (1) the chain's CPU-side text preparation for the 20% an
 
 ## Launch scripts (ready, not yet run)
 `results/postfreeze_summaries/GPU_FRI/infer_gpu.py` (tested on CPU), `gpu_runner.py` (this plan; uses infer_gpu.py on chunk files; resumable). The GCN launch is `W3b_gcn_c_v2/code/chain.sh` with `configs/gcn_v2_20pct.yaml` (fixed config) once you decide.
+
+---
+# REVISED PLAN (Fri 4 Dec 00:20, after Yasmina's decisions). Supersedes the order above. Hours are ESTIMATES until step 0 measures them.
+Decisions: (1) GCN 20% = full re-grid on the same grid as 5%, selection by user-level held-out AUC only, chosen config in RULES_final_20pct.md before any GT correlation; the fixed 5% config on 20% as a sensitivity row; full weeks use the 20%-chosen config. (2) The sentiment chain keeps preparing text on CPU after 05:00. (3) After the 04:57 cutoff the labelling-protection CPU limits are lifted; health limits stay (load <= 75%, RAM >= 20% free, temperatures, disk); CPU work to Sat 18:00 (spec-curve B 20% cut at 04:50 is lifted). (4) Verify the cutoff first.
+
+## Step 0, 05:00 to about 05:30: verify, then measure
+1. `completed_at_cutoff.csv` exists and lists completed weeks per tier; B and A full labelling stopped cleanly (no run_a_full/run_b, no STOP flags left half-way, store_check ok on both stores); vLLM down on both machines; both GPUs idle (memory under 1 GB; the 4080 desktop apps may hold about 1 GB). Only then launch GPU jobs.
+2. 10-minute test in the existing vLLM environments (no installs): imports of the GCN code (torch CUDA, sklearn, pandas, scipy) and one grid cell timed on one 20% week, CPU vs GPU; 5,000 replies of RoBERTa and of toxicity timed on each GPU. Results written here as "measured".
+3. If the GCN code cannot import in the vLLM environment, GCN runs on CPU on the 4080 PC with the full core count (no GPU speed-up assumed).
+
+## Order after the cutoff
+| lane | step | what | estimated hours |
+|---|---|---|---|
+| GPU 4080 | 1 | GCN 20% grid (same grid as 5%) | 8-20 (est.; set by step-0 timing) |
+| GPU 4080 | 2 | GCN 20% chosen + 5%-config sensitivity, then completed full weeks with the chosen config | 3-8 (est.) |
+| GPU 3090 | 3 | RoBERTa soft, 20% edge set, 51 weeks | 1.5-4 (est.) |
+| GPU 3090 | 4 | stage-2 perturbations for C (frozen chosen GCN config, inference only) after step 2 produces the 20% config | 2-5 (est.) |
+| GPU 3090/4080 | 5 | toxicity 20%: GPU if faster than the CPU run (CPU run is at week 12 of 51 and resumes at C: > 25 GB) | 1.5-4 (est.) |
+| GPU both | 6 | LLM self-consistency (about 2,000 pairs each, needs the model servers; the servers need the whole card, so it runs between GPU jobs) | 1 (est.) |
+| CPU PC 3090 host + 4080 host | a | A3-signed B 20% reliability + summary (point scores finished) | 1.5 (est.) |
+| CPU | b | spec curve: A, then C, then B 5%, then B 20% (no 04:50 cut; to Sat 18:00) | 10-20 (est.) |
+| CPU | c | stage-2 perturbations B 20% | 8-12 (est.) |
+| CPU | d | GCN A3-signs arm, then synthetic signed-SBM check | 3-6 (est.) |
+Hard stop Sat 18:00; final freeze about 20:00. If a lane will not finish, its tail is listed as "not run", cut in the order agreed (repeats first, then the 30% and 70% dropout levels, never whole families).
