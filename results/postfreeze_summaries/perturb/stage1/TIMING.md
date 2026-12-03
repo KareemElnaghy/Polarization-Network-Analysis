@@ -1,0 +1,3 @@
+# Perturbation stage 1 timing (Thu 3 Dec ~03:45), one week (2016-03-14), 5% B, R=5, 3 restarts, machine at ~60% CPU load
+Seconds per setting: none 15.8; dropout 10/30/50/70/90: 15.2/13.5/8.3/4.7/0.5; rewire 16.8; cluster -50/+50: 15.6/16.1; sign shuffle 15.4; flip within-side 16.7; top hubs 14.7; top threads 9.1; window 2 weeks 20.3 (per block); window 4 weeks 34.1 (per block).
+One week, all 14 settings: 217 s. Extrapolation: about 13.8 CPU-h for 5 repeats over 51 weeks (windows: 25 and 12 blocks), about 4.6 h with 3 workers. Run in rep-major order, so any cut removes whole repeats first (rule), logged here.
