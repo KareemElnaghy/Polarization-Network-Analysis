@@ -6,3 +6,8 @@ Sample: the same reply sets as B 5% (now) and B 20% (when A 20% has finished; on
 Outputs: weekly P_B(A3), split-half reliability (same method as weekly B), Spearman with primary vote GT, its residual (left share + log volume), fixed-panel and post-stratified versions
 (per speccurve/RULES.md T2/T3), the event check (same BH family as the layout), placed next to B-LLM, B-VADER, B-RoBERTa in the RQ III table. GCN v2 arm "C A3 signs": same chosen config (hidden 16, 2 layers, dropout 0.3, soft, label trick), signs from A3, same eval.
 No tuning, no alternative arms. Caveat to print: A3 and A1/A2 come from the same model, so A3-signed B shares model error with A; it is not independent of A.
+
+## Addendum (3 Dec ~04:00, before scoring): soft probabilities from the stored A3 logprobs
+A3 rows store the top-10 first-token logprobs. Per reply pair: p_agree = exp(lp "=yes") + exp(lp "=y"); p_disagree = exp(lp "=no") + exp(lp "=n"); p_neutral = exp(lp "=d");
+the three are renormalised to sum to 1 (the bare "=" token and others are dropped); a missing token counts as 0. Weight = (p_agree - p_disagree)(1 - p_neutral). Join to the B reply sets by the stored hash `h`. Replies with no A3 row are dropped from the arm.
+Hard arm (yes/no/dont_know -> +1/-1/0) also reported as a sensitivity. Arm name in tables: "B A3 signs 5%" (soft, primary) and "B A3 signs hard 5%".
