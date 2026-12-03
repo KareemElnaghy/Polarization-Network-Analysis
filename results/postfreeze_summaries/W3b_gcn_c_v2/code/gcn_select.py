@@ -9,12 +9,15 @@ import gcn_train as T
 
 ROOT = T.ROOT
 size, mode = sys.argv[1], sys.argv[2]
-cfg = T.config(size); tid = T.train_id(cfg["train"]); OUT = ROOT / f"out/{size}"
+cfg = T.config(size); OUT = ROOT / f"out/{size}"
+HALVING = "train_r1" in cfg
+tid = T.train_id(cfg["train"]); tid1 = T.train_id(cfg["train_r1"]) if HALVING else tid; tid2 = T.train_id(cfg["train_r2"]) if HALVING else tid
+RULES = ROOT / ("RULES_final_20pct.md" if HALVING else "RULES_final.md")
 weeks = sorted(p.stem for p in (ROOT / f"cache/{size}").glob("*.done"))
 
 
-def load(cell):
-    d = OUT / tid / T.cell_name(*cell)
+def load(cell, t=None):
+    d = OUT / (t or tid) / T.cell_name(*cell)
     r = [json.loads(str(np.load(d / f"{w}.npz")["info"])) for w in weeks if (d / f"{w}.npz").exists()]
     return pd.DataFrame(r).set_index("week") if r else None
 
@@ -32,18 +35,34 @@ def boot(a, n, b=None, B=5000, L=4):
     return np.percentile(out, [2.5, 97.5])
 
 
-def auc_of(cell):
-    d = load(cell)
+def auc_of(cell, t=None):
+    d = load(cell, t)
     if d is None or len(d) < len(weeks):
         return None, d
     return wmean(d.auc.to_numpy(), d.n_labelled.to_numpy()), d
 
 
-if mode == "choose" and (OUT / "chosen.json").exists():
-    print("already chosen, not overwritten"); sys.exit(0)
+if mode in ("choose", "round2") and (OUT / ("chosen.json" if mode == "choose" else "round2_cells.json")).exists():
+    print("already written, not overwritten"); sys.exit(0)
+if HALVING and mode == "round2":
+    R1 = []
+    for c in T.grid_cells(cfg):
+        a, d = auc_of(c, tid1); assert a is not None, f"round-1 cell incomplete: {c}"
+        R1.append((c, a))
+    R1df = pd.DataFrame([dict(variant=c[0], hidden=c[1], layers=c[2], dropout=c[3], weight=c[4], label_trick=c[5], auc=a) for c, a in R1])
+    R1df.sort_values(["variant", "auc"], ascending=[True, False]).to_csv(OUT / "auc_round1.csv", index=False)
+    sg = R1df[R1df.variant == "C_signed"].sort_values(["auc", "hidden", "layers", "dropout"], ascending=[False, True, True, True]).head(max(1, round(0.25 * (R1df.variant == "C_signed").sum())))
+    cells = [("C_signed", int(r.hidden), int(r.layers), float(r.dropout), str(r.weight), str(r.label_trick)) for r in sg.itertuples()]
+    (OUT / "round2_cells.json").write_text(json.dumps({"cells": cells, "r1_train_id": tid1, "at": time.strftime("%F %T")}, indent=1))
+    with open(RULES, "a") as fh:
+        fh.write(f"\n## 20pct round 1 done {time.strftime('%F %T')} (3 folds x 1 seed, {len(weeks)} weeks, held-out AUC only, no GT read)\n"
+                 f"Round 2 cells (top 25% of {int((R1df.variant == 'C_signed').sum())} C_signed cells, AUC in round 1): "
+                 + "; ".join(f"h{r.hidden} l{r.layers} d{r.dropout} {r.weight} lt={r.label_trick} ({r.auc:.4f})" for r in sg.itertuples()) + "\n")
+    print(sg.to_string()); sys.exit(0)
 grid = []
-for c in T.grid_cells(cfg):
-    a, d = auc_of(c)
+cellsrc = T.round2_cells(size) if (HALVING and mode == "choose") else T.grid_cells(cfg)
+for c in cellsrc:
+    a, d = auc_of(c, tid2 if (HALVING and mode == "choose") else tid)
     if mode == "choose":
         assert a is not None, f"grid cell incomplete: {c}"
     if a is not None:
@@ -53,13 +72,18 @@ G = pd.DataFrame(grid)
 if mode == "choose":
     G.sort_values(["variant", "auc"], ascending=[True, False]).to_csv(OUT / "auc_grid.csv", index=False)
     pick = lambda v: G[G.variant == v].sort_values(["auc", "hidden", "layers"], ascending=[False, True, True]).iloc[0]
-    s, m = pick("C_signed"), pick("C_mlp")
+    if HALVING:  # C_mlp is not in round 2: its own best is the round-1 best (3 folds x 1 seed), labelled as such
+        R1m = pd.read_csv(OUT / "auc_round1.csv"); R1m = R1m[R1m.variant == "C_mlp"].sort_values(["auc", "hidden", "layers"], ascending=[False, True, True]).iloc[0]
+        m = R1m
+    s = pick("C_signed")
+    if not HALVING:
+        m = pick("C_mlp")
     f = lambda r: {"hidden": int(r.hidden), "layers": int(r.layers), "dropout": float(r.dropout), "weight": str(r.weight), "label_trick": str(r.label_trick), "auc": float(r.auc)}
-    ch = {"config": f(s), "mlp_best": f(m), "weeks": weeks, "train_id": tid, "chosen_at": time.strftime("%F %T")}
+    ch = {"config": f(s), "mlp_best": f(m), "weeks": weeks, "train_id": tid2, "round2_train_id": tid2, "chosen_at": time.strftime("%F %T")}
     (OUT / "chosen.json").write_text(json.dumps(ch, indent=1))
     with open(ROOT / "RULES_final.md", "a") as fh:
         fh.write(f"\n## {size}: chosen {ch['chosen_at']} (before any ground-truth correlation for {size} v2)\n"
-                 f"Rule: highest C_signed held-out AUC over the {int((G.variant == 'C_signed').sum())}-cell grid, {len(weeks)} weeks. No GT file was read.\n"
+                 f"Rule: highest C_signed held-out AUC in round 2 (successive halving: {int((G.variant == 'C_signed').sum())} cells, 5 folds x 2 seeds), {len(weeks)} weeks. No GT file was read.\n"
                  f"- C_signed (primary): hidden {s.hidden}, layers {s.layers}, dropout {s.dropout}, {s.weight} weights, label trick {s.label_trick}; AUC {s.auc:.4f}\n"
                  f"- C_mlp own best: hidden {m.hidden}, layers {m.layers}, dropout {m.dropout}; AUC {m.auc:.4f}\n"
                  f"- C_signed range over the grid: {G[G.variant == 'C_signed'].auc.min():.4f} to {G[G.variant == 'C_signed'].auc.max():.4f}\n"

@@ -1,4 +1,4 @@
-"""Pipeline C v2 stage 2 (~/sna_final/venv, torch CPU). POST-FREEZE, EXPLORATORY. usage: gcn_train.py 5pct|20pct grid|chosen
+"""Pipeline C v2 stage 2 (~/sna_final/venv, torch CPU). POST-FREEZE, EXPLORATORY. usage: gcn_train.py 5pct|20pct grid|r1|r2|chosen (20pct: successive halving, r1 -> gcn_select round2 -> r2 -> gcn_select choose -> chosen)
 One output file per config x variant x week; finished files are skipped. Reads no ground truth."""
 import hashlib, itertools, json, os, subprocess, sys, time
 os.environ["OMP_NUM_THREADS"] = os.environ["MKL_NUM_THREADS"] = os.environ["OPENBLAS_NUM_THREADS"] = "1"
@@ -52,6 +52,15 @@ def chosen_cells(cfg, size):
     cells.append(("C_mlp", m["hidden"], m["layers"], m["dropout"], "na", "na"))
     cells += [(v, *base, c["weight"], c["label_trick"]) for v in cfg["at_chosen_variants"]]
     return list(dict.fromkeys(cells))
+
+
+def round_train(cfg, mode):
+    """successive halving (RULES.md): r1 = 3 folds x 1 seed, r2 = 5 folds x 2 seeds (top cells), chosen = cfg train (5 folds x 5 seeds)"""
+    return cfg["train_r1"] if mode in ("grid", "r1") else cfg["train_r2"] if mode == "r2" else cfg["train"]
+
+
+def round2_cells(size):
+    return [tuple(c) for c in json.loads((ROOT / f"out/{size}/round2_cells.json").read_text())["cells"]]
 
 
 def silver_map():
@@ -272,13 +281,16 @@ def main():
         TABFILE.write_text(subprocess.run([RQPY, "-c", code], capture_output=True, text=True, check=True).stdout)
 
     def todo_list(cfg):
-        tid = train_id(cfg["train"])
-        cells = grid_cells(cfg) if mode == "grid" else chosen_cells(cfg, size)
+        tr = round_train(cfg, mode); tid = train_id(tr)
+        cells = grid_cells(cfg) if mode in ("grid", "r1") else round2_cells(size) if mode == "r2" else chosen_cells(cfg, size)
+        part = os.environ.get("GCN_PART")  # "0" or "1": this machine takes every second cell (cells split across machines)
+        if part is not None:
+            cells = cells[int(part)::2]
         weeks = sorted(p.stem for p in (ROOT / f"cache/{size}").glob("*.done"))
         out = []
         for c in cells:
             d = ROOT / f"out/{size}/{tid}/{cell_name(*c)}"; d.mkdir(parents=True, exist_ok=True)
-            out += [(size, *c, w, cfg["train"], str(d / f"{w}.npz")) for w in weeks]
+            out += [(size, *c, w, tr, str(d / f"{w}.npz")) for w in weeks]
         return out, [t for t in out if not os.path.exists(t[-1])]
     cfg = config(size)
     nw = wanted_workers(cfg); ex = ProcessPoolExecutor(nw, mp_context=get_context("spawn")); print("workers", nw, flush=True)
