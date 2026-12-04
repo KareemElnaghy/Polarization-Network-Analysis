@@ -137,3 +137,10 @@ Selection is ONLY by user-level held-out AUC (side prediction), never by ground 
 - Work is split across the two GPUs by cell (cells numbered in grid order; machine A takes odd cells, machine B even cells); both machines write to their own output folder, merged by copying the per-week npz files before selection. The training settings id differs per round, so outputs never mix.
 - Weekly reliability at 20% is computed for the chosen config with the side map REFIT on each half (at 5% the number stays and is labelled "overstated: side map not refit per half").
 - Dropped (Yasmina, 4 Dec): GCN on full-size weeks using A full (only 2 weeks completed). New exploratory items (monthly 20% GCN; "B full + A 20%") have their own rule sections, written before they run.
+
+## GCN monthly 20% (written Fri 4 Dec 07:3x, before any monthly model was trained; POST-FREEZE, EXPLORATORY)
+Requested by Yasmina (4 Dec, item 4). Windows: the 12 calendar months of W6 (`D:\SNA_final\timescale\monthly_windows.json`, full weeks only; weeks per month 3-5). Graph and node tables are rebuilt by pooling ALL replies of the month's weeks
+(same construction as weekly: users = authors and targets, per-user A side from pooled comments, features from pooled comments, pair weights = mean of p_agree - p_disagree over the month's replies).
+Model: the config chosen at weekly 20% (hidden 32, 2 layers, dropout 0.3, soft weights, label trick on) - NO separate grid, nothing tuned on monthly data. Variants: C_signed, C_unsigned, C_shuffled, C_mlp (no graph), 5 folds x 5 seeds, same training settings as the weekly chosen run.
+Key output: monthly user-level held-out AUC for C_signed vs no-graph / unsigned / shuffled, with 95% CIs from a bootstrap over the 12 months (labelled-user weighted), n = 12, "suggestive". Scores S1/S1b/S3 per month are stored for the monthly layout (rho with vote GT and its residual, block-bootstrap CI, split-half reliability); n = 12, suggestive.
+Reliability: refit on each half (split by thread, seeds 0-4, as for weekly 20%), reported with the number of seeds. Nothing is added or dropped after seeing a result.
