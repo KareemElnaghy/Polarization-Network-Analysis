@@ -58,3 +58,15 @@ Decisions: (1) GCN 20% = full re-grid on the same grid as 5%, selection by user-
 | CPU | c | stage-2 perturbations B 20% | 8-12 (est.) |
 | CPU | d | GCN A3-signs arm, then synthetic signed-SBM check | 3-6 (est.) |
 Hard stop Sat 18:00; final freeze about 20:00. If a lane will not finish, its tail is listed as "not run", cut in the order agreed (repeats first, then the 30% and 70% dropout levels, never whole families).
+
+## ASSIGNMENT as run (Fri 4 Dec 02:30; supersedes the tables above where they differ)
+Cutoff verified per machine: 4080 A stopped cleanly 00:50 (week 2016-06-20, vLLM down, GPU idle, disk ok); 3090 B stopped cleanly 01:56 (week 2016-01-04, quick_check ok, vLLM down, GPU idle). completed_at_cutoff.csv written manually 02:2x (B full 28 weeks, A 20% 53 weeks, A full 1 week); the 04:57 task will rewrite it identically.
+| job | machine | state | est. hours |
+|---|---|---|---|
+| GCN 20% round 1 (60 cells, 3 folds x 1 seed) | 4080 CPU, 28 workers | done 01:24 | 0.9 (measured) |
+| GCN 20% round 2 (12 cells, 5 folds x 2 seeds), choose | 4080 CPU | done 02:23; chosen h32 l2 d0.3 soft, label trick on (AUC 0.692) | 1.0 (measured) |
+| GCN 20% chosen 5x5 + variants + sensitivity | 4080 CPU | running | about 2-3 |
+| RoBERTa soft 20% (2.74 M replies) | 3090 GPU (`run_roberta20.sh`, model reloads per chunk) | running, about 565 replies/s inside a chunk | about 2.5-3 |
+| toxicity 20% | CPU chain (3090 PC), 13 of 53 weeks | running; move to GPU when 3090 is free | 2-4 |
+| the GCN did NOT go on the GPUs: CPU workers are fast enough (round 1 took 52 min), no port needed | | | |
+Next: GCN GT evaluation at 20%, spec curve (4080 CPU), A3-signed B 20% split-half (3090 CPU), monthly 20%, B-full + A-20% join check, perturbations stage 2 (after the above). 4080 GPU is idle until a job whose data it holds is ready.
