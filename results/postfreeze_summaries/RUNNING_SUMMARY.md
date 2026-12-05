@@ -17,3 +17,13 @@
   unsigned .576, shuffled signs .561, old leaky design .664. Signed minus no graph +.082 [+.060,+.099]. Side accuracy .653 vs majority class .643.
 - 20% not started (5% took more than 2 h); Friday GPU item (a) or on request. Ground-truth evaluation not yet run.
 - Table step had failed on a missing import (fixed, rerun; chosen.json and RULES_final.md unchanged).
+
+## Fri 5 Dec ~15:30 (Josh)
+- Early stops done and verified: A (4080) stopped cleanly 4 Dec 00:50 after week 2016-06-20; B (3090) 01:56 after week 2016-01-04 (store quick_check ok); both vLLM down, GPUs idle. Completed at cutoff: B full 28 weeks, A 20% 53, A full 1 (`results/postfreeze_exploratory/completed_at_cutoff.csv`).
+- GCN 20% (4080 CPU, 28 workers; no GPU port was needed): successive halving round 1 (60 cells, 3 folds x 1 seed) 52 min, round 2 (12 cells, 5 x 2) 1 h, chosen run + variants 52 min. Chosen: hidden 32, 2 layers, dropout 0.3, soft weights, label trick on; round-2 AUC .692. Final 51 weeks AUC: signed .700 [.672,.720], unsigned .656, shuffled .633, no graph .561. Files: `W3b_gcn_c_v2/gt_eval_20pct/`.
+- GCN 20% vs vote GT: C_signed S1 rho +.59 [+.29,+.73]; no-graph +.57; unsigned +.56; A 20% +.50; P_B 20% +.32. Graph does not separate the variants on the ground truth. Reliability with the side map refit per half (5 folds x 1 model seed per half): signed .927, no-graph .921 (5 seeds); the earlier .965 was not refit. 20% GCN series are in the exploratory event family.
+- GCN monthly 20% (12 months, pooled replies, weekly-chosen config, no new grid): AUC signed .745 [.719,.765], unsigned .705, shuffled .686, no graph .578; rho with monthly vote GT +.57 [-.41,+.87] for signed/unsigned/shuffled (n = 12, suggestive, block-2 bootstrap). Monthly split-half reliability not run.
+- A3-signed B 20% (soft): rho +.11 [-.22,+.36], residual -.03; split-half .165 (3 seeds). Unusable on its own.
+- RoBERTa 20% and toxicity 20% inference done on the 3090 GPU (fp32, `GPU_FRI/`); scoring finished on CPU by the sentiment chain (cutoff moved to Sat 17:30, thread cap 12); leftovers 1,257/1,326 at 15:20. Sentiment-B 20% evaluation after it finishes.
+- Spec curve: targets T0-T3 built and checked (recomputed GT vs package rho .996; fixed panel = 4,399 users active in >= 26 weeks, min 6,082 replies/week; post-stratified weights .712/.288). The A, C and B specifications were NOT run: per-pipeline reply re-weighting code not written. Listed as not run.
+- Not run (reason: time / drop order): spec curve specifications, C stage-2 perturbations, B 20% stage-2 perturbations, GCN A3 arm, self-consistency, synthetic SBM check, "B full + A 20%" GCN (user-ID join not checked), monthly B-A3 rescoring. Human-label recomputation waits on the returned sheets.
