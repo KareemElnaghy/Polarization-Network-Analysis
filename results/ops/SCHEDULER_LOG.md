@@ -4,3 +4,4 @@
 2026-12-04 08:24:46 sentiment chain restarted (cutoff lifted to Sat 17:30): GPU outputs for RoBERTa/toxicity 20% exist; chain scores them
 2026-12-04 13:23:32 sentiment chain thread cap 4 -> 12 (CPU limits lifted by Yasmina 4 Dec; health guards stay)
 2026-12-05 18:23:34 hard stop passed (Sat 18:00): no analysis jobs running; sentiment chain finished 16:48 (28 of 1,326 leftover tasks unscored); 4080 nvidia-smi: NVML driver/library mismatch (idle, needs reboot or driver reload by someone with the machine)
+2026-12-05 22:58:17 4080 unreachable (ssh timeout) after hard stop; nothing was running there; all summary results already copied to D: and committed; per-model GCN npz remain on the 4080 only
