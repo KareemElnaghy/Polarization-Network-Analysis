@@ -102,3 +102,9 @@ Any chat asked about slides, results or claims: read this file, then `docs/final
 - F1 for A omits the stance confidences (A2 rows store none): weight = product of p_chosen of reply affect, parent affect, agreement only. F1 shifts rho by <= .01.
 - T2 (fixed panel) is noisy for A: median 104 (5%) / 485 (20%) scored edges per week, 46 weeks under 200 at 5%. Under the stricter floor reading 5% T2 would be dropped.
 - T3 (post-stratified) is higher than T0 (+.60); no check on why yet, do not interpret.
+
+## Self-consistency (6 Dec, post-freeze, exploratory; `results/postfreeze_summaries/selfcons/`)
+- 2,000 random (not stratified) 20%-tier pairs; arm P = production prompts, temp 0, 3 repeats (serving noise only: kappas .98-.99 mean reproducible, NOT valid); arm S = temp 0.7; arm Q = our own paraphrased prompts, 1 repeat, no CI.
+- Only unstable piece at temp 0: A2 thinking-pass stance (kappa .69, repeat = stored 86% Dem / 80% Rep). A is prompt-sensitive (paraphrase keeps stored Dem/Rep stance only 46% / 31%); B is robust.
+- A3-vs-B match .644-.646 across repeats (stored .647), kappa ~.31; under paraphrase kappa .24: the disagreement is not serving noise.
+- 4080 ran at default 320 W (power cap not reapplied, sudo refused) and gpu-memory-utilization 0.85.

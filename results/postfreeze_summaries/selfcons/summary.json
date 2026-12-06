@@ -1,0 +1,1306 @@
+{
+ "fields": {
+  "P|A_stance_final": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1498,
+    "democratic": 291,
+    "republican": 211
+   },
+   "rep_vs_stored_agree": [
+    0.9435,
+    0.9495,
+    0.9525
+   ],
+   "rep_vs_stored_kappa": [
+    0.8611794464499715,
+    0.8763004527280955,
+    0.8833330877187812
+   ],
+   "all_identical": 0.926,
+   "all_identical_ci": [
+    0.914,
+    0.9375125
+   ],
+   "pairwise_agree": 0.9493333333333333,
+   "pairwise_cohen": 0.8758852778890321,
+   "fleiss": 0.8758838005632315,
+   "fleiss_ci": [
+    0.858996021248422,
+    0.8936377315191402
+   ],
+   "fleiss_4raters_incl_stored": 0.874746901390565,
+   "majority_none": 8,
+   "majority_vs_stored_agree": 0.954,
+   "majority_vs_stored_kappa": 0.8959841559342516,
+   "per_class": {
+    "democratic": {
+     "n": 291,
+     "rep_equals_stored": 0.8602520045819015,
+     "all_reps_identical": 0.7972508591065293
+    },
+    "dont_know": {
+     "n": 1498,
+     "rep_equals_stored": 0.986648865153538,
+     "all_reps_identical": 0.9826435246995995
+    },
+    "republican": {
+     "n": 211,
+     "rep_equals_stored": 0.7993680884676145,
+     "all_reps_identical": 0.7014218009478673
+    }
+   }
+  },
+  "P|A1_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1441,
+    "democratic": 494,
+    "republican": 65
+   },
+   "rep_vs_stored_agree": [
+    0.9965,
+    0.999,
+    0.998
+   ],
+   "rep_vs_stored_kappa": [
+    0.9916245851926256,
+    0.9976123080743384,
+    0.9952246161486767
+   ],
+   "all_identical": 0.9965,
+   "all_identical_ci": [
+    0.9935,
+    0.999
+   ],
+   "pairwise_agree": 0.9976666666666668,
+   "pairwise_cohen": 0.9944181513729466,
+   "fleiss": 0.994420500568777,
+   "fleiss_ci": [
+    0.9898430973236882,
+    0.9983637932718984
+   ],
+   "fleiss_4raters_incl_stored": 0.9946217527244745,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.999,
+   "majority_vs_stored_kappa": 0.9976123080743384,
+   "per_class": {
+    "democratic": {
+     "n": 494,
+     "rep_equals_stored": 0.9959514170040485,
+     "all_reps_identical": 0.9939271255060729
+    },
+    "dont_know": {
+     "n": 1441,
+     "rep_equals_stored": 0.9988433957899607,
+     "all_reps_identical": 0.9986120749479528
+    },
+    "republican": {
+     "n": 65,
+     "rep_equals_stored": 0.9897435897435898,
+     "all_reps_identical": 0.9692307692307692
+    }
+   }
+  },
+  "P|A2_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 553,
+   "n_missing": 1447,
+   "note": "pairs with an A2 label in stored and in every repeat",
+   "stored_dist": {
+    "democratic": 289,
+    "dont_know": 55,
+    "republican": 209
+   },
+   "rep_vs_stored_agree": [
+    0.8047016274864376,
+    0.8264014466546112,
+    0.8390596745027125
+   ],
+   "rep_vs_stored_kappa": [
+    0.6590979143121339,
+    0.696035544969425,
+    0.7184188845916195
+   ],
+   "all_identical": 0.7432188065099458,
+   "all_identical_ci": [
+    0.7070524412296564,
+    0.7775768535262206
+   ],
+   "pairwise_agree": 0.8239903556359253,
+   "pairwise_cohen": 0.6909484236804807,
+   "fleiss": 0.6909297856539479,
+   "fleiss_ci": [
+    0.6457706353385108,
+    0.7311585085315948
+   ],
+   "fleiss_4raters_incl_stored": 0.6910417581410073,
+   "majority_none": 8,
+   "majority_vs_stored_agree": 0.8426763110307414,
+   "majority_vs_stored_kappa": 0.7454490632076197,
+   "per_class": {
+    "democratic": {
+     "n": 289,
+     "rep_equals_stored": 0.8650519031141869,
+     "all_reps_identical": 0.7993079584775087
+    },
+    "dont_know": {
+     "n": 55,
+     "rep_equals_stored": 0.6787878787878788,
+     "all_reps_identical": 0.5818181818181818
+    },
+    "republican": {
+     "n": 209,
+     "rep_equals_stored": 0.8038277511961722,
+     "all_reps_identical": 0.7081339712918661
+    }
+   }
+  },
+  "P|A_affect": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "no": 1726,
+    "yes": 274
+   },
+   "rep_vs_stored_agree": [
+    0.998,
+    0.998,
+    0.998
+   ],
+   "rep_vs_stored_kappa": [
+    0.991541981375443,
+    0.991541981375443,
+    0.991541981375443
+   ],
+   "all_identical": 0.996,
+   "all_identical_ci": [
+    0.993,
+    0.9985
+   ],
+   "pairwise_agree": 0.9973333333333333,
+   "pairwise_cohen": 0.988722641833924,
+   "fleiss": 0.9887226418339243,
+   "fleiss_ci": [
+    0.9802025909595006,
+    0.9959322997239548
+   ],
+   "fleiss_4raters_incl_stored": 0.9901323116046832,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.999,
+   "majority_vs_stored_kappa": 0.9957709906877215,
+   "per_class": {
+    "no": {
+     "n": 1726,
+     "rep_equals_stored": 0.9988412514484357,
+     "all_reps_identical": 0.9971031286210892
+    },
+    "yes": {
+     "n": 274,
+     "rep_equals_stored": 0.9927007299270073,
+     "all_reps_identical": 0.9890510948905109
+    }
+   }
+  },
+  "P|A3_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "yes": 468,
+    "no": 1473,
+    "dont_know": 59
+   },
+   "rep_vs_stored_agree": [
+    0.997,
+    0.9975,
+    0.997
+   ],
+   "rep_vs_stored_kappa": [
+    0.992515609631662,
+    0.9937669150343257,
+    0.992515609631662
+   ],
+   "all_identical": 0.996,
+   "all_identical_ci": [
+    0.993,
+    0.9985
+   ],
+   "pairwise_agree": 0.9973333333333333,
+   "pairwise_cohen": 0.9933313091768955,
+   "fleiss": 0.9933314846726956,
+   "fleiss_ci": [
+    0.9885258355712278,
+    0.9975385038964572
+   ],
+   "fleiss_4raters_incl_stored": 0.9931319233432111,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.9985,
+   "majority_vs_stored_kappa": 0.9962601490205955,
+   "per_class": {
+    "dont_know": {
+     "n": 59,
+     "rep_equals_stored": 0.9774011299435028,
+     "all_reps_identical": 0.9830508474576272
+    },
+    "no": {
+     "n": 1473,
+     "rep_equals_stored": 0.9993211133740665,
+     "all_reps_identical": 0.9979633401221996
+    },
+    "yes": {
+     "n": 468,
+     "rep_equals_stored": 0.9928774928774928,
+     "all_reps_identical": 0.9914529914529915
+    }
+   }
+  },
+  "P|B_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "agree": 658,
+    "neutral": 232,
+    "disagree": 1110
+   },
+   "rep_vs_stored_agree": [
+    0.9915,
+    0.9875,
+    0.9925
+   ],
+   "rep_vs_stored_kappa": [
+    0.9851123492187487,
+    0.978135443059009,
+    0.9868739302253134
+   ],
+   "all_identical": 0.9825,
+   "all_identical_ci": [
+    0.9765,
+    0.988
+   ],
+   "pairwise_agree": 0.9883333333333333,
+   "pairwise_cohen": 0.979619258490513,
+   "fleiss": 0.9796177790037306,
+   "fleiss_ci": [
+    0.972713062633409,
+    0.9862159112212233
+   ],
+   "fleiss_4raters_incl_stored": 0.9814933810512658,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.993,
+   "majority_vs_stored_kappa": 0.9877511452679173,
+   "per_class": {
+    "agree": {
+     "n": 658,
+     "rep_equals_stored": 0.9934143870314083,
+     "all_reps_identical": 0.986322188449848
+    },
+    "disagree": {
+     "n": 1110,
+     "rep_equals_stored": 0.9903903903903903,
+     "all_reps_identical": 0.9855855855855856
+    },
+    "neutral": {
+     "n": 232,
+     "rep_equals_stored": 0.9827586206896551,
+     "all_reps_identical": 0.9568965517241379
+    }
+   }
+  },
+  "P|B_emotional_charge": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "medium": 794,
+    "low": 841,
+    "high": 365
+   },
+   "rep_vs_stored_agree": [
+    0.989,
+    0.989,
+    0.9865
+   ],
+   "rep_vs_stored_kappa": [
+    0.9826088056360119,
+    0.9826107438728559,
+    0.9786477797051891
+   ],
+   "all_identical": 0.9825,
+   "all_identical_ci": [
+    0.977,
+    0.9875
+   ],
+   "pairwise_agree": 0.9883333333333333,
+   "pairwise_cohen": 0.9815584706935346,
+   "fleiss": 0.9815579865642028,
+   "fleiss_ci": [
+    0.9755236731761976,
+    0.9869018694583229
+   ],
+   "fleiss_4raters_incl_stored": 0.9814237481668919,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.989,
+   "majority_vs_stored_kappa": 0.9826041988719614,
+   "per_class": {
+    "high": {
+     "n": 365,
+     "rep_equals_stored": 0.9917808219178083,
+     "all_reps_identical": 0.9917808219178083
+    },
+    "low": {
+     "n": 841,
+     "rep_equals_stored": 0.9924692826000793,
+     "all_reps_identical": 0.9881093935790726
+    },
+    "medium": {
+     "n": 794,
+     "rep_equals_stored": 0.9819479429051218,
+     "all_reps_identical": 0.9722921914357683
+    }
+   }
+  },
+  "P|B_hostility": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "none": 1204,
+    "mild": 467,
+    "strong": 329
+   },
+   "rep_vs_stored_agree": [
+    0.9845,
+    0.98,
+    0.9885
+   ],
+   "rep_vs_stored_kappa": [
+    0.972085388096399,
+    0.9640460264792026,
+    0.9793439921327551
+   ],
+   "all_identical": 0.973,
+   "all_identical_ci": [
+    0.9655,
+    0.98
+   ],
+   "pairwise_agree": 0.9820000000000001,
+   "pairwise_cohen": 0.9676345482204471,
+   "fleiss": 0.967635093268369,
+   "fleiss_ci": [
+    0.9587837183286283,
+    0.9757528023140336
+   ],
+   "fleiss_4raters_incl_stored": 0.9697309423549961,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.989,
+   "majority_vs_stored_kappa": 0.9802224435710356,
+   "per_class": {
+    "mild": {
+     "n": 467,
+     "rep_equals_stored": 0.9650249821556032,
+     "all_reps_identical": 0.9443254817987152
+    },
+    "none": {
+     "n": 1204,
+     "rep_equals_stored": 0.9897563676633444,
+     "all_reps_identical": 0.9825581395348837
+    },
+    "strong": {
+     "n": 329,
+     "rep_equals_stored": 0.9918946301925026,
+     "all_reps_identical": 0.9787234042553191
+    }
+   }
+  },
+  "P|B_personal_attack": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "False": 1852,
+    "True": 148
+   },
+   "rep_vs_stored_agree": [
+    0.998,
+    0.9965,
+    0.997
+   ],
+   "rep_vs_stored_kappa": [
+    0.985315280918676,
+    0.9742211092288433,
+    0.977972921378014
+   ],
+   "all_identical": 0.9965,
+   "all_identical_ci": [
+    0.994,
+    0.999
+   ],
+   "pairwise_agree": 0.9976666666666668,
+   "pairwise_cohen": 0.9827207499555097,
+   "fleiss": 0.9827233795044162,
+   "fleiss_ci": [
+    0.9685042184461792,
+    0.9947166666934011
+   ],
+   "fleiss_4raters_incl_stored": 0.9809426107470617,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.998,
+   "majority_vs_stored_kappa": 0.985315280918676,
+   "per_class": {
+    "False": {
+     "n": 1852,
+     "rep_equals_stored": 0.9991000719942404,
+     "all_reps_identical": 0.9978401727861771
+    },
+    "True": {
+     "n": 148,
+     "rep_equals_stored": 0.972972972972973,
+     "all_reps_identical": 0.9797297297297297
+    }
+   }
+  },
+  "S|A_stance_final": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1498,
+    "democratic": 291,
+    "republican": 211
+   },
+   "rep_vs_stored_agree": [
+    0.783,
+    0.7895,
+    0.797
+   ],
+   "rep_vs_stored_kappa": [
+    0.506529108813174,
+    0.5109084266063492,
+    0.5104706234144555
+   ],
+   "all_identical": 0.6205,
+   "all_identical_ci": [
+    0.599,
+    0.641
+   ],
+   "pairwise_agree": 0.7333333333333334,
+   "pairwise_cohen": 0.4051916109747613,
+   "fleiss": 0.4048185149056384,
+   "fleiss_ci": [
+    0.37876272923726256,
+    0.43181579815525317
+   ],
+   "fleiss_4raters_incl_stored": 0.4557251634655566,
+   "majority_none": 82,
+   "majority_vs_stored_agree": 0.82,
+   "majority_vs_stored_kappa": 0.6371732661578147,
+   "per_class": {
+    "democratic": {
+     "n": 291,
+     "rep_equals_stored": 0.6139747995418099,
+     "all_reps_identical": 0.3470790378006873
+    },
+    "dont_know": {
+     "n": 1498,
+     "rep_equals_stored": 0.8575878949710726,
+     "all_reps_identical": 0.7209612817089452
+    },
+    "republican": {
+     "n": 211,
+     "rep_equals_stored": 0.5513428120063191,
+     "all_reps_identical": 0.2843601895734597
+    }
+   }
+  },
+  "S|A1_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1441,
+    "democratic": 494,
+    "republican": 65
+   },
+   "rep_vs_stored_agree": [
+    0.7515,
+    0.741,
+    0.769
+   ],
+   "rep_vs_stored_kappa": [
+    0.47728036441026017,
+    0.4551262834247943,
+    0.4927669890121473
+   ],
+   "all_identical": 0.5345,
+   "all_identical_ci": [
+    0.5134875,
+    0.5560125
+   ],
+   "pairwise_agree": 0.6723333333333334,
+   "pairwise_cohen": 0.35579173623886645,
+   "fleiss": 0.35540300263292385,
+   "fleiss_ci": [
+    0.32890454077441955,
+    0.3818882405030601
+   ],
+   "fleiss_4raters_incl_stored": 0.4119103065857356,
+   "majority_none": 104,
+   "majority_vs_stored_agree": 0.8015,
+   "majority_vs_stored_kappa": 0.6522975682085184,
+   "per_class": {
+    "democratic": {
+     "n": 494,
+     "rep_equals_stored": 0.6410256410256411,
+     "all_reps_identical": 0.32186234817813764
+    },
+    "dont_know": {
+     "n": 1441,
+     "rep_equals_stored": 0.7936618089289845,
+     "all_reps_identical": 0.6120749479528106
+    },
+    "republican": {
+     "n": 65,
+     "rep_equals_stored": 0.7282051282051282,
+     "all_reps_identical": 0.4307692307692308
+    }
+   }
+  },
+  "S|A2_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 250,
+   "n_missing": 1750,
+   "note": "pairs with an A2 label in stored and in every repeat",
+   "stored_dist": {
+    "democratic": 127,
+    "republican": 100,
+    "dont_know": 23
+   },
+   "rep_vs_stored_agree": [
+    0.756,
+    0.784,
+    0.736
+   ],
+   "rep_vs_stored_kappa": [
+    0.5734623667943949,
+    0.629984925311772,
+    0.5428349772802837
+   ],
+   "all_identical": 0.584,
+   "all_identical_ci": [
+    0.5199,
+    0.6400999999999999
+   ],
+   "pairwise_agree": 0.7066666666666667,
+   "pairwise_cohen": 0.49444513699789333,
+   "fleiss": 0.49421256559909776,
+   "fleiss_ci": [
+    0.42102963830756196,
+    0.5610129509308269
+   ],
+   "fleiss_4raters_incl_stored": 0.5380657974009577,
+   "majority_none": 12,
+   "majority_vs_stored_agree": 0.78,
+   "majority_vs_stored_kappa": 0.6805967354327268,
+   "per_class": {
+    "democratic": {
+     "n": 127,
+     "rep_equals_stored": 0.8320209973753281,
+     "all_reps_identical": 0.6771653543307087
+    },
+    "dont_know": {
+     "n": 23,
+     "rep_equals_stored": 0.6521739130434783,
+     "all_reps_identical": 0.34782608695652173
+    },
+    "republican": {
+     "n": 100,
+     "rep_equals_stored": 0.69,
+     "all_reps_identical": 0.52
+    }
+   }
+  },
+  "S|A_affect": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "no": 1726,
+    "yes": 274
+   },
+   "rep_vs_stored_agree": [
+    0.865,
+    0.8805,
+    0.8685
+   ],
+   "rep_vs_stored_kappa": [
+    0.5336038431043328,
+    0.5593893394342855,
+    0.5051339995521748
+   ],
+   "all_identical": 0.7375,
+   "all_identical_ci": [
+    0.7175,
+    0.757
+   ],
+   "pairwise_agree": 0.8206666666666665,
+   "pairwise_cohen": 0.4229132549509675,
+   "fleiss": 0.42289528856934006,
+   "fleiss_ci": [
+    0.38721730986615505,
+    0.4594568999135663
+   ],
+   "fleiss_4raters_incl_stored": 0.4741755423551707,
+   "majority_none": 26,
+   "majority_vs_stored_agree": 0.908,
+   "majority_vs_stored_kappa": 0.6708958531180751,
+   "per_class": {
+    "no": {
+     "n": 1726,
+     "rep_equals_stored": 0.8988026264967168,
+     "all_reps_identical": 0.7804171494785631
+    },
+    "yes": {
+     "n": 274,
+     "rep_equals_stored": 0.6982968369829684,
+     "all_reps_identical": 0.46715328467153283
+    }
+   }
+  },
+  "S|A3_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "yes": 468,
+    "no": 1473,
+    "dont_know": 59
+   },
+   "rep_vs_stored_agree": [
+    0.834,
+    0.833,
+    0.8225
+   ],
+   "rep_vs_stored_kappa": [
+    0.6276396785812622,
+    0.6311089979031748,
+    0.6102719149316905
+   ],
+   "all_identical": 0.6645,
+   "all_identical_ci": [
+    0.644,
+    0.684
+   ],
+   "pairwise_agree": 0.7676666666666666,
+   "pairwise_cohen": 0.5272117270724052,
+   "fleiss": 0.5272845117630083,
+   "fleiss_ci": [
+    0.5005692869525736,
+    0.5545179267673059
+   ],
+   "fleiss_4raters_incl_stored": 0.5725609908673407,
+   "majority_none": 52,
+   "majority_vs_stored_agree": 0.873,
+   "majority_vs_stored_kappa": 0.7592192137065934,
+   "per_class": {
+    "dont_know": {
+     "n": 59,
+     "rep_equals_stored": 0.6892655367231638,
+     "all_reps_identical": 0.423728813559322
+    },
+    "no": {
+     "n": 1473,
+     "rep_equals_stored": 0.8404616429056347,
+     "all_reps_identical": 0.6782077393075356
+    },
+    "yes": {
+     "n": 468,
+     "rep_equals_stored": 0.8141025641025641,
+     "all_reps_identical": 0.6517094017094017
+    }
+   }
+  },
+  "S|B_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "agree": 658,
+    "neutral": 232,
+    "disagree": 1110
+   },
+   "rep_vs_stored_agree": [
+    0.7865,
+    0.802,
+    0.8055
+   ],
+   "rep_vs_stored_kappa": [
+    0.6394321097950335,
+    0.6670145075724769,
+    0.6676469231281859
+   ],
+   "all_identical": 0.5975,
+   "all_identical_ci": [
+    0.5755,
+    0.6185
+   ],
+   "pairwise_agree": 0.7200000000000001,
+   "pairwise_cohen": 0.5384962800164551,
+   "fleiss": 0.5383845602824426,
+   "fleiss_ci": [
+    0.5132857717292914,
+    0.562552071256186
+   ],
+   "fleiss_4raters_incl_stored": 0.5972128087371394,
+   "majority_none": 70,
+   "majority_vs_stored_agree": 0.847,
+   "majority_vs_stored_kappa": 0.7890691823258609,
+   "per_class": {
+    "agree": {
+     "n": 658,
+     "rep_equals_stored": 0.809017223910841,
+     "all_reps_identical": 0.6124620060790273
+    },
+    "disagree": {
+     "n": 1110,
+     "rep_equals_stored": 0.8006006006006006,
+     "all_reps_identical": 0.6081081081081081
+    },
+    "neutral": {
+     "n": 232,
+     "rep_equals_stored": 0.7543103448275862,
+     "all_reps_identical": 0.5043103448275862
+    }
+   }
+  },
+  "S|B_emotional_charge": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "medium": 794,
+    "low": 841,
+    "high": 365
+   },
+   "rep_vs_stored_agree": [
+    0.809,
+    0.8075,
+    0.812
+   ],
+   "rep_vs_stored_kappa": [
+    0.6994941747496441,
+    0.6981967451498844,
+    0.7031196518604174
+   ],
+   "all_identical": 0.606,
+   "all_identical_ci": [
+    0.585,
+    0.629
+   ],
+   "pairwise_agree": 0.7328333333333333,
+   "pairwise_cohen": 0.5817445165467806,
+   "fleiss": 0.5815791094778378,
+   "fleiss_ci": [
+    0.558276551873201,
+    0.605456178979602
+   ],
+   "fleiss_4raters_incl_stored": 0.6407720868791925,
+   "majority_none": 27,
+   "majority_vs_stored_agree": 0.863,
+   "majority_vs_stored_kappa": 0.8024442172497023,
+   "per_class": {
+    "high": {
+     "n": 365,
+     "rep_equals_stored": 0.8146118721461187,
+     "all_reps_identical": 0.6027397260273972
+    },
+    "low": {
+     "n": 841,
+     "rep_equals_stored": 0.8624653190646057,
+     "all_reps_identical": 0.7348394768133175
+    },
+    "medium": {
+     "n": 794,
+     "rep_equals_stored": 0.7510495382031906,
+     "all_reps_identical": 0.47103274559193953
+    }
+   }
+  },
+  "S|B_hostility": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "none": 1204,
+    "mild": 467,
+    "strong": 329
+   },
+   "rep_vs_stored_agree": [
+    0.7865,
+    0.786,
+    0.799
+   ],
+   "rep_vs_stored_kappa": [
+    0.6181504621318382,
+    0.6166154218238088,
+    0.6399941431882996
+   ],
+   "all_identical": 0.622,
+   "all_identical_ci": [
+    0.602,
+    0.643
+   ],
+   "pairwise_agree": 0.7343333333333333,
+   "pairwise_cohen": 0.5247128148119723,
+   "fleiss": 0.5245726447928325,
+   "fleiss_ci": [
+    0.4998785735133031,
+    0.5492287356338903
+   ],
+   "fleiss_4raters_incl_stored": 0.5746253264701195,
+   "majority_none": 82,
+   "majority_vs_stored_agree": 0.8205,
+   "majority_vs_stored_kappa": 0.7331208156179423,
+   "per_class": {
+    "mild": {
+     "n": 467,
+     "rep_equals_stored": 0.5517487508922199,
+     "all_reps_identical": 0.2826552462526767
+    },
+    "none": {
+     "n": 1204,
+     "rep_equals_stored": 0.8900885935769657,
+     "all_reps_identical": 0.7699335548172758
+    },
+    "strong": {
+     "n": 329,
+     "rep_equals_stored": 0.7649442755825735,
+     "all_reps_identical": 0.5623100303951368
+    }
+   }
+  },
+  "S|B_personal_attack": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "False": 1852,
+    "True": 148
+   },
+   "rep_vs_stored_agree": [
+    0.9665,
+    0.964,
+    0.966
+   ],
+   "rep_vs_stored_kappa": [
+    0.7547979095606859,
+    0.7421277327297209,
+    0.7534445250181288
+   ],
+   "all_identical": 0.9315,
+   "all_identical_ci": [
+    0.92,
+    0.942
+   ],
+   "pairwise_agree": 0.9543333333333334,
+   "pairwise_cohen": 0.6716007237360748,
+   "fleiss": 0.6715414654924736,
+   "fleiss_ci": [
+    0.6210937932906245,
+    0.7190510368997037
+   ],
+   "fleiss_4raters_incl_stored": 0.7106679247499003,
+   "majority_none": 0,
+   "majority_vs_stored_agree": 0.974,
+   "majority_vs_stored_kappa": 0.8041991746242128,
+   "per_class": {
+    "False": {
+     "n": 1852,
+     "rep_equals_stored": 0.9807415406767459,
+     "all_reps_identical": 0.9568034557235421
+    },
+    "True": {
+     "n": 148,
+     "rep_equals_stored": 0.7747747747747747,
+     "all_reps_identical": 0.6148648648648649
+    }
+   }
+  },
+  "Q|A_stance_final": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1498,
+    "democratic": 291,
+    "republican": 211
+   },
+   "rep_vs_stored_agree": [
+    0.8405
+   ],
+   "rep_vs_stored_kappa": [
+    0.511498543300907
+   ],
+   "per_class": {
+    "democratic": {
+     "n": 291,
+     "rep_equals_stored": 0.4639175257731959
+    },
+    "dont_know": {
+     "n": 1498,
+     "rep_equals_stored": 0.9886515353805073
+    },
+    "republican": {
+     "n": 211,
+     "rep_equals_stored": 0.3080568720379147
+    }
+   }
+  },
+  "Q|A1_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "dont_know": 1441,
+    "democratic": 494,
+    "republican": 65
+   },
+   "rep_vs_stored_agree": [
+    0.833
+   ],
+   "rep_vs_stored_kappa": [
+    0.5161874411530383
+   ],
+   "per_class": {
+    "democratic": {
+     "n": 494,
+     "rep_equals_stored": 0.4230769230769231
+    },
+    "dont_know": {
+     "n": 1441,
+     "rep_equals_stored": 0.9916724496877168
+    },
+    "republican": {
+     "n": 65,
+     "rep_equals_stored": 0.4307692307692308
+    }
+   }
+  },
+  "Q|A2_stance": {
+   "n_pairs_total": 2000,
+   "n_used": 250,
+   "n_missing": 1750,
+   "note": "pairs with an A2 label in stored and in every repeat",
+   "stored_dist": {
+    "democratic": 150,
+    "dont_know": 14,
+    "republican": 86
+   },
+   "rep_vs_stored_agree": [
+    0.836
+   ],
+   "rep_vs_stored_kappa": [
+    0.6808046836073741
+   ],
+   "per_class": {
+    "democratic": {
+     "n": 150,
+     "rep_equals_stored": 0.9
+    },
+    "dont_know": {
+     "n": 14,
+     "rep_equals_stored": 0.6428571428571429
+    },
+    "republican": {
+     "n": 86,
+     "rep_equals_stored": 0.7558139534883721
+    }
+   }
+  },
+  "Q|A_affect": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "no": 1726,
+    "yes": 274
+   },
+   "rep_vs_stored_agree": [
+    0.9285
+   ],
+   "rep_vs_stored_kappa": [
+    0.7140343158820941
+   ],
+   "per_class": {
+    "no": {
+     "n": 1726,
+     "rep_equals_stored": 0.947856315179606
+    },
+    "yes": {
+     "n": 274,
+     "rep_equals_stored": 0.8065693430656934
+    }
+   }
+  },
+  "Q|A3_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "yes": 468,
+    "no": 1473,
+    "dont_know": 59
+   },
+   "rep_vs_stored_agree": [
+    0.8755
+   ],
+   "rep_vs_stored_kappa": [
+    0.6376004785420185
+   ],
+   "per_class": {
+    "dont_know": {
+     "n": 59,
+     "rep_equals_stored": 0.23728813559322035
+    },
+    "no": {
+     "n": 1473,
+     "rep_equals_stored": 0.9918533604887984
+    },
+    "yes": {
+     "n": 468,
+     "rep_equals_stored": 0.5897435897435898
+    }
+   }
+  },
+  "Q|B_agreement": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "agree": 658,
+    "neutral": 232,
+    "disagree": 1110
+   },
+   "rep_vs_stored_agree": [
+    0.927
+   ],
+   "rep_vs_stored_kappa": [
+    0.8690964517069018
+   ],
+   "per_class": {
+    "agree": {
+     "n": 658,
+     "rep_equals_stored": 0.8890577507598785
+    },
+    "disagree": {
+     "n": 1110,
+     "rep_equals_stored": 0.9792792792792793
+    },
+    "neutral": {
+     "n": 232,
+     "rep_equals_stored": 0.7844827586206896
+    }
+   }
+  },
+  "Q|B_emotional_charge": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "medium": 794,
+    "low": 841,
+    "high": 365
+   },
+   "rep_vs_stored_agree": [
+    0.949
+   ],
+   "rep_vs_stored_kappa": [
+    0.9195088778945729
+   ],
+   "per_class": {
+    "high": {
+     "n": 365,
+     "rep_equals_stored": 0.9643835616438357
+    },
+    "low": {
+     "n": 841,
+     "rep_equals_stored": 0.9583828775267539
+    },
+    "medium": {
+     "n": 794,
+     "rep_equals_stored": 0.9319899244332494
+    }
+   }
+  },
+  "Q|B_hostility": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "none": 1204,
+    "mild": 467,
+    "strong": 329
+   },
+   "rep_vs_stored_agree": [
+    0.903
+   ],
+   "rep_vs_stored_kappa": [
+    0.8228210181763718
+   ],
+   "per_class": {
+    "mild": {
+     "n": 467,
+     "rep_equals_stored": 0.7773019271948608
+    },
+    "none": {
+     "n": 1204,
+     "rep_equals_stored": 0.9551495016611296
+    },
+    "strong": {
+     "n": 329,
+     "rep_equals_stored": 0.8905775075987842
+    }
+   }
+  },
+  "Q|B_personal_attack": {
+   "n_pairs_total": 2000,
+   "n_used": 2000,
+   "n_missing": 0,
+   "stored_dist": {
+    "False": 1852,
+    "True": 148
+   },
+   "rep_vs_stored_agree": [
+    0.9865
+   ],
+   "rep_vs_stored_kappa": [
+    0.9047511535693626
+   ],
+   "per_class": {
+    "False": {
+     "n": 1852,
+     "rep_equals_stored": 0.9897408207343412
+    },
+    "True": {
+     "n": 148,
+     "rep_equals_stored": 0.9459459459459459
+    }
+   }
+  }
+ },
+ "A3_vs_B": {
+  "P": {
+   "stored_match": 0.647,
+   "stored_kappa": 0.30897384573673076,
+   "reps": [
+    {
+     "rep": 1,
+     "n": 2000,
+     "match": 0.646,
+     "kappa": 0.30790638749617544
+    },
+    {
+     "rep": 2,
+     "n": 2000,
+     "match": 0.6445,
+     "kappa": 0.30650113729911926
+    },
+    {
+     "rep": 3,
+     "n": 2000,
+     "match": 0.6465,
+     "kappa": 0.3098412537265643
+    }
+   ],
+   "mismatch_to_match_share": [
+    0.012747875354107648,
+    0.015580736543909348,
+    0.012747875354107648
+   ],
+   "match_to_mismatch_share": [
+    0.008500772797527048,
+    0.012364760432766615,
+    0.0077279752704791345
+   ],
+   "status_not_constant_share": 0.022,
+   "n_status": 2000
+  },
+  "S": {
+   "stored_match": 0.647,
+   "stored_kappa": 0.30897384573673076,
+   "reps": [
+    {
+     "rep": 1,
+     "n": 2000,
+     "match": 0.571,
+     "kappa": 0.24283339157691847
+    },
+    {
+     "rep": 2,
+     "n": 2000,
+     "match": 0.562,
+     "kappa": 0.23732277658041137
+    },
+    {
+     "rep": 3,
+     "n": 2000,
+     "match": 0.579,
+     "kappa": 0.25173347670664975
+    }
+   ],
+   "mismatch_to_match_share": [
+    0.2705382436260623,
+    0.23229461756373937,
+    0.2705382436260623
+   ],
+   "match_to_mismatch_share": [
+    0.2650695517774343,
+    0.2581143740340031,
+    0.2527047913446677
+   ],
+   "status_not_constant_share": 0.5255,
+   "n_status": 2000
+  },
+  "Q": {
+   "stored_match": 0.647,
+   "stored_kappa": 0.30897384573673076,
+   "reps": [
+    {
+     "rep": 1,
+     "n": 2000,
+     "match": 0.6535,
+     "kappa": 0.23714792395256445
+    }
+   ],
+   "mismatch_to_match_share": [
+    0.23937677053824363
+   ],
+   "match_to_mismatch_share": [
+    0.1205564142194745
+   ],
+   "status_not_constant_share": 0.1625,
+   "n_status": 2000
+  }
+ },
+ "invalid": {},
+ "calls": {
+  "A|P|A3": 6000,
+  "A|P|A1": 6000,
+  "A|P|A2": 1674,
+  "A|S|A3": 6000,
+  "A|S|A1": 6000,
+  "A|S|A2": 2168,
+  "A|Q|A3": 2000,
+  "A|Q|A1": 2000,
+  "A|Q|A2": 262,
+  "B|P|B": 6000,
+  "B|S|B": 6000,
+  "B|Q|B": 2000
+ }
+}
