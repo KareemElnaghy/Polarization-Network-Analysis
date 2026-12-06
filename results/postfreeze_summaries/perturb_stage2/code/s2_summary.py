@@ -22,6 +22,7 @@ if cand:
     w5 = pd.read_csv(cand[0], dtype={"week": str}); w5 = w5[w5.variant == "signed"].set_index("week").reindex(F)
     REF["C5"] = ("C 5% (GCN retrained, S1)", "S1", w5.S1.to_numpy(float), "scores_C5")
 w20 = pd.read_csv(r"D:\SNA_final\gcn_c_v2\eval20\weekly_scores_20pct.csv", dtype={"week": str}); w20 = w20[w20.variant == "signed"].set_index("week").reindex(F)
+REF["C20"] = ("C 20% (GCN retrained, S1)", "S1", w20.S1.to_numpy(float), "scores_C20")
 REF["Cs5"] = ("C stored-map 5% (S1, fixed map)", "S1", w5.S1.to_numpy(float), "scores_Cs5")
 REF["Cs20"] = ("C stored-map 20% (S1, fixed map)", "S1", w20.S1.to_numpy(float), "scores_Cs20")
 def identity(key):

@@ -5,13 +5,14 @@ import sys, os, hashlib, shutil, tempfile; sys.path.insert(0, os.path.dirname(os
 from p2_common import *
 sys.path.insert(0, str(GC / "code"))
 import gcn_train as G
-SIZE = "5pct"
-OUT = ROOT / "scores_C5"; OUT.mkdir(parents=True, exist_ok=True)
+SIZE = os.environ.get("C_SIZE", "5pct")
+OUT = ROOT / ("scores_C5" if SIZE == "5pct" else "scores_C20"); OUT.mkdir(parents=True, exist_ok=True)
 ch = json.load(open(GC / f"out/{SIZE}/chosen.json"))["config"]
 CFG = G.config(SIZE); TR = CFG["train"]
 sseed = lambda *p: int(hashlib.sha1("|".join(map(str, p)).encode()).hexdigest()[:8], 16)   # = rq3.core.stable_seed
 SET_C = [s for s in SETTINGS if s[0] != "window"]
-F = weeks5()
+F = weeks5() if SIZE == "5pct" else weeks20()
+PRIO = ["none", "signshuffle", "rewire", "dropout50", "dropout90", "tophubs", "topthreads"]
 
 
 def perturb(family, level, N, E, week, rep):
@@ -75,7 +76,12 @@ def task(t, force=False):
 
 
 def tasks(reps):
-    return [(fm, lv, rep, w) for rep in range(reps) for fm, lv in SET_C for w in F if not (rep > 0 and fm in ("none", "flipwithin", "tophubs", "topthreads"))]
+    if SIZE == "5pct":
+        return [(fm, lv, rep, w) for rep in range(reps) for fm, lv in SET_C for w in F if not (rep > 0 and fm in ("none", "flipwithin", "tophubs", "topthreads"))]
+    nu = {w: len(pd.read_parquet(GC / f"cache/{SIZE}/nodes_{w}.parquet", columns=["uid"])) for w in F}
+    Fs = sorted(F, key=lambda w: -nu[w])   # largest weeks first, so no long task is left for the end
+    key = lambda s: PRIO.index(s[0] + (str(s[1]) if s[0] == "dropout" else "")) if (s[0] + (str(s[1]) if s[0] == "dropout" else "")) in PRIO else 99
+    return [(fm, lv, 0, w) for fm, lv in sorted(SET_C, key=key) for w in Fs]
 
 
 if __name__ == "__main__":
