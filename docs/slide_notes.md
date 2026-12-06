@@ -119,3 +119,8 @@ Any chat asked about slides, results or claims: read this file, then `docs/final
 - C: T0/T3 sign stable across all choices (20%: 100% of CIs exclude 0; T0 median +.59, T3 +.66); T1 (residual on left share and volume) no CI excludes 0 at either size; T2 at 20% none excludes 0. Side maps are held fixed: measures aggregation sensitivity only. In the figure the C F1_level2 dot means the neutral factor is ON (opposite to B).
 - B (reliability < .5): specs scatter around 0 with wide CIs and flip sign on T0 (5%) and T3 (both); share of CIs excl. 0 only .05 (5%) / .10 (20%). R=5/3 restarts shifts baseline rho by about -.06 (5%) / -.04 (20%).
 - p_neutral was recoverable by positional join, so F1 is defined for B and C. Thread trimming uses sample thread sizes.
+
+## Monthly 20% (6 Dec, post-freeze, exploratory, n = 12 months; `results/postfreeze_summaries/monthly20/`)
+- rho vs monthly vote GT: A +.48 [-.41,+.86]; B-LLM +.75 [+.05,+.93]; B+A3 signs +.46 [-.51,+.92]; B-VADER +.34; B-RoBERTa +.08. Only B-LLM's CI excludes 0 (lower bound ~0; 1 of 7 arms, no multiplicity correction): suggestive only.
+- Reliability: A .989 (5 seeds); B arms only 2 seeds at R=5 (B-LLM .74, B+A3 .89, VADER .68, RoBERTa .54): noisy. Monthly GCN S1 split-half (side map refit per half, 5 split seeds): signed .958, no-graph .956, shuffled .952: the graph does not add reliability.
+- Monthly series and vote GT both trend upward over the year, which can inflate rho and reliability; read the residual column. Monthly GT is pooled and approximate.

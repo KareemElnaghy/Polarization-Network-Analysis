@@ -1,0 +1,6 @@
+arm,seeds,mean_r_half,reliability_SB,per_seed,months,tag
+A,5,0.9790209790209792,0.9893992932862191,"[0.979, 0.965, 0.979, 0.986, 0.986]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_a3,2,0.8006993006993008,0.8893203883495147,"[0.671, 0.93]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_llm,2,0.5839160839160841,0.7373068432671083,"[0.608, 0.559]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_rob,2,0.3671328671328672,0.5370843989769822,"[0.455, 0.28]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_vader,2,0.5174825174825175,0.6820276497695853,"[0.455, 0.58]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
