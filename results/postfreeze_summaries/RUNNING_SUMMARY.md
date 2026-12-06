@@ -27,3 +27,8 @@
 - RoBERTa 20% and toxicity 20% inference done on the 3090 GPU (fp32, `GPU_FRI/`); scoring finished on CPU by the sentiment chain (cutoff moved to Sat 17:30, thread cap 12); leftovers 1,257/1,326 at 15:20. Sentiment-B 20% evaluation after it finishes.
 - Spec curve: targets T0-T3 built and checked (recomputed GT vs package rho .996; fixed panel = 4,399 users active in >= 26 weeks, min 6,082 replies/week; post-stratified weights .712/.288). The A, C and B specifications were NOT run: per-pipeline reply re-weighting code not written. Listed as not run.
 - Not run (reason: time / drop order): spec curve specifications, C stage-2 perturbations, B 20% stage-2 perturbations, GCN A3 arm, self-consistency, synthetic SBM check, "B full + A 20%" GCN (user-ID join not checked), monthly B-A3 rescoring. Human-label recomputation waits on the returned sheets.
+
+## Sun 6 Dec ~22:30 (Josh)
+- Final ground-truth layout rerun with every 20% series (GCN v2 20%, RoBERTa and toxicity 20%, A3-signed B 20%): `gt_layout/final_all_20pct/LAYOUT.md` (main event family 18 complete scores, exploratory 23). RoBERTa soft 20% vs vote GT rho -0.29 [-0.51,-0.04], reliability -0.47 (uninterpretable, B-type reliability far below 0.5).
+- Items completed by a parallel session (see git log): spec curve A, C, B 5%/20%; self-consistency; synthetic SBM; B full + A 20% GCN; monthly 20% and monthly GCN split-half; perturbation stage 2 for B 20%, C 5%, C 20%. Sentiment chain finished 19:07 (28 leftover tasks done). GCN A3 arm: code only, no result committed at 22:30.
+- 4080: ssh on port 2222 (port 22 filtered by the network); GPU driver fixed by reboot 12:55. Handoff: `docs/handoff_josh_0612.md`.
