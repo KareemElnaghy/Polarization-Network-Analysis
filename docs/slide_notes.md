@@ -96,3 +96,9 @@ Any chat asked about slides, results or claims: read this file, then `docs/final
 ## Numbers that went stale (use the right one)
 - B reliability at 20%: **0.18** (not 0.39, 0.28, 0.34, 0.21).
 - A 20% weeks: 9 of 53 (11:45 Sunday).
+
+## Spec curve A (6 Dec, post-freeze, exploratory; `results/postfreeze_summaries/speccurve_A/`)
+- 32 specs x 4 targets x {5%, 20%}; baseline reproduces the existing P_A series exactly. T0/T1 are flat across specs (rho moves ~0.1 at most); T0 median +.52 (5%) / +.53 (20%), T1 residual ~0 for all specs. No headline from the best spec.
+- F1 for A omits the stance confidences (A2 rows store none): weight = product of p_chosen of reply affect, parent affect, agreement only. F1 shifts rho by <= .01.
+- T2 (fixed panel) is noisy for A: median 104 (5%) / 485 (20%) scored edges per week, 46 weeks under 200 at 5%. Under the stricter floor reading 5% T2 would be dropped.
+- T3 (post-stratified) is higher than T0 (+.60); no check on why yet, do not interpret.
