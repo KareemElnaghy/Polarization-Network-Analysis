@@ -108,3 +108,8 @@ Any chat asked about slides, results or claims: read this file, then `docs/final
 - Only unstable piece at temp 0: A2 thinking-pass stance (kappa .69, repeat = stored 86% Dem / 80% Rep). A is prompt-sensitive (paraphrase keeps stored Dem/Rep stance only 46% / 31%); B is robust.
 - A3-vs-B match .644-.646 across repeats (stored .647), kappa ~.31; under paraphrase kappa .24: the disagreement is not serving noise.
 - 4080 ran at default 320 W (power cap not reapplied, sudo refused) and gpu-memory-utilization 0.85.
+
+## Synthetic SBM, B full + A 20% GCN, human-sheet script (6 Dec, post-freeze, exploratory)
+- Synthetic signed SBM (`results/postfreeze_summaries/sbm/`): no cell reached the preset criterion (rho >= .9, monotone). At B's sign accuracy (.73) P_B is nearly flat in planted polarization at 5% density (rho .29 at 5%, .67 at 20% across replicates but absolute change in score ~0-.15); at A3's (.70) rho -.01 / .34. C's S1 ordering comes from the noisy labels (no-graph control matches); the GCN did not recover the true block (AUC .50-.60 vs .67-.78 for a signed neighbour vote); weakness under sparse noisy labels vs adapter bug not separated.
+- B full + A 20% GCN (`gcn_bfull_a20/`): joins 100% (A 20% comments all in B full; B labels cover 96.4% of full-week replies across the two stores). Only 14-15% of users carry an A2 side. AUC signed .693 vs no-graph .555; S1 depends on graph size (rho .59 with log users). No GT correlation or reliability yet.
+- Human-sheet script: the key's Ollama q4 B labels differ from production B on 25% of items (production B is primary); the model-drafted reference has zero overlap with the 270 sheet items, so human-vs-reference agreement is not computable.

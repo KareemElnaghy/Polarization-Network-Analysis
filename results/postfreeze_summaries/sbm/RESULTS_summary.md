@@ -1,0 +1,16 @@
+# Synthetic signed SBM: results (post-freeze, exploratory; design and thresholds fixed in RULES.md before scoring)
+288 graphs (2 densities x 4 sign accuracies x 6 planted levels x 6 replicates); P_B on the Windows PC (R=5, 3 restarts, 4 workers); C (chosen GCN config, 5 folds x 1 seed) on the 4080 CPU, 4 processes, 576/576 tasks, 0 failures.
+Spearman rho between planted pi and the score over the 36 graphs of each cell (`summary_rho.csv`); means by pi in `summary_means.csv`; every graph in `all_scores_long.csv`, `pb_results.csv`, `gcn_results.csv`; figure `fig_sbm_recovery.png`.
+
+| score | density | acc 1.00 | acc 0.73 (B) | acc 0.70 (A3) | acc 0.50 (chance) |
+|---|---|---|---|---|---|
+| P_B | 5% | 0.92 | 0.29 | -0.01 | -0.07 |
+| P_B | 20% | 0.94 | 0.67 | 0.34 | -0.09 |
+| C signed S1 | 5% | 0.73 | 0.49 | 0.55 | 0.24 |
+| C signed S1 | 20% | 0.77 | 0.63 | 0.49 | -0.23 |
+| C no-graph (MLP) S1 | 5% | 0.73 | 0.54 | 0.59 | 0.20 |
+| C no-graph (MLP) S1 | 20% | 0.76 | 0.61 | 0.53 | -0.16 |
+
+Preset criterion (rho >= 0.9 and monotone means over all 5 steps): met by NO cell (best P_B 5%/20% with perfect signs: rho .92/.94, but pi = 0 and 0.2 are tied at P_B ~ 0).
+Reading (descriptive): (1) P_B recovers the ordering only with (near) perfect signs and only above pi ~ 0.4; with B-like noise (0.73) its mean rises from ~0 to 0.03 (5%) / 0.15 (20%) between pi = 0 and 1, i.e. mostly below the replicate sd (0.01-0.03), and with A3-like noise (0.70) it is flat (5%: rho -0.01). Density helps (20% > 5%). (2) C's S1 moves only 0.500 -> 0.505-0.510 over the whole pi range; its ordering rho (0.5-0.6 with noise) is carried by the noisy side labels, not by the graph: the no-graph control gives the same rho, and the GCN's AUC against the labels is ~0.49. Diagnostic added afterwards on advice (`sbm_diag.py`, `diag_true_block.csv`; acc 1.00, pi = 1, unlabelled users, AUC against the TRUE block): GCN 0.60 (20%) / 0.53 (5%), no-graph MLP 0.50, signed neighbour-vote baseline (sum of sign x neighbour label) 0.78 / 0.77 (pi = 0.6: 0.72 / 0.69 vs GCN 0.53 / 0.51; accB73, pi = 1: 0.70 / 0.67 vs GCN 0.52 / 0.50). So the signed graph does carry the side information (the simple vote finds it) but the chosen GCN, trained here with 30% noisy labels, mean degree 3-5 and only degree features, extracts little of it; I could not separate a weakness under sparse noisy labels from an adapter bug (the code is the unchanged run_task; the real runs have more labelled users and node features). So this check does NOT show the GCN recovering sides from signed edges, and C's S1 ordering here comes mostly from the noisy labels themselves. (3) With chance signs (0.50) neither score recovers anything (rho -0.23 to +0.24, p > 0.16).
+Caveats: synthetic and simplified (balanced blocks, topology without homophily, iid symmetric sign noise, no neutral replies, small graphs, R = 5, 1 seed per fold, GCN features = log degree and log comments only, 30% of users labelled with 70% accurate labels); a design with topological homophily or informative node features would give the GCN more to work with; says nothing about validity on Reddit. New slide-notes caveat: at B's measured sign accuracy (0.73) and A3's (0.70) the frustration score is expected to be nearly flat in planted polarization at 5% density.
