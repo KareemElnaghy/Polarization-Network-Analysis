@@ -1,0 +1,14 @@
+{
+ "size": "5pct",
+ "snap": "pipelineA_5pct_final_20261128_024702.sqlite",
+ "n_edges_extracted": 617567,
+ "n_scored": 86488,
+ "source_missing": 0,
+ "drops": {
+  "stance_dont_know": 531015,
+  "agreement_dont_know": 63,
+  "parent_unlabelled": 1
+ },
+ "all_five_conf_present": 0,
+ "stance_from_A2_either_end": 86488
+}
