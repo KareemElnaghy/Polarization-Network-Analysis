@@ -58,3 +58,4 @@ results/ops/*
 !results/ops/RESTART_STEPS.md
 results/postfreeze_summaries/**/*.log
 results/postfreeze_summaries/**/*.parquet
+results/postfreeze_summaries/selfcons/sample.jsonl
