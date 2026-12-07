@@ -1,6 +1,6 @@
 arm,seeds,mean_r_half,reliability_SB,per_seed,months,tag
 A,5,0.9790209790209792,0.9893992932862191,"[0.979, 0.965, 0.979, 0.986, 0.986]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
-B_a3,2,0.8006993006993008,0.8893203883495147,"[0.671, 0.93]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
-B_llm,2,0.5839160839160841,0.7373068432671083,"[0.608, 0.559]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
-B_rob,2,0.3671328671328672,0.5370843989769822,"[0.455, 0.28]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
-B_vader,2,0.5174825174825175,0.6820276497695853,"[0.455, 0.58]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_a3,5,0.683916083916084,0.8122923588039868,"[0.671, 0.93, 0.427, 0.608, 0.783]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_llm,5,0.6475524475524477,0.7860780984719865,"[0.608, 0.559, 0.65, 0.594, 0.825]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_rob,5,0.37062937062937074,0.5408163265306123,"[0.455, 0.28, -0.056, 0.538, 0.636]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
+B_vader,5,0.3972027972027973,0.5685685685685686,"[0.455, 0.58, 0.28, 0.14, 0.531]",12,"post-freeze, exploratory; P recomputed on each half (threads split by rq3 draw)"
