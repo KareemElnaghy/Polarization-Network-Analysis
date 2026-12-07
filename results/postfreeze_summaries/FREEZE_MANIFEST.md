@@ -1,11 +1,11 @@
 # Freeze manifest: post-freeze results, 7 Dec 2026
 
-- Frozen commit (pushed head of , tag ): 
-- Ground-truth package: , sha256  (recomputed 7 Dec, matches the 29 Nov freeze marker)
-- Files: every file under  in that commit (git-tracked; untracked or ignored files on disk are not part of the freeze). Hashes are of the committed content (git blob, so line endings as stored), not of a checked-out copy.
-- Not in the repo by design:  (Reddit comment text), kept at , sha256 .
+- Frozen commit (pushed head of `postfreeze-final`, annotated tag `final-2026-12-07`): `8825d4383332aa8c0635e762b2f3b372131330fb`
+- Ground-truth package: `D:/SNA_gt/final/ground_truth_final_weekly.csv`, sha256 `e298552ea126553b2fd09fd0e62a0a4d9494a4de0f0156c5699a4f7fad34fc6b` (recomputed 7 Dec, matches the 29 Nov freeze marker)
+- Files: every file under `results/postfreeze_summaries/` in that commit (git-tracked; untracked or ignored files on disk are not part of the freeze). Hashes are of the committed content (git blob, line endings as stored), not of a checked-out copy.
+- Not in the repo by design: `selfcons/sample.jsonl` (Reddit comment text), kept at `D:/SNA_final/selfcons/raw/sample.jsonl`, sha256 `277cb1392ce09bcec751ba3031b6e82f3992b562a166ba2a6c528e630be728b8`.
 - 552 files.
-- This manifest itself is committed after the tagged commit, so it is not in the tag.
+- This manifest is committed after the tagged commit, so it is not part of the tag. Its first version (commit 94b48b9) lost the values in this header through a shell-quoting error; the hash table was not affected.
 
 | sha256 | bytes | file |
 |---|---|---|
