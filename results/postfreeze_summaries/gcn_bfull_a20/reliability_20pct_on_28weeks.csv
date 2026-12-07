@@ -1,0 +1,7 @@
+variant,score,weeks,mean_r_half,reliability_SB,per_seed
+nograph,S1,28,0.8748768472906404,0.9332632685233841,"[np.float64(0.828), np.float64(0.866), np.float64(0.927), np.float64(0.842), np.float64(0.911)]"
+nograph,S1b,28,0.9062944718117132,0.9508441483863558,"[np.float64(0.901), np.float64(0.892), np.float64(0.932), np.float64(0.883), np.float64(0.923)]"
+nograph,S3,28,0.9169129720853858,0.9566558163440122,"[np.float64(0.924), np.float64(0.899), np.float64(0.941), np.float64(0.93), np.float64(0.89)]"
+signed,S1,28,0.8874657909140667,0.94037814638673,"[np.float64(0.853), np.float64(0.905), np.float64(0.941), np.float64(0.838), np.float64(0.9)]"
+signed,S1b,28,0.9081554460864805,0.9518673627445355,"[np.float64(0.917), np.float64(0.915), np.float64(0.924), np.float64(0.877), np.float64(0.908)]"
+signed,S3,28,0.9232621784345921,0.9601001764471512,"[np.float64(0.935), np.float64(0.9), np.float64(0.951), np.float64(0.922), np.float64(0.909)]"

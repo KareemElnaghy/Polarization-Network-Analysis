@@ -1,0 +1,7 @@
+variant,score,seeds,mean_r_half,reliability_SB,per_seed,tag
+signed,S1,5,0.8937055281882869,0.9438695878374472,"[np.float64(0.889), np.float64(0.868), np.float64(0.902), np.float64(0.909), np.float64(0.901)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+signed,S1b,5,0.9233716475095786,0.9601593625498008,"[np.float64(0.915), np.float64(0.905), np.float64(0.938), np.float64(0.917), np.float64(0.942)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+signed,S3,5,0.9151614668856048,0.9557016290368677,"[np.float64(0.884), np.float64(0.919), np.float64(0.946), np.float64(0.915), np.float64(0.912)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+nograph,S1,5,0.8580186097427477,0.9235845165851646,"[np.float64(0.85), np.float64(0.774), np.float64(0.927), np.float64(0.845), np.float64(0.894)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+nograph,S1b,5,0.8857142857142858,0.9393939393939394,"[np.float64(0.856), np.float64(0.854), np.float64(0.949), np.float64(0.852), np.float64(0.918)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+nograph,S3,5,0.9090311986863711,0.9523481851023567,"[np.float64(0.888), np.float64(0.915), np.float64(0.937), np.float64(0.9), np.float64(0.905)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)

@@ -1,0 +1,4 @@
+variant,score,seeds,mean_r_half,reliability_SB,per_seed,tag
+a3signed,S1,5,0.73310407239819,0.8460012114376422,"[np.float64(0.615), np.float64(0.83), np.float64(0.801), np.float64(0.721), np.float64(0.698)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+a3signed,S1b,5,0.8582262443438914,0.9237047931662559,"[np.float64(0.863), np.float64(0.841), np.float64(0.922), np.float64(0.811), np.float64(0.854)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)
+a3signed,S3,5,0.9398371040723982,0.9689855937896544,"[np.float64(0.95), np.float64(0.944), np.float64(0.938), np.float64(0.942), np.float64(0.926)]",post-freeze; side map REFIT on each half (5 folds x 1 model seed per half)

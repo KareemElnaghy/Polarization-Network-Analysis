@@ -39,3 +39,7 @@
 - Final GT layout with every 20% series (51 weeks RoBERTa/toxicity/VADER 20% now complete; sentiment chain finished 6 Dec 19:07): `gt_layout/final_all20/LAYOUT.md`. Vote GT: C2 A3arm signed S1 20% +.50 [+.12,+.72] (reliability .93) vs C2 signed S1 20% +.59, no-graph +.57, A 20% +.50; B RoBERTa soft 20% -.29, B toxicity hard 20% -.42 (sign wrong).
 - Still running: C 20% retrained perturbations, repeats 1-2 for the 9 random settings (4080, 22 workers); monthly B-arm split-half raised to 5 seeds (3090 PC).
 - Not run: C window (2/4 week) perturbations (pooled-week A labels not rebuildable from weekly caches); GCN A3 arm split-half reliability; B full + A 20% GT correlation/reliability; human-label recomputation (sheets not returned).
+
+## Mon 7 Dec ~13:50 (Josh)
+- C 20% retrained perturbations now 3 draws for random settings. A3-arm split-half (S1 .846) and B full + A 20% split-half (S1 .944) done. B full + A 20% vote GT +.56 [+.11,+.75] (28 weeks). Correction: the 00:30 entry said B full + A 20% was not in the GT layout; it IS (`gt_layout/final_all20/scores_by_gt.csv`).
+- No jobs running. Not run: C window (2/4 week) perturbations (pooled-week A labels not rebuildable from weekly caches); human-label recomputation (sheets not returned; run `D:\SNA_final\human_val\recompute.py` when they are).

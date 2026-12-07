@@ -89,3 +89,6 @@ Commits today: 13e557f, 5b52b19 and earlier, 3e6e9e8 (GT roles), 6356998 (audit)
 - 4080: `ssh sna-ubuntu`; `. ~/analysis_v3/rq124_5pct/env.sh`; torch venv `~/sna_final/venv` (no yaml). Watchdog `~/sna_final/_jobs/watchdog.py` (log `~/sna_final/reports/scheduler_4080.log`) pauses the newest registered job on load, temperature, disk or A-rate limits and resumes 15 min after.
 - Windows watchdog `D:\SNA_final\_jobs\watchdog_win.py`; health monitor task `SNA_health_monitor` every 10 min.
 - PushNotification is not delivered; the user sees only chat text and Windows popups.
+
+## 7 Dec ~13:50
+Post-freeze list finished; no jobs running. State and the only open item (human sheets): end of `docs/handoff_josh_0612.md`.
