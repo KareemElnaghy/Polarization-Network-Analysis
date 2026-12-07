@@ -26,8 +26,8 @@ BFULL = Path(r"D:\analysis_v3\rq124_5pct\bfull")
 B20_UNION = Path(r"D:\analysis_v3\rq124_5pct\b20\b20_labels_union.parquet")
 MARKERS = REPO / "results/labelling_v3/markers"
 PARTIAL = ["2015-12-28", "2016-12-26"]
-CUTOFF = pd.Timestamp("2026-12-05 17:30:00")  # was Fri 04 05:00; lifted by Yasmina 4 Dec (labelling stopped), Josh 08:3x       # Cairo local time (this PC's clock)
-CUTOFF_NEW_WORK = pd.Timestamp("2026-12-05 16:30:00")  # 20% graph tasks take ~10 min
+CUTOFF = pd.Timestamp("2026-12-06 23:00:00")  # was Fri 04 05:00; lifted by Yasmina 4 Dec (labelling stopped), Josh 08:3x       # Cairo local time (this PC's clock)
+CUTOFF_NEW_WORK = pd.Timestamp("2026-12-06 22:00:00")  # 20% graph tasks take ~10 min
 STOP, PAUSE = W / "STOP", W / "PAUSE"
 # arm -> (model, B arm name used by rq3: llm_cont = soft weight (p_a - p_d)(1 - p_n), llm_bin = hard +1/0/-1)
 ARMS = {"rob_soft": ("roberta", "llm_cont"), "rob_hard": ("roberta", "llm_bin"), "vader_soft": ("vader", "llm_cont"),
