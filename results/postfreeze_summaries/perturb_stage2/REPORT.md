@@ -33,3 +33,6 @@ C stored-map arm (fixed map): 5% rho .49 baseline; dropout 10-70% .45 to .50, 90
 4. C 5% random settings have 2 draws, C 20% has 1 draw per setting (rep 0 only): no meaningful CI; effect sizes only.
 5. Window rho on 25 / 12 blocks is not comparable with weekly rho.
 6. All numbers post-freeze, exploratory, effect sizes only (no p-values).
+
+## C 20% retrained, 3 draws for the random settings (7 Dec 12:25; repeats 1-2 added, same code, rules note in RULES_stage2.md)
+Rho vs vote GT (mean [min, max] of 3 draws; deterministic settings 1 draw): none .59; dropout 10-70% .58 [.56, .60]; dropout 90% .56 [.52, .59]; cluster -50/+50 .58/.61; rewiring .16 [.08, .22]; sign shuffle .18 [.14, .20]; hubs .57; threads .57; flip within-side .59 (not a robustness test). The earlier single-draw 90%-dropout value (.59) sits at the top of its range: 90% dropout costs a little (to ~.56), not nothing. Window settings still not run.

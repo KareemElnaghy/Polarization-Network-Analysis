@@ -81,7 +81,8 @@ def tasks(reps):
     nu = {w: len(pd.read_parquet(GC / f"cache/{SIZE}/nodes_{w}.parquet", columns=["uid"])) for w in F}
     Fs = sorted(F, key=lambda w: -nu[w])   # largest weeks first, so no long task is left for the end
     key = lambda s: PRIO.index(s[0] + (str(s[1]) if s[0] == "dropout" else "")) if (s[0] + (str(s[1]) if s[0] == "dropout" else "")) in PRIO else 99
-    return [(fm, lv, 0, w) for fm, lv in sorted(SET_C, key=key) for w in Fs]
+    return [(fm, lv, rep, w) for rep in range(reps) for fm, lv in sorted(SET_C, key=key) for w in Fs
+            if not (rep > 0 and fm in ("none", "flipwithin", "tophubs", "topthreads"))]
 
 
 if __name__ == "__main__":

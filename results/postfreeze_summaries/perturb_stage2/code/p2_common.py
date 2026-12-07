@@ -8,7 +8,7 @@ import numpy as np, pandas as pd, scipy.sparse as sp
 from pathlib import Path
 from scipy.sparse.csgraph import connected_components
 ROOT = Path(os.path.expanduser("~/sna_final/perturb_stage2"))
-DEAD = time.mktime(time.strptime("2026-12-06 21:30", "%Y-%m-%d %H:%M"))
+DEAD = time.mktime(time.strptime("2026-12-07 18:00", "%Y-%m-%d %H:%M"))
 SETTINGS = ([("none", 0)] + [("dropout", p) for p in (10, 30, 50, 70, 90)] + [("rewire", 1), ("cluster", -50), ("cluster", 50), ("signshuffle", 1), ("flipwithin", 1),
             ("tophubs", 1), ("topthreads", 1), ("window", 2), ("window", 4)])
 SW = Path(os.path.expanduser("~/sna_final/speccurve"))
