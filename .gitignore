@@ -59,3 +59,6 @@ results/ops/*
 results/postfreeze_summaries/**/*.log
 results/postfreeze_summaries/**/*.parquet
 results/postfreeze_summaries/selfcons/sample.jsonl
+
+results/llm/
+**/__pycache__/
